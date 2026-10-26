@@ -19,7 +19,7 @@ recompute every number in it. **No dataset images or caption text are included**
 |---|---|
 | Dataset manifests (evaluation sets, training sets, occluded galleries) | [`manifests/`](manifests/README.md) |
 | Occlusion generation code | [`sar_person/occlude_bench.py`](sar_person/occlude_bench.py) (`degrade`, `_seed_for`), [`sar_person/occlude_mals.py`](sar_person/occlude_mals.py) (foliage), [`sar_person/ogor.py`](sar_person/ogor.py) (real-object occluders); documented in [`docs/OCCLUSION.md`](docs/OCCLUSION.md) |
-| Model checkpoints | 10 files, about 600 MB each; list, hashes and download in [`checkpoints/README.md`](checkpoints/README.md) |
+| Model checkpoints | 10 files, about 600 MB each; **available upon request**. List and SHA-256 hashes in [`checkpoints/README.md`](checkpoints/README.md) |
 | Training configurations | [`configs/train/`](configs/train/), one YAML per model with every argument, the selected epoch, the checkpoint SHA-256 and the original run |
 | Evaluation configurations | [`configs/eval/`](configs/eval/): ORP grid, out-of-family occluders, NOMAD-val |
 | Evaluation code | [`sar_person/eval_protocol.py`](sar_person/eval_protocol.py) (ranking and per-query metrics), [`analysis/orp.py`](analysis/orp.py) (retention, AURC, Div, bootstrap) |
@@ -103,10 +103,13 @@ SHA-256 of 300 images per cell with `manifests/occluded/` and prints `ALL CELLS 
 (45 cells). Geometry definitions, seeding, measured area per cell and the training-time
 occlusion are in [`docs/OCCLUSION.md`](docs/OCCLUSION.md).
 
-## 5. Evaluate the released checkpoints
+## 5. Evaluate the checkpoints
+
+The checkpoints are available upon request (see [`checkpoints/README.md`](checkpoints/README.md)).
+Place the received files in `checkpoints/` (or train them with Section 6) and verify them first:
 
 ```bash
-python scripts/fetch_checkpoints.py                         # -> checkpoints/*.pt, SHA-256 verified
+python scripts/fetch_checkpoints.py --verify-only           # SHA-256 of checkpoints/*.pt against the configs
 
 python tools/run_config.py eval configs/eval/orp_ground.yaml --model DA_s0 --data-root ../Dataset --out-root runs --gpu 0
 python tools/run_config.py eval configs/eval/oof_mgcc.yaml   --model DA_s0 --data-root ../Dataset --out-root runs --gpu 0
@@ -163,14 +166,15 @@ released one statistically, not bit for bit. The seed study in
   a bootstrap over its 20 actors (B = 10,000). The intervals reflect test-set sampling
   for a fixed model; training randomness is assessed separately through seeds.
 * **Seeds.** D+A was trained with seeds 0, 1 and 2, and D+A→NOMAD with seeds 0, 1 and 2.
-  Twelve of the thirteen checks in `analysis/seed_consistency.py` hold for every seed.
-  For example, the mINP-AURC gain of D+A over D is +10.05 / +10.09 / +11.04 on
-  CUHK-PEDES and +10.42 / +9.15 / +9.08 on RSTPReid, every CI excluding 0. The gain
-  over the no-occlusion control D+10 is similar, at no clean Rank-1 cost. The one
-  partial exception is reported: for seed 1 on RSTPReid, absolute mINP is below D's in
-  2 of 15 cells, by 0.06 and 0.16 points.
+  Every finding stated in the paper holds for every seed on all three ground datasets
+  (17 of the 20 checks in `analysis/seed_consistency.py`). For example, the mINP-AURC
+  gain of D+A over D is +10.05 / +10.09 / +11.04 on CUHK-PEDES, +10.42 / +9.15 / +9.08
+  on RSTPReid and +9.34 / +9.40 / +8.49 on ICFG-PEDES, every CI excluding 0, and D+A
+  beats D and D+10 in mINP retention in all 15 cells for every seed. The three partial
+  exceptions are in absolute mINP on light torso bands (9 of 135 seed-cells against D,
+  by at most 0.16 points) and are listed in full. ± in the paper is the SD over seeds.
 
-Details, tables and the pending ICFG-PEDES seed runs: [`docs/STATISTICS.md`](docs/STATISTICS.md).
+Details and tables: [`docs/STATISTICS.md`](docs/STATISTICS.md).
 
 ## 8. Repository layout
 
@@ -193,9 +197,6 @@ tools/           run_config.py (configs -> commands), compare_runs.py, maintaine
 
 ## 9. Known limitations of this release
 
-* **ICFG-PEDES for D+A seeds 1 and 2** has not been scored yet (seed 0 is in the
-  paper). The commands are in `docs/STATISTICS.md`; the analysis scripts include these
-  results automatically once they exist.
 * **D+A (seed 0)** was launched by a script that was not archived. Its configuration
   was reconstructed from the run's own log header, which every argument in
   `configs/train/DA_s0.yaml` reproduces. The three single-change controls (D+10, D+A′,

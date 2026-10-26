@@ -84,7 +84,7 @@ recomputed endpoint can differ from the printed one by a few hundredths.
 
 | model | seeds | scored on |
 |---|---|---|
-| D+A (CUHK-PEDES, occlusion-aware) | 0, 1, 2 | CUHK-PEDES and RSTPReid: clean + 15 cells for each seed. ICFG-PEDES: seed 0 (seeds 1–2 pending, see below) |
+| D+A (CUHK-PEDES, occlusion-aware) | 0, 1, 2 | CUHK-PEDES, RSTPReid and ICFG-PEDES: clean + 15 cells for each seed |
 | D+A → NOMAD (aerial Stage 2) | 0, 1, 2 | NOMAD-val, CUHK-PEDES clean, RSTPReid clean |
 | D, D+10, D+A′, IRRA+A | 0 | single runs, used as fixed references |
 | published IRRA, CLIP zero-shot | – | no training involved |
@@ -98,55 +98,65 @@ are fixed (`manifests/occluded/`) and identical for every model and seed.
 
 Output of `analysis/seed_consistency.py` (values in %, CIs are 95% paired identity bootstraps):
 
-| finding (paper section) | CUHK-PEDES | RSTPReid (unseen) |
-|---|---|---|
-| F1 Rank-1 retention > mINP retention (Div > 1) in all 15 cells (3.2) | holds for all 3 seeds (min Div 1.014 / 1.020 / 1.023) | holds for all 3 seeds (min Div 1.045 / 1.038 / 1.039) |
-| F2 D+A raises mINP-AURC over D; CI excludes 0 (3.3) | holds for all 3 seeds: +10.05 [9.37, 10.69]; +10.09 [9.45, 10.70]; +11.04 [10.35, 11.68] | holds for all 3 seeds: +10.42 [8.37, 12.66]; +9.15 [7.05, 11.18]; +9.08 [6.62, 11.46] |
-| F3 The gain is not extra training: D+A > D+10 in mINP-AURC, CI excludes 0 (3.3) | holds for all 3 seeds: +10.73; +10.77; +11.72 (all CIs > 10.0) | holds for all 3 seeds: +9.74; +8.48; +8.41 (all CIs > 5.6) |
-| F3 D+A > D+10 in absolute mINP in all 15 cells (3.3) | holds for all 3 seeds (15/15 each) | holds for all 3 seeds (15/15 each) |
-| F4 No clean Rank-1 cost relative to D+10 (CI upper bound > 0) (3.3) | holds for all 3 seeds: +0.18 [−0.66, 1.04]; +0.44 [−0.44, 1.30]; +1.10 [0.18, 1.99] | holds for all 3 seeds: +0.70; +3.25; +1.05 |
-| F5 Transfer: D+A > D in mINP retention in all 15 cells (3.4) | – | holds for all 3 seeds (15/15 each) |
-| F5 Transfer: D+A > D in absolute mINP in all 15 cells (3.4) | – | **15 / 13 / 15 cells**, see below |
-| F6 Stage 2 multiplies NOMAD-val mINP over D+A by ≥ 2.5 (3.5) | 3.03× / 3.00× / 2.94× (NOMAD-val) | |
+| finding (paper section) | CUHK-PEDES | RSTPReid (unseen) | ICFG-PEDES (unseen) |
+|---|---|---|---|
+| F1 Rank-1 retention > mINP retention (Div > 1) in all 15 cells (3.1) | holds for all 3 seeds (min Div 1.014 / 1.020 / 1.023) | holds for all 3 seeds (min Div 1.045 / 1.038 / 1.039) | holds for all 3 seeds (min Div 1.080 / 1.099 / 1.114) |
+| F2 D+A raises mINP-AURC over D; CI excludes 0 (3.2) | holds for all 3 seeds: +10.05 [9.37, 10.69]; +10.09 [9.45, 10.70]; +11.04 [10.35, 11.68] | holds for all 3 seeds: +10.42 [8.37, 12.66]; +9.15 [7.05, 11.18]; +9.08 [6.62, 11.46] | holds for all 3 seeds: +9.34 [8.20, 10.56]; +9.40 [8.36, 10.42]; +8.49 [7.31, 9.68] |
+| F3 The gain is not extra training: D+A > D+10 in mINP-AURC, CI excludes 0 (3.2) | holds for all 3 seeds: +10.73; +10.77; +11.72 (all CIs > 10.0) | holds for all 3 seeds: +9.74; +8.48; +8.41 (all CIs > 5.6) | holds for all 3 seeds: +9.93; +10.00; +9.08 (all CIs > 7.5) |
+| F3 D+A > D+10 in mINP retention in all 15 cells (3.2) | holds for all 3 seeds (15/15 each) | holds for all 3 seeds (15/15 each) | holds for all 3 seeds (15/15 each) |
+| F3 D+A > D+10 in absolute mINP in all 15 cells | holds for all 3 seeds (15/15 each) | holds for all 3 seeds (15/15 each) | **15 / 14 / 14 cells**, see below |
+| F4 No clean Rank-1 cost relative to D+10 (CI upper bound > 0) (3.2) | holds for all 3 seeds: +0.18 [−0.66, 1.04]; +0.44 [−0.44, 1.30]; +1.10 [0.18, 1.99] | holds for all 3 seeds: +0.70; +3.25; +1.05 | holds for all 3 seeds: −0.25 [−0.93, 0.41]; +0.95 [0.30, 1.59]; +0.45 [−0.24, 1.10] |
+| F5 Transfer: D+A > D in mINP retention in all 15 cells (3.2) | – | holds for all 3 seeds (15/15 each) | holds for all 3 seeds (15/15 each) |
+| F5 Transfer: D+A > D in absolute mINP in all 15 cells | – | **15 / 13 / 15 cells**, see below | **15 / 12 / 12 cells**, see below |
+| F6 Stage 2 multiplies NOMAD-val mINP over D+A by ≥ 2.5 (3.2, Table 2) | 3.03× / 3.00× / 2.94× (NOMAD-val) | | |
 
-**12 of 13 checks hold for every seed.** The exception is narrow. For seed 1 on
-RSTPReid, D+A does not beat D in absolute mINP in two cells: torso c = 0.1
-(13.93 vs. 13.99) and torso c = 0.4 (9.71 vs. 9.87), differences of 0.06 and 0.16
-points. In both cells D+A starts from a slightly lower clean mINP (14.85 vs. 15.21),
-and in both it still retains a larger share of that clean mINP than D. The finding the
-paper states for RSTPReid (better retention in all 15 cells, and higher mINP-AURC with
-a CI excluding 0) holds for all three seeds. On CUHK-PEDES the same pattern occurs once
-for seed 0, at torso c = 0.1 (41.33 vs. 41.38). The paper's claim there is made
-against D+10, and it holds in 15 of 15 cells for every seed.
+**17 of 20 checks hold for every seed, and every check the paper states holds for
+every seed.** The paper's seed claim (Sec. 3.2) is made in mINP-AURC (CI excluding 0)
+and in mINP *retention* per cell, against both D and D+10, on all three datasets.
+The three exceptions are all in *absolute* mINP, all on torso bands at c ≤ 0.4, and
+all small:
+
+* RSTPReid, seed 1 vs. D: torso c = 0.1 (13.93 vs. 13.99) and c = 0.4 (9.71 vs. 9.87).
+* ICFG-PEDES, seeds 1 and 2 vs. D: torso c = 0.1, 0.2, 0.3 (seed 1: 1.51 / 1.35 / 1.12
+  vs. 1.60 / 1.41 / 1.13; seed 2: 1.53 / 1.37 / 1.12). Against D+10 only torso c = 0.1
+  (1.51 and 1.53 vs. 1.55).
+* CUHK-PEDES, seed 0 vs. D (not a stated claim, reported for completeness): torso
+  c = 0.1 (41.33 vs. 41.38).
+
+That is 9 of 135 (dataset, seed, cell) combinations against D, by at most 0.16 points.
+In each case D+A starts from a slightly lower clean mINP than D and still keeps a
+larger share of it, which is why retention holds in 15 of 15 cells everywhere.
 
 Seed spread of the headline quantities (mean ± SD over seeds 0, 1, 2):
 
-| quantity | CUHK-PEDES | RSTPReid | NOMAD-val (Stage 2) |
-|---|---|---|---|
-| clean Rank-1 | 66.74 ± 0.48 | 48.62 ± 1.38 | – |
-| clean mINP | 43.77 ± 0.61 | 14.87 ± 0.05 | 24.72 ± 0.37 |
-| mINP-AURC | 66.23 ± 0.56 | 66.17 ± 0.75 | – |
-| Δ mINP-AURC vs. D | +10.39 ± 0.56 | +9.55 ± 0.75 | – |
-| Δ mINP-AURC vs. D+10 | +11.07 ± 0.56 | +8.88 ± 0.75 | – |
-| foliage c = 0.5 mINP | 19.02 ± 0.78 | 6.22 ± 0.19 | – |
+| quantity | CUHK-PEDES | RSTPReid | ICFG-PEDES | NOMAD-val (Stage 2) |
+|---|---|---|---|---|
+| clean Rank-1 | 66.74 ± 0.48 | 48.62 ± 1.38 | 35.62 ± 0.60 | – |
+| clean mINP | 43.77 ± 0.61 | 14.87 ± 0.05 | 1.80 ± 0.08 | 24.72 ± 0.37 |
+| mINP-AURC | 66.23 ± 0.56 | 66.17 ± 0.75 | 47.86 ± 0.51 | – |
+| Δ mINP-AURC vs. D | +10.39 ± 0.56 | +9.55 ± 0.75 | +9.08 ± 0.51 | – |
+| Δ mINP-AURC vs. D+10 | +11.07 ± 0.56 | +8.88 ± 0.75 | +9.67 ± 0.51 | – |
+| foliage c = 0.5 mINP | 19.02 ± 0.78 | 6.22 ± 0.19 | 0.40 ± 0.02 | – |
 
-The seed-to-seed SD of the gain (0.56 to 0.75 points) is small next to the gain itself
+The seed-to-seed SD of the gain (0.51 to 0.75 points) is small next to the gain itself
 (about 9 to 11 points). It is also of the same order as the half-width of a single
-run's identity-bootstrap CI (0.7 points on CUHK-PEDES, 2.1 on RSTPReid).
+run's identity-bootstrap CI (0.7 points on CUHK-PEDES, 1.2 on ICFG-PEDES, 2.1 on
+RSTPReid). In the paper, ± always denotes this SD over the three training seeds.
 
 Full per-seed tables: `results/reproduced/seed_consistency.md`.
 
-## 5. Pending
+## 5. Coverage notes
 
-* **ICFG-PEDES for D+A seeds 1 and 2.** These two models have not yet been scored on
-  ICFG-PEDES. Commands (scoring only, no training):
+* **ICFG-PEDES for D+A seeds 1 and 2** was scored after the first release (scoring only,
+  no training; original launcher `run_revision.sh eval Docc_seed1 icfg` and
+  `... Docc_seed2 icfg`). The equivalent release commands are:
 
   ```bash
   python tools/run_config.py eval configs/eval/orp_ground.yaml --model DA_s1 --benchmarks icfg --data-root ../Dataset --out-root runs
   python tools/run_config.py eval configs/eval/orp_ground.yaml --model DA_s2 --benchmarks icfg --data-root ../Dataset --out-root runs
   ```
 
-  Once the per-query files exist (`tools/collect_per_query.py` picks them up
-  automatically), `analysis/seed_consistency.py` adds ICFG-PEDES to every check above.
+  Their per-query files are `results/per_query/DA_s{1,2}__icfg.npz`; every other
+  shipped per-query file was re-exported at the same time and is bit-identical.
 * **Reference runs are single-seed.** D, D+10, D+A′ and IRRA+A were trained once, so
-  the D+A-vs-D+10 contrast above varies only the D+A seed.
+  the D+A-vs-D and D+A-vs-D+10 contrasts above vary only the D+A seed.

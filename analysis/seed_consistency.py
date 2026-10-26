@@ -9,10 +9,9 @@ seed controls the occlusion draws, data order, dropout, and the 300 identities
 held out from the training split for checkpoint selection. D, D+10, D+A' and
 IRRA+A are single-seed (seed 0) runs and serve as the fixed references.
 
-Coverage. Seeds 1 and 2 of D+A were scored on CUHK-PEDES and RSTPReid (all 15
-ORP cells + clean); at release time ICFG-PEDES was scored for seed 0 only. As
-soon as results/per_query/DA_s1__icfg.npz and DA_s2__icfg.npz exist (see
-docs/STATISTICS.md, "Pending"), ICFG-PEDES is added to every check below.
+Coverage. All three seeds of D+A are scored on CUHK-PEDES, RSTPReid and
+ICFG-PEDES (all 15 ORP cells + clean). A benchmark is included in the checks
+only if results/per_query/DA_s{0,1,2}__<bench>.npz all exist.
 
 Findings checked per seed (paper section in brackets):
   F1 [3.2]  Rank-1 retention exceeds mINP retention in every ORP cell (Div > 1).
@@ -168,10 +167,10 @@ def main():
     L += ["", "## Not covered by seeds", ""]
     if "icfg" not in benches:
         L.append("* ICFG-PEDES transfer was scored for seed 0 only (seeds 1-2: CUHK-PEDES and RSTPReid); "
-                 "pending runs are listed in docs/STATISTICS.md.")
+                 "see docs/STATISTICS.md.")
     L += [
           "* D, D+10, D+A' and IRRA+A are single-seed runs; seed variation of the references is not estimated.",
-          "* The paper's Rank-1-vs-mINP divergence on the published IRRA (Fig. 1) involves no training and no seed."]
+          "* The paper's Rank-1-vs-mINP divergence on the published IRRA (Fig. 2) involves no training and no seed."]
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.with_suffix(".md").write_text("\n".join(L) + "\n", encoding="utf-8")

@@ -39,7 +39,7 @@
    "1": {
     "clean_R1": 66.60168940870696,
     "clean_mINP": 43.35823201583576,
-    "AURC": 65.93212383750532,
+    "AURC": 65.93212383750533,
     "AURC_R1": 79.26422764227642,
     "fol50_mINP": 18.388612953285588,
     "F1_cells_div_gt_1": 15,
@@ -213,16 +213,127 @@
      1.0012499999999929
     ]
    }
+  },
+  "icfg": {
+   "0": {
+    "clean_R1": 34.98589278516727,
+    "clean_mINP": 1.8836687229850946,
+    "AURC": 48.117084476010994,
+    "AURC_R1": 77.37615207373271,
+    "fol50_mINP": 0.42331583192112154,
+    "F1_cells_div_gt_1": 15,
+    "F1_min_div": 1.0801848136372363,
+    "F1_div_fol50": 2.6946123960894597,
+    "F2_dAURC_vs_D": 9.341269622991838,
+    "F2_ci": [
+     8.19905235757197,
+     10.555273401717486
+    ],
+    "F2_cells_abs_gt_D": 15,
+    "F2_cells_ret_gt_D": 15,
+    "F3_dAURC_vs_D10": 9.93176398626332,
+    "F3_ci": [
+     8.413299179989139,
+     11.401482676801447
+    ],
+    "F3_cells_abs_gt_D10": 15,
+    "F3_cells_ret_gt_D10": 15,
+    "F3_cells_ci_above_0_vs_D10": 15,
+    "F4_dR1_vs_D10": -0.24687625957275117,
+    "F4_ci": [
+     -0.9305495719156577,
+     0.41278630757613416
+    ],
+    "dR1_vs_D": -2.1513502619911264,
+    "dR1_vs_D_ci": [
+     -2.7512130082727864,
+     -1.5940947511338541
+    ]
+   },
+   "1": {
+    "clean_R1": 36.17996775493752,
+    "clean_mINP": 1.7258852980907653,
+    "AURC": 48.18074917862936,
+    "AURC_R1": 77.41261662721071,
+    "fol50_mINP": 0.39170842383910687,
+    "F1_cells_div_gt_1": 15,
+    "F1_min_div": 1.0987527779597268,
+    "F1_div_fol50": 2.6745514711243876,
+    "F2_dAURC_vs_D": 9.404934325610206,
+    "F2_ci": [
+     8.363670079083727,
+     10.422181230645293
+    ],
+    "F2_cells_abs_gt_D": 12,
+    "F2_cells_ret_gt_D": 15,
+    "F3_dAURC_vs_D10": 9.995428688881688,
+    "F3_ci": [
+     8.828417621968548,
+     11.162943677734338
+    ],
+    "F3_cells_abs_gt_D10": 14,
+    "F3_cells_ret_gt_D10": 15,
+    "F3_cells_ci_above_0_vs_D10": 11,
+    "F4_dR1_vs_D10": 0.9471987101974975,
+    "F4_ci": [
+     0.297047465548037,
+     1.5865181278431975
+    ],
+    "dR1_vs_D": -0.9572752922208778,
+    "dR1_vs_D_ci": [
+     -1.5338065471967486,
+     -0.3569858823325575
+    ]
+   },
+   "2": {
+    "clean_R1": 35.68621523579202,
+    "clean_mINP": 1.788560679875377,
+    "AURC": 47.269072792279985,
+    "AURC_R1": 76.88538284154549,
+    "fol50_mINP": 0.39234844819793085,
+    "F1_cells_div_gt_1": 15,
+    "F1_min_div": 1.1142580888827824,
+    "F1_div_fol50": 2.725636350141361,
+    "F2_dAURC_vs_D": 8.493257939260829,
+    "F2_ci": [
+     7.312906976503828,
+     9.67737884652016
+    ],
+    "F2_cells_abs_gt_D": 12,
+    "F2_cells_ret_gt_D": 15,
+    "F3_dAURC_vs_D10": 9.08375230253231,
+    "F3_ci": [
+     7.5728491367185775,
+     10.505551056108775
+    ],
+    "F3_cells_abs_gt_D10": 14,
+    "F3_cells_ret_gt_D10": 15,
+    "F3_cells_ci_above_0_vs_D10": 13,
+    "F4_dR1_vs_D10": 0.45344619105199513,
+    "F4_ci": [
+     -0.23712284230404954,
+     1.1016125486946702
+    ],
+    "dR1_vs_D": -1.4510278113663801,
+    "dR1_vs_D_ci": [
+     -2.0273958023075744,
+     -0.8414042511472322
+    ]
+   }
   }
  },
  "references": {
   "cuhk": {
    "D": 55.838567606744824,
-   "D_plus10": 55.15830654572634
+   "D_plus10": 55.158306545726326
   },
   "rstp": {
    "D": 56.62093142053644,
    "D_plus10": 57.29298423650612
+  },
+  "icfg": {
+   "D": 38.77581485301916,
+   "D_plus10": 38.185320489747674
   }
  },
  "aerial": {
@@ -293,6 +404,43 @@
     ]
    ],
    "2": []
+  },
+  "icfg": {
+   "0": [],
+   "1": [
+    [
+     "torso_10",
+     1.51,
+     1.6
+    ],
+    [
+     "torso_20",
+     1.35,
+     1.41
+    ],
+    [
+     "torso_30",
+     1.12,
+     1.13
+    ]
+   ],
+   "2": [
+    [
+     "torso_10",
+     1.53,
+     1.6
+    ],
+    [
+     "torso_20",
+     1.37,
+     1.41
+    ],
+    [
+     "torso_30",
+     1.12,
+     1.13
+    ]
+   ]
   }
  },
  "verdicts": [
@@ -347,6 +495,31 @@
    "s0 +0.70 [-1.30, 2.70]; s1 +3.25 [1.25, 5.20]; s2 +1.05 [-1.05, 3.10]"
   ],
   [
+   "F1 Div>1 in all 15 cells (ICFG-PEDES)",
+   "holds for all 3 seeds",
+   "min Div over cells per seed: 1.080, 1.099, 1.114"
+  ],
+  [
+   "F2 D+A > D, CI excludes 0 (ICFG-PEDES)",
+   "holds for all 3 seeds",
+   "s0 +9.34 [8.20, 10.56]; s1 +9.40 [8.36, 10.42]; s2 +8.49 [7.31, 9.68]"
+  ],
+  [
+   "F3 D+A > D+10, CI excludes 0 (ICFG-PEDES)",
+   "holds for all 3 seeds",
+   "s0 +9.93 [8.41, 11.40]; s1 +10.00 [8.83, 11.16]; s2 +9.08 [7.57, 10.51]"
+  ],
+  [
+   "F3 D+A > D+10 in all 15 cells, absolute mINP (ICFG-PEDES)",
+   "DOES NOT hold for every seed",
+   "cells per seed: 15, 14, 14"
+  ],
+  [
+   "F4 clean R@1 not below D+10 (CI upper > 0) (ICFG-PEDES)",
+   "holds for all 3 seeds",
+   "s0 -0.25 [-0.93, 0.41]; s1 +0.95 [0.30, 1.59]; s2 +0.45 [-0.24, 1.10]"
+  ],
+  [
    "F5 transfer: D+A > D in all 15 cells, mINP retention (RSTPReid)",
    "holds for all 3 seeds",
    "cells per seed: 15, 15, 15"
@@ -355,6 +528,16 @@
    "F5 transfer: D+A > D in all 15 cells, absolute mINP (RSTPReid)",
    "DOES NOT hold for every seed",
    "cells per seed: 15, 13, 15; exceptions (cell: D+A vs D mINP) s1 torso_10 13.93 vs 13.99; s1 torso_40 9.71 vs 9.87"
+  ],
+  [
+   "F5 transfer: D+A > D in all 15 cells, mINP retention (ICFG-PEDES)",
+   "holds for all 3 seeds",
+   "cells per seed: 15, 15, 15"
+  ],
+  [
+   "F5 transfer: D+A > D in all 15 cells, absolute mINP (ICFG-PEDES)",
+   "DOES NOT hold for every seed",
+   "cells per seed: 15, 12, 12; exceptions (cell: D+A vs D mINP) s1 torso_10 1.51 vs 1.60; s1 torso_20 1.35 vs 1.41; s1 torso_30 1.12 vs 1.13; s2 torso_10 1.53 vs 1.60; s2 torso_20 1.37 vs 1.41; s2 torso_30 1.12 vs 1.13"
   ],
   [
    "F6 Stage 2 >= 2.5x D+A NOMAD-val mINP",

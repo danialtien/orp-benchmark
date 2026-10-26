@@ -42,7 +42,7 @@ score:
 paper_models:
   cuhk: [clip_zs, irra_published, D, D_plus10, DA_s0, DA_s1, DA_s2, DA_prime, IRRA_plus_A, DA_nomad_s0, DA_nomad_s1, DA_nomad_s2]
   rstp: [clip_zs, irra_published, D, D_plus10, DA_s0, DA_s1, DA_s2, DA_prime, IRRA_plus_A, DA_nomad_s0, DA_nomad_s1, DA_nomad_s2]
-  icfg: [irra_published, D, D_plus10, DA_s0, IRRA_plus_A]   # DA_s1/DA_s2 on ICFG-PEDES: pending, see docs/STATISTICS.md
+  icfg: [irra_published, D, D_plus10, DA_s0, DA_s1, DA_s2, IRRA_plus_A]
 
 # Special encoders
 clip_zs:          # CLIP zero-shot: no --ckpt, same image size

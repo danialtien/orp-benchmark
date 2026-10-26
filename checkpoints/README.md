@@ -1,6 +1,6 @@
 # Checkpoints
 
-Ten checkpoints are released, one per trained model in the paper. Each is a full
+Ten checkpoints, one per trained model in the paper, are **available upon request**. Each is a full
 fine-tune of the CLIP ViT-B/16 backbone (149.6 M parameters, fp32, about 600 MB).
 The training-only heads (ID classifier, cross-modal MLM transformer) are not in the
 files: retrieval uses one cosine score per image-text pair, as in the paper.
@@ -28,18 +28,21 @@ use the final epoch, so NOMAD-val plays no part in choosing them.
 start point of IRRA+A) is not redistributed. Download IRRA's `best.pth` from
 <https://github.com/anosorae/IRRA> and convert it (see `configs/train/irra_init.yaml`).
 
-## Download
+## Obtaining the files
+
+The checkpoints are not hosted publicly; they are available upon request from the
+authors (during double-blind review, through the conference system). Every config
+in `configs/train/` is enough to retrain a model from scratch, and the SHA-256 of each
+file used in the paper is recorded there, so received files can be checked:
 
 ```bash
-python scripts/fetch_checkpoints.py              # all ten, verified against the configs
-python scripts/fetch_checkpoints.py D DA_s0      # a subset
+# place the files in checkpoints/ as named in the table above, then
 python scripts/fetch_checkpoints.py --verify-only
 ```
 
-**Location:** `TO BE FILLED AT PUBLICATION` (Zenodo record / Hugging Face model repo).
-During double-blind review the files are shared through an anonymous link given in
-the response to reviewers. Set `BASE_URL` in `scripts/fetch_checkpoints.py` to the
-final location.
+If a download location is set later, put it in `BASE_URL` in
+`scripts/fetch_checkpoints.py`; `python scripts/fetch_checkpoints.py [names]` then
+downloads and verifies the files.
 
 ## Using a checkpoint
 

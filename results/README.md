@@ -18,8 +18,8 @@ this repository's CLIP encoder: 72.99 clean Rank-1 on CUHK-PEDES against 73.16 f
 `irra_published`, which uses IRRA's own model code and preprocessing), `clip_zs` (CLIP ViT-B/16 zero-shot), and one
 name per training config in `configs/train/`.
 
-Coverage: D+A seeds 1 and 2 have CUHK-PEDES and RSTPReid grids; their ICFG-PEDES
-grids are pending (`docs/STATISTICS.md`, section 5). D+A→NOMAD models have clean
+Coverage: D+A seeds 0, 1 and 2 have full CUHK-PEDES, RSTPReid and ICFG-PEDES grids
+(`docs/STATISTICS.md`, section 5). D+A→NOMAD models have clean
 CUHK-PEDES / RSTPReid and NOMAD-val.
 
 `tools/collect_per_query.py` (maintainer tool) rebuilds this folder from the original
