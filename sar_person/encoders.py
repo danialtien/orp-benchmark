@@ -447,7 +447,9 @@ class ClipEncoder:
                    id_loss_weight=0.0, mlm_loss_weight=0.0, cmt_depth=4,
                    train_aug=False, sampler="auto",
                    lr_factor=1.0, bias_lr_factor=1.0, weight_decay=1e-4,
-                   weight_decay_bias=None, optimizer="adamw"):
+                   weight_decay_bias=None, optimizer="adamw",
+                   hp_loss_weight=0.0, hp_temp=0.05, hp_margin=0.1,
+                   hp_symmetric=True):
         """``on_epoch(ep, avg_loss)`` -- optional callback fired after every
         epoch (used by train_dataset to stream the loss curve to W&B).
 
@@ -575,7 +577,7 @@ class ClipEncoder:
         # ID loss needs exactly the integer identity labels SDM builds. This
         # block used to sit inside `if use_sdm`, so an InfoNCE + ID run reached
         # the loss with pid_of still None. Build them whenever either asks.
-        need_pid = use_sdm or bool(id_loss_weight)
+        need_pid = use_sdm or bool(id_loss_weight) or bool(hp_loss_weight)
         if need_pid and groups is None:
             raise ValueError(
                 f"loss={loss!r} with id_loss_weight={id_loss_weight} needs "
@@ -586,6 +588,18 @@ class ClipEncoder:
             uniq = {g: i for i, g in enumerate(dict.fromkeys(groups))}
             pid_of = [uniq[g] for g in groups]
             num_classes = len(uniq)
+        hp_fn = None
+        if hp_loss_weight:
+            # ORP v2 / plan B, arm C1 (orp2/losses/hardest_positive.py). Printed
+            # on its own line so the KSC parity gate (which diffs the
+            # '[clip] loss=' header) still matches runs that leave it off.
+            from orp2.losses import hardest_positive_loss as hp_fn
+            print(f"[clip] C1 hardest-positive loss: weight={hp_loss_weight:g} "
+                  f"tau={hp_temp:g} margin={hp_margin:g} symmetric={hp_symmetric}")
+            if not use_pk:
+                print("[clip] WARNING: C1 without PK sampling -- most captions see "
+                      "only their paired image as a positive, so C1 reduces to a "
+                      "hardest-negative hinge. Use --sampler pk.")
         if use_sdm:
             k_avg = len(groups) / max(len(uniq), 1)
             # Report the batching that will ACTUALLY run. Printing "PK sampling
@@ -876,6 +890,11 @@ class ClipEncoder:
                                          device=self.device)
                         loss = loss + sdm_weight * sdm_loss(
                             fi, ft, pid_b, t, temp=sdm_temp)
+                    if hp_fn is not None:
+                        pid_hp = t.tensor([pid_of[i] for i in bi], device=self.device)
+                        loss = loss + hp_loss_weight * hp_fn(
+                            sims, pid_hp, pid_hp, tau=hp_temp, margin=hp_margin,
+                            symmetric=hp_symmetric, torch=t)
                     # hard-negative margin: push the single most-confusable wrong
                     # pair below the true pair by `margin` (both directions)
                     if hard_neg_weight > 0 and b > 1:
@@ -995,7 +1014,10 @@ class ClipEncoder:
                 "sampler_effective": ("pk" if use_pk else
                                       "random" if use_random else "disjoint"),
                 "temp": float(temp),
-                "sdm_temp": float(sdm_temp)}
+                "sdm_temp": float(sdm_temp),
+                "hp_loss_weight": float(hp_loss_weight),
+                "hp_temp": float(hp_temp), "hp_margin": float(hp_margin),
+                "hp_symmetric": bool(hp_symmetric)}
 
 
 def _index_batches(groups, n, batch, rng):

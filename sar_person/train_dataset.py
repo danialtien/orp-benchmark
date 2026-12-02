@@ -491,7 +491,10 @@ def _train_once(enc, train_pairs, eval_pairs, args, ckpt, trial_seed,
                        id_loss_weight=args.id_loss_weight,
                        mlm_loss_weight=args.mlm_loss_weight,
                        cmt_depth=args.cmt_depth,
-                       train_aug=args.aug)
+                       train_aug=args.aug,
+                       hp_loss_weight=args.hp_loss_weight,
+                       hp_temp=args.hp_temp, hp_margin=args.hp_margin,
+                       hp_symmetric=not args.hp_t2i_only)
         if info is not None and isinstance(sel, dict):
             info.update(sel)
         return _retrieval_metrics(enc, eval_pairs, args.enc_batch)
@@ -661,6 +664,19 @@ def main():
                          "a parity run. 'disjoint' is NOT the same thing: it "
                          "forbids a repeated identity rather than making one "
                          "rare.")
+    # ---- ORP v2 / plan B: C1 hardest-positive loss (added 2026-11-27) --- #
+    ap.add_argument("--hp-loss-weight", type=float, default=0.0, metavar="W",
+                    help="weight of the C1 hardest-positive loss "
+                         "(orp2/losses/hardest_positive.py). 0 = off, which "
+                         "reproduces every KSC run. Needs identity labels; use "
+                         "with --sampler pk so a caption has several positives.")
+    ap.add_argument("--hp-temp", type=float, default=0.05, metavar="TAU",
+                    help="C1 softness: soft-min / soft-max temperature")
+    ap.add_argument("--hp-margin", type=float, default=0.1, metavar="M",
+                    help="C1 margin between the soft hardest positive and the "
+                         "soft hardest negative (cosine units)")
+    ap.add_argument("--hp-t2i-only", action="store_true",
+                    help="C1 in the text->image direction only (default: both)")
     # ---- IRRA optimizer parity (added 2026-09-15) ----------------------- #
     ap.add_argument("--lr-factor", type=float, default=1.0, metavar="F",
                     help="LR multiplier for the randomly-initialised auxiliary "
@@ -1224,6 +1240,9 @@ def main():
                   "weight_decay_bias": args.weight_decay_bias,
                   "optimizer": args.optimizer,
                   "hard_neg_weight": args.hard_neg_weight,
+                  "hp_loss_weight": args.hp_loss_weight,
+                  "hp_temp": args.hp_temp, "hp_margin": args.hp_margin,
+                  "hp_t2i_only": args.hp_t2i_only,
                   "eval_ids": args.eval_ids, "eval_size": args.eval_size,
                   "nomad_prompt_style": args.nomad_prompt_style,
                   "nomad_altitudes": args.nomad_altitudes,

@@ -1,229 +1,221 @@
-# Occlusion Retention Protocol (ORP): code, configurations and data manifests
+# Rank-1 Hides the Collapse Across Models — ORP v2 (IEEE Access extension, plan B)
 
-Reproducibility package for the paper
+This branch extends the KSC 2026 reproducibility package (Occlusion Retention
+Protocol, ORP) into the code base of the IEEE Access journal version. The KSC
+release is kept intact — its code, configurations, manifests and per-query
+results still reproduce every number of the conference paper (see
+[`docs/KSC2026_README.md`](docs/KSC2026_README.md)). Everything new lives in
+`orp2/`, `configs/v2/`, `tools/run_v2.py` and `tests/test_orp2_*.py`. The only
+change to the KSC code is an opt-in loss term in the trainer (off by default,
+so every KSC run is unchanged).
 
-> **Evaluating Occlusion Robustness in Text-to-Image Person Retrieval Beyond Rank-1 Accuracy**
-> (KSC 2026 submission; authors withheld for double-blind review)
+> **Status (2026-11-27).** Code and plan are in place; **no new result exists
+> yet.** All numbers below marked *KSC* come from the published conference
+> paper and its logs. Third-party adapters are marked `pending` / `unverified`
+> in `configs/v2/models.yaml` until they pass their clean-R@1 gate.
 
-ORP measures how text-to-image person retrieval degrades under occlusion. It scores
-every model on the same occluded galleries (3 occluder geometries × 5 coverages), and
-reports how much of the clean **mINP** (the rank of the hardest correct image) is
-retained, next to the usual Rank-1. The repository contains everything needed to
-regenerate those galleries, retrain and re-score every model in the paper, and
-recompute every number in it. **No dataset images or caption text are included**
-(see [Datasets](#3-datasets)).
+---
 
-## Where each resource is
+## 1. Topic
 
-| resource | location |
-|---|---|
-| Dataset manifests (evaluation sets, training sets, occluded galleries) | [`manifests/`](manifests/README.md) |
-| Occlusion generation code | [`sar_person/occlude_bench.py`](sar_person/occlude_bench.py) (`degrade`, `_seed_for`), [`sar_person/occlude_mals.py`](sar_person/occlude_mals.py) (foliage), [`sar_person/ogor.py`](sar_person/ogor.py) (real-object occluders); documented in [`docs/OCCLUSION.md`](docs/OCCLUSION.md) |
-| Model checkpoints | 10 files, about 600 MB each; **available upon request**. List and SHA-256 hashes in [`checkpoints/README.md`](checkpoints/README.md) |
-| Training configurations | [`configs/train/`](configs/train/), one YAML per model with every argument, the selected epoch, the checkpoint SHA-256 and the original run |
-| Evaluation configurations | [`configs/eval/`](configs/eval/): ORP grid, out-of-family occluders, NOMAD-val |
-| Evaluation code | [`sar_person/eval_protocol.py`](sar_person/eval_protocol.py) (ranking and per-query metrics), [`analysis/orp.py`](analysis/orp.py) (retention, AURC, Div, bootstrap) |
-| Per-query results behind every number | [`results/`](results/README.md) |
-| Seed consistency and confidence intervals | [`docs/STATISTICS.md`](docs/STATISTICS.md), [`analysis/`](analysis/) |
+**Occlusion robustness of text-to-image person retrieval (TBPR) for drone
+search and rescue (SAR), measured beyond Rank-1.**
 
-## 1. Recompute the paper's numbers (no data, no GPU, about 10 s)
+Working title: *Rank-1 Hides the Collapse Across Models: A Controlled Occlusion
+Robustness Benchmark for Text-to-Image Person Retrieval.*
 
-```bash
-pip install numpy
-python analysis/reproduce_paper.py     # 109 numbers printed in the paper -> 109/109 OK
-python analysis/seed_consistency.py    # main findings checked for each training seed
-python analysis/ci_stability.py        # how the 95% CIs behave (Monte-Carlo, identity vs. query resampling)
-```
+In SAR, the most occluded view of a missing person (under foliage, partly
+behind rocks) may be the only view a drone captures. Retrieval benchmarks rank
+models by Rank-1, which only checks the *easiest* correct image. The paper asks
+whether the *hardest* correct image — what mINP measures — survives occlusion,
+across models, and why it does not.
 
-These scripts read only `results/` (per-query INP, AP and Rank-K hits for every model,
-benchmark and occlusion cell) and `analysis/paper_values.json`.
+## 2. Problem
 
-## 2. Setup
+*KSC finding.* Under heavy foliage on ICFG-PEDES, the published IRRA checkpoint
+keeps 58.6 % of its clean Rank-1 but only 7.8 % of its clean mINP: Rank-1
+overstates robustness. Four questions were left open:
 
-Tested with Python 3.10 on Linux, one NVIDIA RTX 3090 (24 GB). A training run needs
-about 13 GB of GPU memory with AMP.
+| # | Open problem | Why it matters |
+|---|---|---|
+| P1 | **One model family.** The collapse was shown only for IRRA-based models (IRRA, our re-implementation D, D+A, IRRA+A) plus zero-shot CLIP. | It may be a property of IRRA, not of TBPR. |
+| P2 | **Cause not isolated.** Rank-1 looks at the best of k positives and INP at the worst, so *any* degradation makes R@1 look more robust than mINP; generic degradation (blur, low resolution) may do the same as occlusion. | Without controls, "occlusion collapses the hardest positive" is not established. CIL-ReID (NeurIPS 2021) already reported mINP near zero under image corruption in image-to-image ReID, without explaining it. |
+| P3 | **Metrics and real occlusion are unreliable.** Relative retention cannot rank models (*KSC*: zero-shot CLIP 51.26 vs IRRA 53.26 mINP-AURC); NOMAD's real visibility buckets are confounded with pose and crop size (*KSC*: the 50 %-visible bucket is mostly hiding/lying people, median crop 128 vs 213 px, 20 queries). | A benchmark needs a metric that ranks models the way real occlusion does. |
+| P4 | **No remedy that transfers.** Occlusion augmentation gains ~+10 mINP-AURC on its own occluder family but only +0.34 on out-of-family occluders (*KSC*); no objective targets the hardest positive; our host trails RDE by 8.4 R@1 (67.53 vs 75.94 on CUHK-PEDES). | A diagnosis paper is stronger with a remedy, even a simple one. |
 
-```bash
-bash scripts/setup_env.sh                       # venv + PyTorch (CUDA 12.4 wheels) + requirements
-# or by hand:
-python -m venv .venv && source .venv/bin/activate
-pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124   # match your driver
-pip install -r requirements.txt
-```
+Research questions: **RQ1** Does the Rank-1/mINP gap under occlusion appear in
+every modern TBPR model? **RQ2** Is it larger than what k positives and generic
+degradation explain? **RQ3** Which metric ranks models consistently with real
+occlusion? **RQ4** Can the hardest positive be optimised directly without
+losing clean Rank-1?
 
-The CLIP ViT-B/16 weights are downloaded from OpenAI on first use. Behind a
-TLS-intercepting proxy, run `bash scripts/fetch_clip_weights.sh ViT-B/16`.
+## 3. Solution
 
-Scoring the *published IRRA checkpoint* (a baseline in Fig. 1 and Table 1) also needs
-a clone of [IRRA](https://github.com/anosorae/IRRA) and its CUHK-PEDES `best.pth`.
+**A. ORP v2 — measure correctly (inference only).**
 
-## 3. Datasets
+* *Multi-model benchmark.* Every model is scored on the same 45 KSC occluded
+  galleries (3 geometries × 5 coverages × 3 benchmarks) with the same ranking
+  and metric code, through one adapter interface (`orp2/adapters`): zero-shot
+  CLIP, published IRRA, TBPS-CLIP (full and simplified), RDE, RaSa, plus our own
+  checkpoints. Each adapter must first reproduce the model's clean CUHK-PEDES
+  R@1 (the *gate*).
+* *Degradation control* (`orp2/degradation.py`). Blur, downscale, JPEG and
+  noise at 8 severities on every gallery image, same per-image seeding. Each
+  control curve is read at the Rank-1 retention of every occlusion cell
+  (`orp2/matched.py`), so occlusion and control are compared at equal Rank-1
+  cost.
+* *k null model* (`orp2/null_model.py`). Positives of a query redrawn i.i.d.
+  from the cell's own single-positive difficulty: what the divergence would be
+  if it were only "min vs max of k". Plus k-subsampling and a score-noise null.
+* *Decomposition* (`orp2/decompose.py`). log Div = k-null part + generic
+  degradation part + **occlusion excess**, every term with a paired
+  identity-level bootstrap CI.
+* *Metric validity* (`orp2/ranking.py`, `orp2/nomad_balance.py`). Kendall τ
+  between each metric's model ranking on ORP and the ranking on NOMAD
+  visibility buckets matched on activity, altitude and crop size.
 
-The datasets are licensed by their authors and are **not** redistributed. Obtain them
-from the official sources, place them under one folder (default `../Dataset`) and run
-the preparation scripts. Full instructions, the expected layout and the official links
-are in **[`docs/DATASETS.md`](docs/DATASETS.md)**.
+**B. Remedies — repair the hardest positive.**
 
-| dataset | used for | obtain from | prepare |
+* *Training-free* (`orp2/rerank.py`, `orp2/adapters/tta.py`): database-side
+  augmentation (DBA), α-query expansion, k-reciprocal encoding, flip TTA. They
+  let an occluded view borrow evidence from the person's other views.
+* *C1, hardest-positive loss* (`orp2/losses/hardest_positive.py`): for every
+  caption, a soft minimum over all same-identity images must beat a soft maximum
+  over other identities by a margin. It is the unified form of Circle loss with
+  uniform weights, applied cross-modally — the claim is the target (the hardest
+  cross-modal positive), not the functional form. It needs PK sampling.
+  Fine-tuned briefly on two hosts: **IRRA** (this trainer, from the published
+  backbone) and **RDE** (its official code, patched — see `third_party/`).
+
+## 4. Contribution
+
+1. **The first controlled, multi-model occlusion benchmark for TBPR**: 5–6
+   public models × 3 benchmarks × 15 seeded, area-measured occlusion cells,
+   released as ORP v2 (generator, manifests, adapters, analysis).
+2. **A decomposition of the hardest-positive collapse** into what k positives
+   explain, what generic degradation explains, and what is specific to
+   occlusion — the point that separates this work from corruption benchmarks
+   such as CIL-ReID.
+3. **Metric validation**: evidence on which metric (absolute-mINP AUC,
+   retention AURC, Rank-1) ranks models consistently with real, confound-matched
+   occlusion.
+4. **Remedies**: training-free re-ranking applied to every model, and C1 as a
+   short fine-tune on two hosts, each reported against a control that differs
+   by exactly one change. A null result is reported as such.
+5. **Evaluation guidance for SAR retrieval**: report absolute mINP and
+   single-observation success (SO@K) with identity-level CIs next to Rank-1.
+
+## 5. Evaluation
+
+**Pre-registered in [`configs/v2/orp_v2.yaml`](configs/v2/orp_v2.yaml) before any new model is scored.**
+
+| Exp. | What | Training | Answers |
 |---|---|---|---|
-| CUHK-PEDES | training and evaluation | [authors](https://github.com/ShuangLI59/Person-Search-with-Natural-Language-Description) (`imgs/` + `reid_raw.json`) | `python scripts/prepare_cuhk.py --data-root ../Dataset --rebuild-train` |
-| ICFG-PEDES | evaluation only | [authors](https://github.com/zifyloo/SSAN) | none |
-| RSTPReid | evaluation only | [authors](https://github.com/NjtechCVLab/RSTPReid-Dataset) | `python scripts/prepare_rstp_official.py --data-root ../Dataset --cache runs/evalsets` |
-| NOMAD | aerial training (80 actors) and NOMAD-val (20 actors) | [authors](https://github.com/ArtRuss/NOMAD) | `python scripts/prepare_nomad.py --workers 8` |
-| MGCC occluder library | out-of-family occluders | public | `python scripts/fetch_oil.py --out ../Dataset/OIL` |
+| E1 | ORP grid on every gated model (clean + 15 cells × 3 benchmarks) | no | RQ1 |
+| E2 | Degradation control: 4 kinds × 8 levels, matched at Rank-1 retention | no | RQ2 |
+| E3 | k null model, k-subsampling, score-noise null | no | RQ2 |
+| E4 | NOMAD visibility buckets matched on activity / altitude / crop size; Kendall τ | no | RQ3 |
+| E5 | Training-free remedies on every model (DBA, α-QE, k-reciprocal, flip TTA) | no | RQ4 |
+| E6 | C1 fine-tune: IRRA host 2×2 {PK control, +C1} × {no occlusion aug, +aug}, RDE host {control, +C1}; 3 seeds each | short | RQ4 |
+| E7 | Out-of-family occluders (MGCC occluder library) and matched NOMAD for the best remedy | no | RQ4 |
 
-```
-Dataset/
-├── CUHK-PEDES/{reid_raw.json, imgs/, annotations/train.jsonl}
-├── ICFG-PEDES/ICFG-PEDES/{ICFG-PEDES.json, imgs/}
-├── RSTPReid/{data_captions.json, imgs/}          (or data/*.parquet)
-├── NOMAD/{annotations/, images/, crop/}
-└── OIL/
-```
+* **Primary endpoint:** `AUC_abs(mINP)` = 100 × mean over geometries of the
+  trapezoid area of absolute mINP over coverage 0.1–0.5, divided by 0.4.
+  Secondary: AUC_abs(R@1), mINP-AURC (KSC retention), AUC_abs(SO@10), Div per cell.
+* **Statistics:** paired, identity-level (cluster) percentile bootstrap,
+  B = 2000; NOMAD over actors. A finding is stated only if it holds on ≥ 4 of 5
+  models (E1–E3) or on every seed (E6).
+* **Gates.**
+  **G1** (after E1–E3): grid-mean occlusion excess over the most conservative
+  control has a CI above 0 on ≥ 4 models; otherwise the paper is reframed as
+  degradation-tail robustness.
+  **G2**: every adapter reproduces its clean R@1 within tolerance, or its
+  numbers stay out.
+  **G3** (E6): ΔAUC_abs(mINP) CI above 0 and clean R@1 drop ≤ 1 point on every
+  seed; otherwise C1 is reported as a negative result.
+  **G4** (E7): gain on out-of-family occluders above the KSC bound (+0.34) and
+  ≥ 0 on matched NOMAD.
 
-Then confirm that your copies are the paper's data. The manifests store image IDs,
-identity labels and caption hashes, so these checks are exact:
+The schedule and the run order are in [`docs/PLAN_B.md`](docs/PLAN_B.md).
+
+---
+
+## 6. Setup
+
+Same environment as the KSC release (Python 3.10, PyTorch with CUDA, one RTX
+3090 per run): `bash scripts/setup_env.sh`, or `pip install -r requirements.txt`
+after installing PyTorch. ORP v2 adds no dependency. Datasets: see
+[`docs/DATASETS.md`](docs/DATASETS.md). Third-party models:
+[`third_party/README.md`](third_party/README.md).
 
 ```bash
-python scripts/verify_evalsets.py      --data-root ../Dataset --benchmarks cuhk icfg rstp nomad
-python scripts/verify_training_data.py --data-root ../Dataset
+pytest -q tests/test_orp2_*.py          # ORP v2 unit tests, CPU only
 ```
 
-## 4. Occluded galleries
+## 7. Running plan B
 
 ```bash
+# 0. KSC occluded galleries (once; reused unchanged by ORP v2)
 python tools/run_config.py occlude configs/eval/orp_ground.yaml --data-root ../Dataset --out-root runs
-python tools/run_config.py occlude configs/eval/oof_mgcc.yaml   --data-root ../Dataset --out-root runs
-python scripts/verify_occlusion.py --data-root ../Dataset --benchmarks cuhk rstp icfg
+# 1. degradation-control galleries (E2, once)
+python tools/run_v2.py degrade --data-root ../Dataset --workers 8
+# 2. score a model on clean + ORP grid + controls (E1, E2); the clean CUHK cell checks its gate
+python tools/run_v2.py score --model irra_published --gpu 0
+python tools/run_v2.py score --model rde --gpu 0
+python tools/run_v2.py gates
+# 3. remedies on saved features (E5)
+python tools/run_v2.py remedy --model rde --remedy dba
+python tools/run_v2.py score  --model rde --tta flip --cells clean orp --gpu 0
+# 4. matched NOMAD buckets (E4)
+python tools/run_v2.py nomad --model rde --gpu 0
+# 5. C1 fine-tuning arms, IRRA host (E6); irra_init as in the KSC release
+python tools/run_config.py train configs/train/irra_init.yaml --out-root runs --irra-pth ../IRRA/logs/CUHK_PEDES/best.pth
+python tools/run_config.py train configs/v2/train/IRRA_C1_s0.yaml --data-root ../Dataset --out-root runs --gpu 0
+python tools/run_v2.py score --model IRRA_C1_s0 --gpu 0
+# 6. every table, CI and gate verdict
+python tools/run_v2.py analyze           # -> results_v2/report.md
 ```
 
-Each gallery image gets a seed derived from its dataset-relative path (SHA-1), so the
-galleries are identical on every machine. `verify_occlusion.py` compares the raw-RGB
-SHA-256 of 300 images per cell with `manifests/occluded/` and prints `ALL CELLS MATCH`
-(45 cells). Geometry definitions, seeding, measured area per cell and the training-time
-occlusion are in [`docs/OCCLUSION.md`](docs/OCCLUSION.md).
+`--dry-run` prints the commands of any step. Outputs:
+`runs_v2/<model>/<benchmark>/<cell>/metrics.json` (+ `features.npz`),
+`results_v2/{summary.csv, decomposition.json, h2.csv, comparisons.csv, tau.json, report.md}`.
 
-## 5. Evaluate the checkpoints
-
-The checkpoints are available upon request (see [`checkpoints/README.md`](checkpoints/README.md)).
-Place the received files in `checkpoints/` (or train them with Section 6) and verify them first:
-
-```bash
-python scripts/fetch_checkpoints.py --verify-only           # SHA-256 of checkpoints/*.pt against the configs
-
-python tools/run_config.py eval configs/eval/orp_ground.yaml --model DA_s0 --data-root ../Dataset --out-root runs --gpu 0
-python tools/run_config.py eval configs/eval/oof_mgcc.yaml   --model DA_s0 --data-root ../Dataset --out-root runs --gpu 0
-python tools/run_config.py eval configs/eval/nomad_val.yaml  --model DA_nomad_s0 --data-root ../Dataset --out-root runs --gpu 0
-
-python tools/compare_runs.py --out-root runs                # your numbers vs. the paper's, cell by cell
-```
-
-`--dry-run` prints the exact `python -m sar_person.eval_protocol ...` commands instead of
-running them. `bash scripts/run_all.sh eval` scores every model of the paper.
-
-`--model` takes a training-config name (`D`, `DA_s0`, `DA_s1`, `DA_s2`, `D_plus10`,
-`DA_prime`, `IRRA_plus_A`, `DA_nomad_s0..2`), `clip_zs` (zero-shot CLIP) or
-`irra_published` (needs the IRRA paths in `configs/eval/orp_ground.yaml`). Outputs go
-to `runs/<model>/eval/<benchmark>_<cell>/metrics.json` and include per-query results.
-
-## 6. Retrain
-
-| config | paper name | init | what changes | GPU time (RTX 3090) |
-|---|---|---|---|---|
-| `D` | D | CLIP ViT-B/16 | 60 epochs on CUHK-PEDES, SDM + ID + MLM losses, IRRA optimiser settings, random erasing | 9.4 h |
-| `DA_s0`, `DA_s1`, `DA_s2` | D+A, seeds 0/1/2 | D | +10 epochs, occlusion p = 0.5, c ∈ {0.25, 0.5, 0.7}, torso/cutout/foliage | 1.6 h each |
-| `D_plus10` | D+10 | D | as D+A but **no** occlusion (extra-epochs control) | 1.6 h |
-| `DA_prime` | D+A′ | D | as D+A, c ∈ {0.25, 0.55, 0.7} (disjoint from the test grid) | 1.7 h |
-| `irra_init` → `IRRA_plus_A` | IRRA+A | published IRRA backbone | the D+A recipe | conversion + 1.6 h |
-| `DA_nomad_s0..2` | D+A→NOMAD, seeds 0/1/2 | D+A (seed 0) | 10 epochs on 80 NOMAD actors, foliage only, lr 5e-6, **last** epoch | 0.2 h each |
-
-```bash
-python tools/run_config.py train configs/train/D.yaml     --data-root ../Dataset --out-root runs --gpu 0
-python tools/run_config.py train configs/train/DA_s0.yaml --data-root ../Dataset --out-root runs --gpu 0
-# ... or everything in dependency order:
-bash scripts/run_all.sh train
-```
-
-`init_from` is resolved to your own retrained parent if it exists in `runs/`, and to the
-released checkpoint otherwise. You can therefore retrain D+A from the released D
-without retraining D. Each config's `checkpoint` block records which epoch the paper
-used. Ground models are selected by text-to-image Rank-1 on 300 identities held out
-from the CUHK-PEDES **training** split, never on a test set. Aerial models use their
-last epoch.
-
-**Determinism.** Data order, held-out identities, occlusion draws and augmentation are
-seeded. GPU kernels and fp16 autocast are not, so a retrained model matches the
-released one statistically, not bit for bit. The seed study in
-[`docs/STATISTICS.md`](docs/STATISTICS.md) shows the size of run-to-run variation
-(mINP-AURC SD 0.56 points over three seeds).
-
-## 7. Statistics: confidence intervals and seeds
-
-* **Confidence intervals** are 95% **paired, identity-level bootstrap** percentile
-  intervals with B = 2,000. Test identities are resampled with replacement (1,000 for
-  CUHK-PEDES and ICFG-PEDES, 200 for RSTPReid). The same resample is applied to both
-  models in a comparison, and AURC is recomputed inside every replicate. NOMAD-val uses
-  a bootstrap over its 20 actors (B = 10,000). The intervals reflect test-set sampling
-  for a fixed model; training randomness is assessed separately through seeds.
-* **Seeds.** D+A was trained with seeds 0, 1 and 2, and D+A→NOMAD with seeds 0, 1 and 2.
-  Every finding stated in the paper holds for every seed on all three ground datasets
-  (17 of the 20 checks in `analysis/seed_consistency.py`). For example, the mINP-AURC
-  gain of D+A over D is +10.05 / +10.09 / +11.04 on CUHK-PEDES, +10.42 / +9.15 / +9.08
-  on RSTPReid and +9.34 / +9.40 / +8.49 on ICFG-PEDES, every CI excluding 0, and D+A
-  beats D and D+10 in mINP retention in all 15 cells for every seed. The three partial
-  exceptions are in absolute mINP on light torso bands (9 of 135 seed-cells against D,
-  by at most 0.16 points) and are listed in full. ± in the paper is the SD over seeds.
-
-Details and tables: [`docs/STATISTICS.md`](docs/STATISTICS.md).
-
-## 8. Repository layout
+## 8. What is new in this branch
 
 ```
-analysis/        ORP metrics + bootstrap (orp.py); reproduce_paper.py, seed_consistency.py, ci_stability.py
-checkpoints/     README + SHA-256 list (weights downloaded by scripts/fetch_checkpoints.py)
-configs/train/   one YAML per trained model (all arguments, selected epoch, hash, provenance)
-configs/eval/    ORP grid (orp_ground), out-of-family occluders (oof_mgcc), NOMAD-val (nomad_val)
-data/            CLIP BPE vocabulary
-docs/            DATASETS.md, OCCLUSION.md, STATISTICS.md
-manifests/       evaluation, training and occlusion manifests (no pixels, no captions)
-model/           CLIP ViT-B/16 (adapted from OpenAI CLIP via IRRA), PETL helpers
-results/         per-query results of every evaluated (model, benchmark, cell) + reproduced outputs
-sar_person/      training (train_dataset.py, encoders.py), evaluation (eval_protocol.py, eval_sets.py),
-                 occlusion (occlude_bench.py, occlude_mals.py, ogor.py), NOMAD tools
-scripts/         dataset preparation, verification, checkpoint download, setup, run_all.sh
-tests/           unit tests (pytest)
-tools/           run_config.py (configs -> commands), compare_runs.py, maintainer exporters
+orp2/                    ORP v2 analysis layer (NumPy; torch only for the C1 loss)
+  metrics.py             per-query metrics from positive ranks, AUC_abs, AURC, Div, SO@K
+  runs.py, bootstrap.py  load scored cells; paired identity-level bootstrap
+  null_model.py          k null model, k-subsampling, score-noise null
+  degradation.py         degradation-control galleries (CLI)
+  matched.py, decompose.py  matched-Rank-1 reading; log-Div decomposition, G1 verdict
+  ranking.py             Kendall tau-b with bootstrap (H3)
+  nomad_balance.py       confound-matched NOMAD visibility buckets (CLI)
+  rerank.py              DBA, alpha-QE, k-reciprocal encoding
+  adapters/              model registry: sar_person | factory (third-party) | precomputed; flip TTA
+  losses/                C1 hardest-positive loss (NumPy reference + PyTorch)
+  cli/                   score.py, remedies.py, analyze.py
+configs/v2/              orp_v2.yaml (pre-registered plan), models.yaml, train/ (E6 arms)
+tools/run_v2.py          driver for every plan-B step
+tests/test_orp2_*.py     unit tests (metrics, null model, decomposition, C1, remedies, ranking, NOMAD matching)
+third_party/README.md    which repos to clone where; RDE C1 patch notes
+docs/PLAN_B.md           schedule, run order, decision points
+docs/KSC2026_README.md   the KSC release README, unchanged
+sar_person/encoders.py, train_dataset.py   + opt-in C1 term (--hp-loss-weight, default 0)
 ```
 
-## 9. Known limitations of this release
+## 9. Known gaps (to close before results are reported)
 
-* **D+A (seed 0)** was launched by a script that was not archived. Its configuration
-  was reconstructed from the run's own log header, which every argument in
-  `configs/train/DA_s0.yaml` reproduces. The three single-change controls (D+10, D+A′,
-  IRRA+A) and seeds 1–2 were launched by `run_revision.sh`, which compares each new log
-  header with that D+A header and stops the run on any unintended difference. The
-  recorded checks for D+10, D+A′, IRRA+A and seed 1 found no difference.
-* **Checkpoint selection.** D and D+A (seed 0) validate on all 1,039 images of the 300
-  held-out identities. The later runs cap validation at 1,000 images, the trainer's
-  default. Both are recorded in the configs.
-* **Published IRRA on RSTPReid and ICFG-PEDES** (Fig. 1) is kept as aggregate metrics
-  only (`results/aggregate_only_cells.csv`), so no bootstrap CIs are computed for those
-  cells.
-* **Out-of-family galleries**: `manifests/occluded_oof/` lists which images are
-  occluded, but not yet their pixel hashes.
-* The original training logs record no PyTorch/CUDA versions.
+* `tbps_clip`, `tbps_clip_simplified`, `rasa`: adapters are stubs until the
+  repositories are cloned into `third_party/`; `rde`: written against the IRRA
+  code layout RDE inherits, **unverified** until its gate passes.
+* RDE fine-tuning with C1 runs in RDE's own code; the patch is described in
+  `third_party/README.md` and is finalised after reading that code.
+* Gates for TBPS-CLIP simplified and RaSa need the values from their papers.
+* The KSC occluded galleries for out-of-family occluders (`manifests/occluded_oof/`)
+  still lack pixel hashes (as stated in the KSC release).
 
-## 10. License and citation
+## 10. License
 
-Code, configurations, manifests and results: MIT (see [`LICENSE`](LICENSE)), including
-third-party code adapted from OpenAI CLIP and IRRA (both MIT). The datasets are not
-covered and remain under their owners' terms.
-
-```bibtex
-@inproceedings{orp2026,
-  title     = {Evaluating Occlusion Robustness in Text-to-Image Person Retrieval Beyond Rank-1 Accuracy},
-  author    = {Anonymous},
-  booktitle = {Korea Software Congress (KSC)},
-  year      = {2026}
-}
-```
+MIT, as the KSC release (see [`LICENSE`](LICENSE)); third-party code under
+`third_party/` keeps its own license and is not redistributed.

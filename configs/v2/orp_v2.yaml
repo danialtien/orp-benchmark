@@ -1,0 +1,88 @@
+# ORP v2 -- the evaluation plan of the IEEE Access extension (plan B).
+# Everything the analysis reads is fixed here BEFORE any new model is scored
+# (pre-registration): grid, controls, endpoint, statistics, gates, comparisons.
+#
+#   python tools/run_v2.py degrade  --data-root ../Dataset            # controls, once
+#   python tools/run_v2.py score    --model rde --gpu 0               # every cell of one model
+#   python tools/run_v2.py analyze                                     # all tables
+
+name: orp_v2
+benchmarks: [cuhk, icfg, rstp]
+
+# ---- occlusion grid: identical to the KSC paper (galleries are reused) -------
+grid:
+  geometries: [torso, cutout, foliage]
+  coverages: [0.1, 0.2, 0.3, 0.4, 0.5]
+  occluded_root: "runs/occluded"   # regenerated locally: python tools/run_config.py occlude configs/eval/orp_ground.yaml --data-root ../Dataset --out-root runs (the copy in ../Dataset/Result/occluded has 0-byte images)
+
+# ---- E2: degradation control (no body part removed) --------------------------
+degradation_control:
+  kinds: [blur, downscale, jpeg, noise]
+  levels: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8]
+  root: "runs/degraded"                    # orp2.degradation writes images/ + manifests/
+  matching: "read every control curve at the occlusion cell's Ret_R@1 (orp2.matched)"
+  conservative_control: deg_max            # per cell, the kind with the largest matched log Div
+
+# ---- E3: k null model ---------------------------------------------------------
+null_model:
+  n_mc: 256                                # Monte-Carlo draws per query (iid_null)
+  k_subsample: [1, 2, 4, 8]                # positives kept per query (k_subsample)
+  score_noise: true                        # needs clean features.npz
+
+# ---- primary endpoint (pre-registered) ---------------------------------------
+endpoint:
+  primary: "AUC_abs(mINP) = 100 x mean_g trapz_c mINP(g, c) / 0.4 over c = 0.1..0.5"
+  secondary: ["AUC_abs(R@1)", "AURC(mINP) (KSC retention, for continuity)", "AUC_abs(SO@10)", "Div per cell"]
+
+# ---- statistics -----------------------------------------------------------------
+statistics:
+  bootstrap: "paired, identity-level (cluster) percentile bootstrap; NOMAD: over actors"
+  bootstrap_B: 2000
+  seed: 0
+  seeds_for_training_arms: [0, 1, 2]
+  rule: "a finding is stated only if it holds on >= 4 of 5 scored models (E1-E3) or on every seed (E6)"
+
+# ---- decision gates -----------------------------------------------------------
+gates:
+  G1:   # H2: occlusion is more than generic degradation (after E1-E3)
+    statistic: "grid-mean (log Div_occ - log Div_deg_max), CI lower bound > 0"
+    min_models: 4
+    on_fail: "reframe as degradation-tail robustness; keep E1/E3/E4"
+  G2:   # every model's adapter reproduces its clean CUHK-PEDES R@1 (models.yaml gate)
+    statistic: "|R@1 - gate.r1| <= gate.tol"
+    on_fail: "fix the adapter; the model's numbers stay out of every table"
+  G3:   # C1 helps (E6)
+    statistic: "d AUC_abs(mINP) CI lower bound > 0 AND d clean R@1 >= -1.0, on every seed"
+    max_clean_r1_drop: 1.0
+    on_fail: "report C1 as a negative result; the paper stays an analysis + benchmark paper"
+  G4:   # C1 transfers (E7)
+    statistic: "C1 gain on out-of-family occluders > +0.34 (KSC OOF bound) and >= 0 on matched NOMAD"
+
+# ---- E5: training-free remedies (hyper-parameters frozen on CUHK held-out train ids) ----
+remedies:
+  dba: {k: 5, alpha: 3.0}
+  aqe: {k: 5, alpha: 3.0, weight: 1.0}
+  kre: {k1: 20, lam: 0.3, tau: 0.05}
+  flip_tta: true
+
+# ---- E4: real occlusion (matched NOMAD) -------------------------------------
+nomad_matched:
+  source_manifest: "runs/evalsets/nomad_all.json"   # nomad_split=all, crop_all (visibility >= 10)
+  bins: ["10-40", "50-60", "70-80", "90-100"]
+  benchmark: nomad
+  low_bin_cell: nomad_vis010_040
+  note: "models trained on NOMAD actors are scored on held-out actors only"
+
+# ---- E6: C1 comparisons (base -> new), analysed for G3 -----------------------
+comparisons:
+  - {base: IRRA_PK_s0,  new: IRRA_C1_s0}
+  - {base: IRRA_PK_s1,  new: IRRA_C1_s1}
+  - {base: IRRA_PK_s2,  new: IRRA_C1_s2}
+  - {base: IRRA_PKA_s0, new: IRRA_C1A_s0}
+  - {base: IRRA_PKA_s1, new: IRRA_C1A_s1}
+  - {base: IRRA_PKA_s2, new: IRRA_C1A_s2}
+  - {base: RDE_ctrl_s0, new: RDE_C1_s0}
+  - {base: RDE_ctrl_s1, new: RDE_C1_s1}
+  - {base: RDE_ctrl_s2, new: RDE_C1_s2}
+  - {base: irra_published, new: "irra_published+dba"}
+  - {base: rde, new: "rde+dba"}

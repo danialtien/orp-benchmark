@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "ORP v2 (plan B) system architecture",
+    "output": ".archify/architecture-orp-v2-20261130-204511/orp-v2-architecture.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    { "id": "thirdparty", "type": "external", "label": "third_party/", "sublabel": "RDE · TBPS-CLIP · RaSa", "pos": [460, 40], "size": [140, 60], "tag": "weights pending" },
+    { "id": "config", "type": "database", "label": "orp_v2.yaml", "sublabel": "pre-registered plan", "pos": [1090, 40], "size": [140, 60], "tag": "gates G1-G4" },
+    { "id": "datasets", "type": "external", "label": "Datasets", "sublabel": "CUHK · ICFG · RSTP · NOMAD", "pos": [40, 200], "size": [150, 60] },
+    { "id": "galleries", "type": "backend", "label": "Gallery builder", "sublabel": "occlusion · degradation", "pos": [250, 200], "size": [140, 60] },
+    { "id": "adapters", "type": "backend", "label": "Model adapters", "sublabel": "orp2.adapters", "pos": [460, 200], "size": [140, 60], "tag": "clean-R@1 gate" },
+    { "id": "scorer", "type": "backend", "label": "Scorer", "sublabel": "orp2.cli.score", "pos": [670, 200], "size": [140, 60] },
+    { "id": "runs", "type": "database", "label": "runs_v2/", "sublabel": "metrics + features", "pos": [880, 200], "size": [140, 60] },
+    { "id": "analyze", "type": "backend", "label": "Analyzer", "sublabel": "orp2.cli.analyze", "pos": [1090, 200], "size": [140, 60] },
+    { "id": "nomad", "type": "backend", "label": "NOMAD matching", "sublabel": "orp2.nomad_balance", "pos": [250, 380], "size": [140, 60] },
+    { "id": "trainer", "type": "backend", "label": "Trainer + C1", "sublabel": "train_dataset · hp loss", "pos": [460, 380], "size": [140, 60], "tag": "IRRA arms ready" },
+    { "id": "remedies", "type": "backend", "label": "Remedies", "sublabel": "DBA · aQE · k-recip.", "pos": [880, 380], "size": [140, 60] },
+    { "id": "results", "type": "database", "label": "results_v2/", "sublabel": "report · CSV · tau", "pos": [1090, 380], "size": [140, 60] }
+  ],
+  "connections": [
+    { "id": "ds-gal", "from": "datasets", "to": "galleries", "label": "images", "variant": "emphasis" },
+    { "id": "gal-ad", "from": "galleries", "to": "adapters", "label": "manifests", "variant": "emphasis" },
+    { "id": "ad-sc", "from": "adapters", "to": "scorer", "label": "features / S", "variant": "emphasis" },
+    { "id": "sc-runs", "from": "scorer", "to": "runs", "label": "per-query", "variant": "emphasis" },
+    { "id": "runs-an", "from": "runs", "to": "analyze", "label": "cells", "variant": "emphasis" },
+    { "id": "an-res", "from": "analyze", "to": "results", "label": "tables + CI" },
+    { "id": "cfg-an", "from": "config", "to": "analyze", "label": "endpoint, gates", "variant": "security" },
+    { "id": "tp-ad", "from": "thirdparty", "to": "adapters", "label": "model code", "variant": "dashed" },
+    { "id": "tr-ad", "from": "trainer", "to": "adapters", "label": "checkpoints" },
+    { "id": "nm-gal", "from": "nomad", "to": "galleries", "label": "matched bins" },
+    { "id": "runs-rem", "from": "runs", "to": "remedies", "label": "features.npz", "variant": "dashed" }
+  ],
+  "cards": [
+    { "dot": "emerald", "title": "Ready", "items": ["KSC release intact (109/109 checks)", "orp2 analysis + 24 unit tests", "Third-party code cloned (3 repos)", "IRRA C1 train configs (12 arms)"] },
+    { "dot": "amber", "title": "Pending", "items": ["Weights: run fetch_third_party.ps1", "TBPS-CLIP, RaSa adapters; RDE unverified", "RDE C1 patch in its own code", "C1 torch test on the GPU server"] },
+    { "dot": "violet", "title": "Analyzer computes", "items": ["AUC_abs(mINP) primary endpoint", "k null + matched degradation decomposition", "Kendall tau vs matched NOMAD", "G1-G4 verdicts, paired bootstrap"] }
+  ]
+}

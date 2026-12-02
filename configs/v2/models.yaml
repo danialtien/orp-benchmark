@@ -1,0 +1,191 @@
+# Every model ORP v2 scores, behind one adapter interface (orp2/adapters).
+# Paths are relative to the repository root unless absolute.
+#
+# gate: the clean R@1 the adapter must reproduce on CUHK-PEDES before any ORP
+#       number of the model is trusted (G2). r1 = the value we expect from the
+#       model's own release; tol = allowed deviation in points.
+# status: verified | unverified (adapter written, gate not yet run) | pending
+#         (third-party code not cloned yet, see third_party/README.md)
+
+models:
+  # ---------------- KSC models (sar_person harness, verified in the KSC paper) --
+  clip_zs:
+    type: sar_person
+    status: verified
+    args: {encoder: clip, pretrain: ViT-B/16, img_size: [384, 128]}
+    gate: null
+  irra_published:
+    type: sar_person
+    status: verified
+    args:
+      encoder: irra
+      irra_root: ../IRRA
+      irra_config: ../IRRA/logs/CUHK_PEDES/configs.yaml
+      irra_ckpt: ../IRRA/logs/CUHK_PEDES/best.pth
+      img_size: [384, 128]
+    per_benchmark:                                   # one released checkpoint per training set
+      icfg: {irra_config: ../IRRA/logs/ICFG-PEDES/configs.yaml, irra_ckpt: ../IRRA/logs/ICFG-PEDES/best.pth}
+      rstp: {irra_config: ../IRRA/logs/RSTPReid/configs.yaml, irra_ckpt: ../IRRA/logs/RSTPReid/best.pth}
+    gate: {benchmark: cuhk, r1: 73.16, tol: 0.5}      # KSC re-score of the public checkpoint
+  D:
+    type: sar_person
+    status: verified
+    args: {encoder: clip, pretrain: ViT-B/16, img_size: [384, 128], full_finetune: true, ckpt: ../Dataset/Result/260915/isatmp_D_cuhk_author_sdm/0928_lora_ckpt.pt}
+    gate: {benchmark: cuhk, r1: 67.53, tol: 0.5}
+  DA_s0:
+    type: sar_person
+    status: verified
+    args: {encoder: clip, pretrain: ViT-B/16, img_size: [384, 128], full_finetune: true, ckpt: ../Dataset/Result/260916/isatmp_Docc_cuhk_author_sdm/lora_ckpt_isatmp_Docc_cuhk_author_sdm.pt}
+    gate: null
+  irra_init:   # published IRRA backbone converted to this trainer's format (configs/train/irra_init.yaml)
+    type: sar_person
+    status: verified
+    args: {encoder: clip, pretrain: ViT-B/16, img_size: [384, 128], full_finetune: true, ckpt: ../Dataset/Result/261017/irra_cuhk_init/lora_ckpt.pt}
+    gate: {benchmark: cuhk, r1: 73.16, tol: 1.0}
+
+  # ---------------- new public checkpoints (E1) -------------------------------
+  rde:
+    type: factory
+    factory: build_rde
+    status: unverified                                          # method names checked against RDE b3fd396; gate not run yet
+    args:
+      repo_root: third_party/RDE/2024-CVPR-RDE
+      config: third_party/RDE/weights/home/qinyang/projects/Cross-modal/ReID/2024-CVPR-RDE-1006/run_rde/CUHK-PEDES/20240316_232359_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0/configs.yaml
+      ckpt: third_party/RDE/weights/home/qinyang/projects/Cross-modal/ReID/2024-CVPR-RDE-1006/run_rde/CUHK-PEDES/20240316_232359_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0/best.pth
+      fusion: mean                                              # (S_BGE + S_TSE) / 2, as RDE utils/metrics.py
+    per_benchmark:
+      icfg: {config: third_party/RDE/weights/home/qinyang/projects/Cross-modal/ReID/2024-CVPR-RDE-1006/run_rde/ICFG-PEDES/20240318_203025_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0/configs.yaml, ckpt: third_party/RDE/weights/home/qinyang/projects/Cross-modal/ReID/2024-CVPR-RDE-1006/run_rde/ICFG-PEDES/20240318_203025_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0/best.pth}
+      rstp: {config: third_party/RDE/weights/home/qinyang/projects/Cross-modal/ReID/2024-CVPR-RDE-1006/run_rde/RSTPReid/20240316_232415_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0/configs.yaml, ckpt: third_party/RDE/weights/home/qinyang/projects/Cross-modal/ReID/2024-CVPR-RDE-1006/run_rde/RSTPReid/20240316_232415_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0/best.pth}
+    gate: {benchmark: cuhk, r1: 75.97, tol: 1.0}               # RDE's own train_log: best R1 75.97 (epoch 45)
+  tbps_clip:
+    type: factory
+    factory: build_tbps_clip
+    status: unverified                                          # written against TBPS-CLIP ba090bc; gate not run
+    args: {repo_root: third_party/TBPS-CLIP, config: third_party/TBPS-CLIP/config/config.yaml, ckpt: third_party/TBPS-CLIP/checkpoints/cuhk/full/ViT-B-16.pth, batch: 32}
+    per_benchmark:
+      icfg: {ckpt: third_party/TBPS-CLIP/checkpoints/icfg/full/ViT-B-16.pth}
+      rstp: {ckpt: third_party/TBPS-CLIP/checkpoints/rstp/full/ViT-B-16.pth}
+    gate: {benchmark: cuhk, r1: 73.54, tol: 1.0}               # as tabulated by ICL (CVPR 2025)
+  tbps_clip_simplified:
+    type: factory
+    factory: build_tbps_clip
+    status: unverified
+    args: {repo_root: third_party/TBPS-CLIP, config: third_party/TBPS-CLIP/config/s.config.yaml, ckpt: third_party/TBPS-CLIP/checkpoints/cuhk/simplified/simplified-ViT-B-16.pth, batch: 32}
+    per_benchmark:
+      icfg: {ckpt: third_party/TBPS-CLIP/checkpoints/icfg/simplified/simplified-ViT-B-16.pth}
+      rstp: {ckpt: third_party/TBPS-CLIP/checkpoints/rstp/simplified/simplified-ViT-B-16.pth}
+    gate: null                                                  # no published number found; record the measured value
+  rasa:
+    type: factory
+    factory: build_rasa
+    status: unverified                                          # written against RaSa bd16aa1; needs transformers 4.8.1 + bert-base-uncased
+    args: {repo_root: third_party/RaSa, config: third_party/RaSa/configs/PS_cuhk_pedes.yaml, ckpt: third_party/RaSa/checkpoints/cuhk/rasa_cuhk_checkpoint.pth, k_test: 128}
+    per_benchmark:
+      icfg: {config: third_party/RaSa/configs/PS_icfg_pedes.yaml, ckpt: third_party/RaSa/checkpoints/icfg/rasa_icfg_checkpoint.pth}
+      rstp: {config: third_party/RaSa/configs/PS_rstp_reid.yaml, ckpt: third_party/RaSa/checkpoints/rstp/rasa_rstp_checkpoint.pth}
+    gate: {benchmark: cuhk, r1: 76.51, tol: 1.0}               # RaSa README
+
+  # ---------------- E6 fine-tuning arms (plan B) --------------------------------
+  IRRA_PK_s0:
+    type: sar_person
+    status: verified
+    args: {encoder: clip, pretrain: ViT-B/16, img_size: [384, 128], full_finetune: true, ckpt: runs/IRRA_PK_s0/lora_ckpt.pt}
+    gate: null
+  IRRA_C1_s0:
+    type: sar_person
+    status: verified
+    args: {encoder: clip, pretrain: ViT-B/16, img_size: [384, 128], full_finetune: true, ckpt: runs/IRRA_C1_s0/lora_ckpt.pt}
+    gate: null
+  IRRA_PKA_s0:
+    type: sar_person
+    status: verified
+    args: {encoder: clip, pretrain: ViT-B/16, img_size: [384, 128], full_finetune: true, ckpt: runs/IRRA_PKA_s0/lora_ckpt.pt}
+    gate: null
+  IRRA_C1A_s0:
+    type: sar_person
+    status: verified
+    args: {encoder: clip, pretrain: ViT-B/16, img_size: [384, 128], full_finetune: true, ckpt: runs/IRRA_C1A_s0/lora_ckpt.pt}
+    gate: null
+  IRRA_PK_s1:
+    type: sar_person
+    status: verified
+    args: {encoder: clip, pretrain: ViT-B/16, img_size: [384, 128], full_finetune: true, ckpt: runs/IRRA_PK_s1/lora_ckpt.pt}
+    gate: null
+  IRRA_C1_s1:
+    type: sar_person
+    status: verified
+    args: {encoder: clip, pretrain: ViT-B/16, img_size: [384, 128], full_finetune: true, ckpt: runs/IRRA_C1_s1/lora_ckpt.pt}
+    gate: null
+  IRRA_PKA_s1:
+    type: sar_person
+    status: verified
+    args: {encoder: clip, pretrain: ViT-B/16, img_size: [384, 128], full_finetune: true, ckpt: runs/IRRA_PKA_s1/lora_ckpt.pt}
+    gate: null
+  IRRA_C1A_s1:
+    type: sar_person
+    status: verified
+    args: {encoder: clip, pretrain: ViT-B/16, img_size: [384, 128], full_finetune: true, ckpt: runs/IRRA_C1A_s1/lora_ckpt.pt}
+    gate: null
+  IRRA_PK_s2:
+    type: sar_person
+    status: verified
+    args: {encoder: clip, pretrain: ViT-B/16, img_size: [384, 128], full_finetune: true, ckpt: runs/IRRA_PK_s2/lora_ckpt.pt}
+    gate: null
+  IRRA_C1_s2:
+    type: sar_person
+    status: verified
+    args: {encoder: clip, pretrain: ViT-B/16, img_size: [384, 128], full_finetune: true, ckpt: runs/IRRA_C1_s2/lora_ckpt.pt}
+    gate: null
+  IRRA_PKA_s2:
+    type: sar_person
+    status: verified
+    args: {encoder: clip, pretrain: ViT-B/16, img_size: [384, 128], full_finetune: true, ckpt: runs/IRRA_PKA_s2/lora_ckpt.pt}
+    gate: null
+  IRRA_C1A_s2:
+    type: sar_person
+    status: verified
+    args: {encoder: clip, pretrain: ViT-B/16, img_size: [384, 128], full_finetune: true, ckpt: runs/IRRA_C1A_s2/lora_ckpt.pt}
+    gate: null
+  RDE_ctrl_s0:
+    type: factory
+    factory: build_rde
+    status: pending
+    args: {repo_root: third_party/RDE/2024-CVPR-RDE, config: runs/RDE_ctrl_s0/configs.yaml, ckpt: runs/RDE_ctrl_s0/best.pth, fusion: mean}
+    gate: null
+  RDE_C1_s0:
+    type: factory
+    factory: build_rde
+    status: pending
+    args: {repo_root: third_party/RDE/2024-CVPR-RDE, config: runs/RDE_C1_s0/configs.yaml, ckpt: runs/RDE_C1_s0/best.pth, fusion: mean}
+    gate: null
+  RDE_ctrl_s1:
+    type: factory
+    factory: build_rde
+    status: pending
+    args: {repo_root: third_party/RDE/2024-CVPR-RDE, config: runs/RDE_ctrl_s1/configs.yaml, ckpt: runs/RDE_ctrl_s1/best.pth, fusion: mean}
+    gate: null
+  RDE_C1_s1:
+    type: factory
+    factory: build_rde
+    status: pending
+    args: {repo_root: third_party/RDE/2024-CVPR-RDE, config: runs/RDE_C1_s1/configs.yaml, ckpt: runs/RDE_C1_s1/best.pth, fusion: mean}
+    gate: null
+  RDE_ctrl_s2:
+    type: factory
+    factory: build_rde
+    status: pending
+    args: {repo_root: third_party/RDE/2024-CVPR-RDE, config: runs/RDE_ctrl_s2/configs.yaml, ckpt: runs/RDE_ctrl_s2/best.pth, fusion: mean}
+    gate: null
+  RDE_C1_s2:
+    type: factory
+    factory: build_rde
+    status: pending
+    args: {repo_root: third_party/RDE/2024-CVPR-RDE, config: runs/RDE_C1_s2/configs.yaml, ckpt: runs/RDE_C1_s2/best.pth, fusion: mean}
+    gate: null
+
+  # ---------------- smoke test only (no weights, no GPU) ------------------------
+  mock:
+    type: sar_person
+    status: verified
+    args: {encoder: mock}
+    gate: null
