@@ -77,3 +77,39 @@ def test_decompose_zero_excess_when_occlusion_equals_control():
     assert ex["lo"] < 0 < ex["hi"]                     # no occlusion-specific excess
     v = h2_verdict(d, "deg_max")
     assert v["pass"] is False and v["n_cells"] == 1
+
+
+def test_decompose_reports_each_geometry_and_unmatched_cells():
+    rng = np.random.default_rng(7)
+    nq, ng, k = 200, 1500, 6
+    pids = np.repeat(np.arange(nq // 2), 2).astype(str)
+    cells = {"clean": _cell("clean", _pos_ranks_iid(nq, k, ng, 40.0, rng), ng)}
+    for lv, sc in zip((10, 20, 30), (25.0, 15.0, 9.0)):
+        cells[f"deg_blur_l{lv:02d}"] = _cell("d", _pos_ranks_iid(nq, k, ng, sc, rng), ng)
+    cells["torso_l30"] = _cell("t", _pos_ranks_iid(nq, k, ng, 12.0, rng), ng)    # inside the control range
+    cells["foliage_l50"] = _cell("f", _pos_ranks_iid(nq, k, ng, 3.0, rng), ng)   # far beyond it
+    run = Run("toy", "cuhk", pids, cells)
+    w = identity_weights(pids, B=200, seed=0)
+    d = decompose(run, w, ["blur"], [10, 20, 30], cells=["torso_l30", "foliage_l50"], n_mc=32)
+    assert set(d["by_geometry"]) == {"torso", "foliage"}
+    assert d["grid"]["n_cells_matched_deg_max"] == 1 and d["grid"]["n_cells_deg_max"] == 2
+    t = h2_verdict(d, "deg_max", "torso")
+    assert t["n_cells"] == 1 and t["est"] is not None
+    f = h2_verdict(d, "deg_max", "foliage")
+    assert f["pass"] is None and f["n_cells"] == 0 and f["n_cells_total"] == 1
+    assert h2_verdict(d, "null", "foliage")["n_cells"] == 1
+
+
+def test_analyze_level_sets_and_domain():
+    import yaml
+    from pathlib import Path
+    from orp2.cli.analyze import deg_level_sets, in_domain_of
+    cfg = yaml.safe_load((Path(__file__).resolve().parents[1] / "configs" / "v2" / "orp_v2.yaml")
+                         .read_text(encoding="utf-8"))
+    ls = deg_level_sets(cfg)
+    assert ls["prereg"] == [10, 20, 30, 40, 50, 60, 70, 80]
+    assert {90, 100, 200} <= set(ls["extended"]) and set(ls["prereg"]) < set(ls["extended"])
+    models = {"D": {"in_domain": ["cuhk"]}, "rde": {}}
+    assert in_domain_of("D", models, "cuhk") and not in_domain_of("D", models, "icfg")
+    assert in_domain_of("rde", models, "icfg") and in_domain_of("rde+dba", models, "rstp")
+    assert in_domain_of("unknown_model", models, "icfg")

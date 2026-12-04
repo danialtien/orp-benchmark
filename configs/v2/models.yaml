@@ -6,6 +6,9 @@
 #       model's own release; tol = allowed deviation in points.
 # status: verified | unverified (adapter written, gate not yet run) | pending
 #         (third-party code not cloned yet, see third_party/README.md)
+# in_domain: benchmarks the model was trained on (default: every benchmark, i.e.
+#       one checkpoint per training set via per_benchmark). Rows outside it are
+#       cross-domain: reported, but not counted for G1.
 
 models:
   # ---------------- KSC models (sar_person harness, verified in the KSC paper) --
@@ -32,6 +35,7 @@ models:
     status: verified
     args: {encoder: clip, pretrain: ViT-B/16, img_size: [384, 128], full_finetune: true, ckpt: ../Dataset/Result/260915/isatmp_D_cuhk_author_sdm/0928_lora_ckpt.pt}
     gate: {benchmark: cuhk, r1: 67.53, tol: 0.5}
+    in_domain: [cuhk]       # CUHK-PEDES checkpoint only: ICFG/RSTP rows are cross-domain and do not count for G1
   DA_s0:
     type: sar_person
     status: verified

@@ -180,6 +180,23 @@ python tools/run_v2.py analyze           # -> results_v2/report.md
 `runs_v2/<model>/<benchmark>/<cell>/metrics.json` (+ `features.npz`),
 `results_v2/{summary.csv, decomposition.json, h2.csv, comparisons.csv, tau.json, report.md}`.
 
+### Terminal logs
+
+Every Python entry point (`tools/`, `scripts/`, `analysis/`, `orp2/`, `sar_person/`)
+copies what it prints, including the output of the processes it starts and any
+traceback, to `logs/<date>/<time>_<command>.log`, e.g.
+`logs/2026-12-03/120455_run_v2_score_rde.log`. The terminal shows the same output
+as before. Each log starts with the full command, working directory, host, Python,
+git commit and `CUDA_VISIBLE_DEVICES`, and ends with the duration and exit status;
+`logs/index.tsv` has one line per finished command. Progress bars are kept as
+their final state only.
+
+    python tools/logrun.py bash scripts/run_all.sh eval   # log any other command
+    ORP_LOG=0 python tools/run_v2.py analyze               # no log for this run
+                                                           # (PowerShell: $env:ORP_LOG="0")
+
+`ORP_LOG_DIR` moves the logs elsewhere. `logs/` is git-ignored. Code: `orp2/termlog.py`.
+
 ## 8. What is new in this branch
 
 ```

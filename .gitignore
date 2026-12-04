@@ -19,3 +19,5 @@ results_v2/
 third_party/*
 !third_party/README.md
 !third_party/fetch_third_party.ps1
+# terminal logs (orp2/termlog.py)
+logs/

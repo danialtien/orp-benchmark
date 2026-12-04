@@ -22,6 +22,17 @@ degradation_control:
   root: "runs/degraded"                    # orp2.degradation writes images/ + manifests/
   matching: "read every control curve at the occlusion cell's Ret_R@1 (orp2.matched)"
   conservative_control: deg_max            # per cell, the kind with the largest matched log Div
+  # AMENDMENT 2026-12-04 (after the first E1-E3 read-out, before any G1 decision):
+  # the pre-registered levels (<= 0.8) never pushed Rank-1 as low as the heaviest
+  # occlusion cells, so those cells had no matched control and dropped out of the
+  # grid mean (CUHK 11/15, ICFG 7/15 cells kept). The extra levels only widen the
+  # range each control covers; matching, deg_max and the G1 statistic are unchanged.
+  # analyze reports G1 on both level sets ("prereg" and "extended") with n_cells.
+  extended_levels:
+    blur: [0.9, 1.0, 1.25, 1.5, 2.0]       # sigma 4.1 ... 8.5
+    noise: [0.9, 1.0, 1.25, 1.5, 2.0]      # std 40.5 ... 90
+    downscale: [0.9, 1.0]                  # 0.19x, 0.10x (saturates at L ~ 1.06)
+    jpeg: [0.9, 1.0]                       # quality 14, 5 (floor)
 
 # ---- E3: k null model ---------------------------------------------------------
 null_model:
@@ -47,6 +58,7 @@ gates:
   G1:   # H2: occlusion is more than generic degradation (after E1-E3)
     statistic: "grid-mean (log Div_occ - log Div_deg_max), CI lower bound > 0"
     min_models: 4
+    scope: "per benchmark, over models scored in-domain (models.yaml in_domain); reported on prereg and extended control levels"
     on_fail: "reframe as degradation-tail robustness; keep E1/E3/E4"
   G2:   # every model's adapter reproduces its clean CUHK-PEDES R@1 (models.yaml gate)
     statistic: "|R@1 - gate.r1| <= gate.tol"

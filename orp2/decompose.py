@@ -88,6 +88,7 @@ def _decompose(run, w, kinds, levels, cells, n_mc, seed) -> Dict:
     per_cell: Dict[str, Dict] = {}
     excess_rows: Dict[str, List[np.ndarray]] = {"null": [], "deg_max": [],
                                                 **{f"deg_{k}": [] for k in curves}}
+    row_cells: Dict[str, List[str]] = {k: [] for k in excess_rows}   # cell of each row (per-geometry means)
     for c in cells:
         if c not in run.cells:
             continue
@@ -99,6 +100,7 @@ def _decompose(run, w, kinds, levels, cells, n_mc, seed) -> Dict:
         rec = {"ret_r1": summarize(ret_r1), "log_div_occ": summarize(occ),
                "log_div_null": summarize(nl), "excess_vs_null": summarize(occ - nl)}
         excess_rows["null"].append(occ - nl)
+        row_cells["null"].append(c)
         degs = []
         for k, (X, Y) in curves.items():
             d = interp_rep(ret_r1, X, Y)
@@ -106,6 +108,7 @@ def _decompose(run, w, kinds, levels, cells, n_mc, seed) -> Dict:
             rec[f"log_div_deg_{k}"] = summarize(d)
             rec[f"excess_vs_deg_{k}"] = summarize(occ - d)
             excess_rows[f"deg_{k}"].append(occ - d)
+            row_cells[f"deg_{k}"].append(c)
         if degs:
             with warnings.catch_warnings():            # all-NaN = no control reached this R@1
                 warnings.simplefilter("ignore", RuntimeWarning)
@@ -113,24 +116,51 @@ def _decompose(run, w, kinds, levels, cells, n_mc, seed) -> Dict:
             rec["log_div_deg_max"] = summarize(dmax)
             rec["excess_vs_deg_max"] = summarize(occ - dmax)
             excess_rows["deg_max"].append(occ - dmax)
+            row_cells["deg_max"].append(c)
         per_cell[c] = rec
 
-    grid = {}
+    grid: Dict = {}
+    by_geom: Dict[str, Dict] = {}
     for k, rows in excess_rows.items():
-        if rows:
-            M = np.stack(rows, 1)                       # (B+1, n_cells)
-            with warnings.catch_warnings():
-                warnings.simplefilter("ignore", RuntimeWarning)
-                grid[f"mean_excess_vs_{k}"] = summarize(np.nanmean(M, axis=1))
-            grid[f"n_cells_matched_{k}"] = int(np.isfinite(M[0]).sum())
+        if not rows:
+            continue
+        M = np.stack(rows, 1)                           # (B+1, n_cells)
+        grid.update(_grid_mean(M, k))
+        geoms = [geom_of(c) for c in row_cells[k]]
+        for g in dict.fromkeys(geoms):                  # per occluder geometry, same statistic
+            cols = [i for i, gg in enumerate(geoms) if gg == g]
+            by_geom.setdefault(g, {}).update(_grid_mean(M[:, cols], k))
     return {"model": run.model, "benchmark": run.benchmark, "cells": per_cell,
-            "grid": grid, "kinds": list(curves), "B": w.B}
+            "grid": grid, "by_geometry": by_geom, "kinds": list(curves), "B": w.B}
 
 
-def h2_verdict(dec: Dict, control: str = "deg_max") -> Dict:
-    """G1 / H2: grid-mean occlusion excess over ``control``, CI must exclude 0."""
-    s = dec["grid"].get(f"mean_excess_vs_{control}")
+def geom_of(cell: str) -> str:
+    """'foliage_l30' -> 'foliage'."""
+    return cell.rsplit("_l", 1)[0]
+
+
+def _grid_mean(M: np.ndarray, k: str) -> Dict:
+    """Mean excess over the matched cells of M (B+1, n), NaN = unmatched cell."""
+    n = int(np.isfinite(M[0]).sum())
+    out: Dict = {f"n_cells_matched_{k}": n, f"n_cells_{k}": int(M.shape[1])}
+    if n:
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", RuntimeWarning)
+            out[f"mean_excess_vs_{k}"] = summarize(np.nanmean(M, axis=1))
+    return out
+
+
+def h2_verdict(dec: Dict, control: str = "deg_max", geometry: str | None = None) -> Dict:
+    """G1 / H2: grid-mean occlusion excess over ``control``, CI must exclude 0.
+
+    ``geometry`` restricts the mean to one occluder shape (descriptive; G1
+    itself is the whole-grid mean).
+    """
+    g = dec["grid"] if geometry is None else dec.get("by_geometry", {}).get(geometry, {})
+    n = g.get(f"n_cells_matched_{control}")
+    s = g.get(f"mean_excess_vs_{control}")
     if s is None:
-        return {"pass": None, "reason": f"no {control} control cells"}
+        return {"pass": None, "reason": f"no matched {control} cells", "n_cells": n or 0,
+                "n_cells_total": g.get(f"n_cells_{control}")}
     return {"pass": bool(s["lo"] > 0), "est": float(s["est"]), "lo": float(s["lo"]),
-            "hi": float(s["hi"]), "n_cells": dec["grid"].get(f"n_cells_matched_{control}")}
+            "hi": float(s["hi"]), "n_cells": n, "n_cells_total": g.get(f"n_cells_{control}")}
