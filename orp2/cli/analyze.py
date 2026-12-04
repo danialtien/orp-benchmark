@@ -8,7 +8,11 @@ Writes to ``--out``:
                          endpoint AUC_abs(mINP) [CI], AUC_abs(R@1), AURC(mINP),
                          AUC_abs(SO@10), mean Div
     decomposition.json   per cell: log Div_occ = null + degradation + excess
-    h2.csv               G1 / H2: grid-mean occlusion excess over each control
+    h2.csv               H2: mean occlusion excess over each control, for the
+                         whole grid and per occluder geometry, on the
+                         pre-registered ("prereg") and the extended control levels
+    g1.csv               G1 verdict per benchmark and level set: how many
+                         in-domain models pass (excess over deg_max, CI > 0)
     comparisons.csv      configured pairs (C1 vs its control, remedy vs base):
                          d AUC_abs(mINP) [CI], d clean R@1 [CI], G3 verdict
     tau.json             H3: Kendall tau between metric rankings on ORP and
@@ -51,6 +55,23 @@ def auc_rep(run: Run, w: BS.Weights, key: str, cfg, relative: bool = False) -> n
     return 100 * tot / len(geoms)
 
 
+def deg_level_sets(cfg) -> Dict[str, List[int]]:
+    """{"prereg": pre-registered levels, "extended": + the 2026-12-04 amendment} in percent."""
+    dc = cfg["degradation_control"]
+    pre = sorted({int(round(100 * float(l))) for l in dc["levels"]})
+    ext = set(pre)
+    for lv in (dc.get("extended_levels") or {}).values():
+        ext |= {int(round(100 * float(l))) for l in lv}
+    return {"prereg": pre, "extended": sorted(ext)}
+
+
+def in_domain_of(model: str, models: Dict[str, dict], bench: str) -> bool:
+    """False only when models.yaml limits the model to other training sets."""
+    entry = models.get(model) or models.get(model.split("+")[0]) or {}
+    dom = entry.get("in_domain")
+    return True if dom is None else bench in dom
+
+
 def clean_rep(run: Run, w: BS.Weights, key: str) -> np.ndarray:
     return 100 * w.mean(run.cells["clean"].data[key])
 
@@ -74,7 +95,13 @@ def main(argv=None):
     out.mkdir(parents=True, exist_ok=True)
     cells = grid_cells(cfg)
     kinds = cfg["degradation_control"]["kinds"]
-    dlevels = [int(round(100 * l)) for l in cfg["degradation_control"]["levels"]]
+    level_sets = deg_level_sets(cfg)
+    geoms = list(cfg["grid"]["geometries"])
+    try:
+        from orp2.adapters import load_models
+        models_cfg = load_models()
+    except (OSError, KeyError, ImportError):
+        models_cfg = {}
 
     runs: Dict[tuple, Run] = {}
     for model, benches in discover(Path(a.root)).items():
@@ -102,7 +129,8 @@ def main(argv=None):
             print(f"[skip] {m}/{b}: query set differs from the benchmark's first model")
             continue
         prim = BS.summarize(auc_rep(r, w, "inp", cfg))
-        row = {"model": m, "benchmark": b,
+        dom = in_domain_of(m, models_cfg, b)
+        row = {"model": m, "benchmark": b, "in_domain": dom,
                "clean_R1": clean_rep(r, w, "hit1")[0], "clean_mAP": clean_rep(r, w, "ap")[0],
                "clean_mINP": clean_rep(r, w, "inp")[0],
                "AUCabs_mINP": prim["est"], "AUCabs_mINP_lo": prim["lo"], "AUCabs_mINP_hi": prim["hi"],
@@ -110,12 +138,27 @@ def main(argv=None):
                "AURC_mINP": auc_rep(r, w, "inp", cfg, relative=True)[0],
                "AUCabs_SO10": auc_rep(r, w, "so10", cfg)[0]}
         summary.append(row)
-        if any(f"deg_{k}_l{l:02d}" in r.cells for k in kinds for l in dlevels):
-            d = decompose(r, w, kinds, dlevels, cells, n_mc=cfg["null_model"]["n_mc"], seed=seed)
-            decomp[f"{m}/{b}"] = d
+        has = {ls: any(f"deg_{k}_l{l:02d}" in r.cells for k in kinds for l in lv)
+               for ls, lv in level_sets.items()}
+        extra = any(f"deg_{k}_l{l:02d}" in r.cells for k in kinds
+                    for l in set(level_sets["extended"]) - set(level_sets["prereg"]))
+        if not has["prereg"]:
+            continue
+        n_mc = cfg["null_model"]["n_mc"]
+        d_pre = decompose(r, w, kinds, level_sets["prereg"], cells, n_mc=n_mc, seed=seed)
+        # until a model's extra levels are scored, its "extended" rows repeat prereg
+        # (flagged ext_scored=False) so the G1 count over models stays complete
+        d_ext = (decompose(r, w, kinds, level_sets["extended"], cells, n_mc=n_mc, seed=seed)
+                 if extra else d_pre)
+        decomp[f"{m}/{b}"] = d_ext
+        if extra:
+            decomp[f"{m}/{b}@prereg"] = d_pre
+        for ls, d in (("prereg", d_pre), ("extended", d_ext)):
             for ctrl in ["null", "deg_max", *[f"deg_{k}" for k in d["kinds"]]]:
-                v = h2_verdict(d, ctrl)
-                h2rows.append({"model": m, "benchmark": b, "control": ctrl, **v})
+                for scope in [None, *geoms]:
+                    v = h2_verdict(d, ctrl, scope)
+                    h2rows.append({"model": m, "benchmark": b, "in_domain": dom, "levels": ls,
+                                   "ext_scored": extra, "scope": scope or "grid", "control": ctrl, **v})
 
     with open(out / "summary.csv", "w", newline="", encoding="utf-8") as f:
         if summary:
@@ -137,6 +180,28 @@ def main(argv=None):
             wr = csv.DictWriter(f, fieldnames=sorted({k for r_ in h2rows for k in r_}))
             wr.writeheader()
             wr.writerows(h2rows)
+
+    # ---- G1: per benchmark and level set, over in-domain models -----------
+    g1rows = []
+    need = cfg["gates"]["G1"]["min_models"]
+    for b in cfg["benchmarks"]:
+        for ls in level_sets:
+            hs = [h for h in h2rows if h["benchmark"] == b and h["levels"] == ls
+                  and h["scope"] == "grid" and h["control"] == "deg_max" and h["in_domain"]]
+            if not hs:
+                continue
+            npass = sum(1 for h in hs if h.get("pass"))
+            g1rows.append({"benchmark": b, "levels": ls, "n_models": len(hs), "n_pass": npass,
+                           "min_models": need, "G1_pass": npass >= need,
+                           "passing": " ".join(h["model"] for h in hs if h.get("pass")),
+                           "cells_matched": " ".join(
+                               f"{h['model']}:{h.get('n_cells')}/{h.get('n_cells_total')}"
+                               + ("" if h["ext_scored"] or ls == "prereg" else "*") for h in hs)})
+    with open(out / "g1.csv", "w", newline="", encoding="utf-8") as f:
+        if g1rows:
+            wr = csv.DictWriter(f, fieldnames=list(g1rows[0]))
+            wr.writeheader()
+            wr.writerows(g1rows)
 
     # ---- pairwise comparisons (G3) -----------------------------------------
     comp = []
@@ -193,19 +258,49 @@ def main(argv=None):
     # ---- report -----------------------------------------------------------
     L = ["# ORP v2 results", "", f"Bootstrap: paired identity-level, B = {B}, seed {seed}.", "",
          "## Summary (primary endpoint: AUC_abs(mINP))", "",
-         "| model | bench | clean R@1 | clean mINP | AUC_abs mINP [95% CI] | AURC mINP | AUC_abs SO@10 |",
-         "|---|---|---|---|---|---|---|"]
+         "| model | bench | domain | clean R@1 | clean mINP | AUC_abs mINP [95% CI] | AURC mINP | AUC_abs SO@10 |",
+         "|---|---|---|---|---|---|---|---|"]
     for r_ in summary:
-        L.append(f"| {r_['model']} | {r_['benchmark']} | {r_['clean_R1']:.2f} | {r_['clean_mINP']:.2f} | "
+        L.append(f"| {r_['model']} | {r_['benchmark']} | {'in' if r_['in_domain'] else 'cross'} | "
+                 f"{r_['clean_R1']:.2f} | {r_['clean_mINP']:.2f} | "
                  f"{r_['AUCabs_mINP']:.2f} [{r_['AUCabs_mINP_lo']:.2f}, {r_['AUCabs_mINP_hi']:.2f}] | "
                  f"{r_['AURC_mINP']:.2f} | {r_['AUCabs_SO10']:.2f} |")
+    def _h(h):
+        n = f"{h.get('n_cells')}/{h.get('n_cells_total')}"
+        if h.get("est") is None:
+            return f"n/a | {n} | -"
+        return f"{h['est']:.3f} [{h['lo']:.3f}, {h['hi']:.3f}] | {n} | {h['pass']}"
+    if g1rows:
+        L += ["", "## G1 (excess over deg_max, CI > 0, on >= "
+              f"{need} in-domain models per benchmark)", "",
+              "`*` = extended control levels not scored yet for that model (prereg values repeated).", "",
+              "| bench | levels | models | pass | G1 | passing | matched cells |", "|---|---|---|---|---|---|---|"]
+        for g in g1rows:
+            L.append(f"| {g['benchmark']} | {g['levels']} | {g['n_models']} | {g['n_pass']} | "
+                     f"{'PASS' if g['G1_pass'] else 'fail'} | {g['passing']} | {g['cells_matched']} |")
     if h2rows:
-        L += ["", "## H2 / G1: grid-mean occlusion excess in log Div", "",
-              "| model | bench | control | excess [95% CI] | pass |", "|---|---|---|---|---|"]
-        for h in h2rows:
-            if h.get("est") is not None:
-                L.append(f"| {h['model']} | {h['benchmark']} | {h['control']} | "
-                         f"{h['est']:.3f} [{h['lo']:.3f}, {h['hi']:.3f}] | {h['pass']} |")
+        for ls in level_sets:
+            rows = [h for h in h2rows if h["levels"] == ls and h["scope"] == "grid"
+                    and (ls == "prereg" or h["ext_scored"])]
+            if not rows:
+                continue
+            L += ["", f"## H2: grid-mean occlusion excess in log Div ({ls} control levels)", "",
+                  "| model | bench | domain | control | excess [95% CI] | cells | pass |",
+                  "|---|---|---|---|---|---|---|"]
+            for h in rows:
+                L.append(f"| {h['model']} | {h['benchmark']} | {'in' if h['in_domain'] else 'cross'} | "
+                         f"{h['control']} | {_h(h)} |")
+        for ls in level_sets:
+            rows = [h for h in h2rows if h["levels"] == ls and h["scope"] != "grid"
+                    and h["control"] == "deg_max" and (ls == "prereg" or h["ext_scored"])]
+            if not rows:
+                continue
+            L += ["", f"## H2 by occluder geometry: excess over deg_max ({ls} control levels)", "",
+                  "| model | bench | domain | geometry | excess [95% CI] | cells | CI > 0 |",
+                  "|---|---|---|---|---|---|---|"]
+            for h in rows:
+                L.append(f"| {h['model']} | {h['benchmark']} | {'in' if h['in_domain'] else 'cross'} | "
+                         f"{h['scope']} | {_h(h)} |")
     if comp:
         L += ["", "## Comparisons / G3", "", "| base | new | bench | d AUC_abs mINP | d clean R@1 | G3 |",
               "|---|---|---|---|---|---|"]
@@ -222,4 +317,6 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    import sys as _sys, pathlib as _pl; _sys.path.append(str(_pl.Path(__file__).resolve().parents[2]))  # terminal log -> logs/, see orp2/termlog.py
+    from orp2.termlog import start_logging; start_logging()
     main()

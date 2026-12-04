@@ -221,4 +221,6 @@ class _DualRNG:
 
 
 if __name__ == "__main__":
+    import sys as _sys, pathlib as _pl; _sys.path.append(str(_pl.Path(__file__).resolve().parents[1]))  # terminal log -> logs/, see orp2/termlog.py
+    from orp2.termlog import start_logging; start_logging()
     main()

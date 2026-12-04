@@ -7,12 +7,17 @@ the ORP occlusion cells do, with the same per-image seeding
 (``sar_person.occlude_bench._seed_for``), so a control cell and an occlusion
 cell differ only in what was done to the pixels.
 
-Kinds and their severity map (level L in [0, 1]):
+Kinds and their severity map (level L >= 0; the pre-registered grid is
+L = 0.1 ... 0.8, the 2026-12-04 amendment extends it, see ``extended_levels``
+in configs/v2/orp_v2.yaml):
 
     blur       Gaussian blur, sigma = 0.5 + 4 L          (as occlude_bench.blur)
-    downscale  resize to (1 - 0.9 L) of the size (bicubic) and back up
+    downscale  resize to max(1 - 0.9 L, 0.05) of the size (bicubic) and back up
     jpeg       re-encode at quality round(95 - 90 L), clipped to [5, 95]
     noise      additive Gaussian noise, std = 45 L       (as occlude_bench.noise)
+
+blur and noise stay meaningful above L = 1 (sigma 8.5 / std 90 at L = 2);
+downscale saturates at L ~ 1.06 and jpeg at L = 1.0, so their grids stop there.
 
 Severities do not need to match occlusion levels: the analysis reads every
 control curve at the Rank-1 retention of each occlusion cell
@@ -145,10 +150,24 @@ def main(argv: List[str] | None = None) -> None:
             written.append({"kind": kind, "level": lv, "manifest": str(p),
                             "gallery": len(d.gallery)})
             log.info("[deg] %s: %d images", d.name, len(d.gallery))
+    # merge with an existing index: the extended levels are written by
+    # separate per-kind calls and must not drop the pre-registered entries
     idx = out_root / f"index_{bench}_deg.json"
-    idx.write_text(json.dumps({"clean": es.name, "controls": written}, indent=2), encoding="utf-8")
-    print(json.dumps({"index": str(idx), "n_manifests": len(written)}, indent=2))
+    merged: Dict[str, Dict] = {}
+    if idx.exists():
+        try:
+            for c in json.loads(idx.read_text(encoding="utf-8")).get("controls", []):
+                merged[Path(c["manifest"]).name] = c
+        except (ValueError, KeyError):
+            log.warning("[deg] unreadable %s; rewriting it", idx)
+    for c in written:
+        merged[Path(c["manifest"]).name] = c
+    controls = sorted(merged.values(), key=lambda c: (c["kind"], c["level"]))
+    idx.write_text(json.dumps({"clean": es.name, "controls": controls}, indent=2), encoding="utf-8")
+    print(json.dumps({"index": str(idx), "n_written": len(written), "n_manifests": len(controls)}, indent=2))
 
 
 if __name__ == "__main__":
+    import sys as _sys, pathlib as _pl; _sys.path.append(str(_pl.Path(__file__).resolve().parents[1]))  # terminal log -> logs/, see orp2/termlog.py
+    from orp2.termlog import start_logging; start_logging()
     main()

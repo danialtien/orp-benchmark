@@ -78,6 +78,8 @@ def main():
 
 
 if __name__ == "__main__" and "--oof" not in __import__("sys").argv:
+    import sys as _sys, pathlib as _pl; _sys.path.append(str(_pl.Path(__file__).resolve().parents[1]))  # terminal log -> logs/, see orp2/termlog.py
+    from orp2.termlog import start_logging; start_logging()
     main()
 
 
@@ -104,4 +106,6 @@ def export_oof(R: Path, out: Path):
 
 
 if __name__ == "__main__" and "--oof" in sys.argv:
+    import sys as _sys, pathlib as _pl; _sys.path.append(str(_pl.Path(__file__).resolve().parents[1]))  # terminal log -> logs/, see orp2/termlog.py
+    from orp2.termlog import start_logging; start_logging()
     export_oof(Path(sys.argv[sys.argv.index("--result-root") + 1]), Path(sys.argv[sys.argv.index("--out") + 1]))

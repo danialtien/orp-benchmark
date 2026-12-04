@@ -36,6 +36,15 @@ def run(cmd, dry):
     return 0 if dry else subprocess.call([str(c) for c in cmd], cwd=REPO)
 
 
+def deg_levels(cfg, kind, which="all"):
+    """Severity levels of one control kind: pre-registered (+ the extended amendment)."""
+    dc = cfg["degradation_control"]
+    lv = [float(x) for x in dc["levels"]]
+    if which == "all":
+        lv += [float(x) for x in (dc.get("extended_levels") or {}).get(kind, [])]
+    return sorted(set(lv))
+
+
 def cells_for(cfg, bench, which, a):
     occ = REPO / cfg["grid"]["occluded_root"] / "manifests"
     deg = REPO / cfg["degradation_control"]["root"] / "manifests"
@@ -49,7 +58,7 @@ def cells_for(cfg, bench, which, a):
                 out.append((tag, ["--manifest", str(occ / f"{bench}_{tag}.json")]))
     if "deg" in which:
         for k in cfg["degradation_control"]["kinds"]:
-            for lv in cfg["degradation_control"]["levels"]:
+            for lv in deg_levels(cfg, k):
                 tag = f"deg_{k}_l{int(round(100 * lv)):02d}"
                 out.append((tag, ["--manifest", str(deg / f"{bench}_{tag}.json")]))
     if "oof" in which:
@@ -63,10 +72,11 @@ def cmd_degrade(a, cfg):
     dc = cfg["degradation_control"]
     rc = 0
     for b in a.benchmarks or cfg["benchmarks"]:
-        rc |= run([sys.executable, "-m", "orp2.degradation", "--benchmark", b,
-                   "--data-root", a.data_root, "--evalset-cache", str(REPO / "runs" / "evalsets"),
-                   "--kinds", *dc["kinds"], "--levels", *map(str, dc["levels"]),
-                   "--out-root", str(REPO / dc["root"]), "--workers", str(a.workers)], a.dry_run)
+        for k in dc["kinds"]:                  # one call per kind: the extended levels differ by kind
+            rc |= run([sys.executable, "-m", "orp2.degradation", "--benchmark", b,
+                       "--data-root", a.data_root, "--evalset-cache", str(REPO / "runs" / "evalsets"),
+                       "--kinds", k, "--levels", *map(str, deg_levels(cfg, k)),
+                       "--out-root", str(REPO / dc["root"]), "--workers", str(a.workers)], a.dry_run)
     return rc
 
 
@@ -163,4 +173,6 @@ def main():
 
 
 if __name__ == "__main__":
+    import sys as _sys, pathlib as _pl; _sys.path.append(str(_pl.Path(__file__).resolve().parents[1]))  # terminal log -> logs/, see orp2/termlog.py
+    from orp2.termlog import start_logging; start_logging()
     main()
