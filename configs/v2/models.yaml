@@ -95,97 +95,115 @@ models:
     status: verified
     args: {encoder: clip, pretrain: ViT-B/16, img_size: [384, 128], full_finetune: true, ckpt: runs/IRRA_PK_s0/lora_ckpt.pt}
     gate: null
+    in_domain: [cuhk]       # trained on CUHK-PEDES only (E6)
   IRRA_C1_s0:
     type: sar_person
     status: verified
     args: {encoder: clip, pretrain: ViT-B/16, img_size: [384, 128], full_finetune: true, ckpt: runs/IRRA_C1_s0/lora_ckpt.pt}
     gate: null
+    in_domain: [cuhk]       # trained on CUHK-PEDES only (E6)
   IRRA_PKA_s0:
     type: sar_person
     status: verified
     args: {encoder: clip, pretrain: ViT-B/16, img_size: [384, 128], full_finetune: true, ckpt: runs/IRRA_PKA_s0/lora_ckpt.pt}
     gate: null
+    in_domain: [cuhk]       # trained on CUHK-PEDES only (E6)
   IRRA_C1A_s0:
     type: sar_person
     status: verified
     args: {encoder: clip, pretrain: ViT-B/16, img_size: [384, 128], full_finetune: true, ckpt: runs/IRRA_C1A_s0/lora_ckpt.pt}
     gate: null
+    in_domain: [cuhk]       # trained on CUHK-PEDES only (E6)
   IRRA_PK_s1:
     type: sar_person
     status: verified
     args: {encoder: clip, pretrain: ViT-B/16, img_size: [384, 128], full_finetune: true, ckpt: runs/IRRA_PK_s1/lora_ckpt.pt}
     gate: null
+    in_domain: [cuhk]       # trained on CUHK-PEDES only (E6)
   IRRA_C1_s1:
     type: sar_person
     status: verified
     args: {encoder: clip, pretrain: ViT-B/16, img_size: [384, 128], full_finetune: true, ckpt: runs/IRRA_C1_s1/lora_ckpt.pt}
     gate: null
+    in_domain: [cuhk]       # trained on CUHK-PEDES only (E6)
   IRRA_PKA_s1:
     type: sar_person
     status: verified
     args: {encoder: clip, pretrain: ViT-B/16, img_size: [384, 128], full_finetune: true, ckpt: runs/IRRA_PKA_s1/lora_ckpt.pt}
     gate: null
+    in_domain: [cuhk]       # trained on CUHK-PEDES only (E6)
   IRRA_C1A_s1:
     type: sar_person
     status: verified
     args: {encoder: clip, pretrain: ViT-B/16, img_size: [384, 128], full_finetune: true, ckpt: runs/IRRA_C1A_s1/lora_ckpt.pt}
     gate: null
+    in_domain: [cuhk]       # trained on CUHK-PEDES only (E6)
   IRRA_PK_s2:
     type: sar_person
     status: verified
     args: {encoder: clip, pretrain: ViT-B/16, img_size: [384, 128], full_finetune: true, ckpt: runs/IRRA_PK_s2/lora_ckpt.pt}
     gate: null
+    in_domain: [cuhk]       # trained on CUHK-PEDES only (E6)
   IRRA_C1_s2:
     type: sar_person
     status: verified
     args: {encoder: clip, pretrain: ViT-B/16, img_size: [384, 128], full_finetune: true, ckpt: runs/IRRA_C1_s2/lora_ckpt.pt}
     gate: null
+    in_domain: [cuhk]       # trained on CUHK-PEDES only (E6)
   IRRA_PKA_s2:
     type: sar_person
     status: verified
     args: {encoder: clip, pretrain: ViT-B/16, img_size: [384, 128], full_finetune: true, ckpt: runs/IRRA_PKA_s2/lora_ckpt.pt}
     gate: null
+    in_domain: [cuhk]       # trained on CUHK-PEDES only (E6)
   IRRA_C1A_s2:
     type: sar_person
     status: verified
     args: {encoder: clip, pretrain: ViT-B/16, img_size: [384, 128], full_finetune: true, ckpt: runs/IRRA_C1A_s2/lora_ckpt.pt}
     gate: null
+    in_domain: [cuhk]       # trained on CUHK-PEDES only (E6)
   RDE_ctrl_s0:
     type: factory
     factory: build_rde
     status: pending
     args: {repo_root: third_party/RDE/2024-CVPR-RDE, config: runs/RDE_ctrl_s0/configs.yaml, ckpt: runs/RDE_ctrl_s0/best.pth, fusion: mean}
     gate: null
+    in_domain: [cuhk]       # trained on CUHK-PEDES only (E6)
   RDE_C1_s0:
     type: factory
     factory: build_rde
     status: pending
     args: {repo_root: third_party/RDE/2024-CVPR-RDE, config: runs/RDE_C1_s0/configs.yaml, ckpt: runs/RDE_C1_s0/best.pth, fusion: mean}
     gate: null
+    in_domain: [cuhk]       # trained on CUHK-PEDES only (E6)
   RDE_ctrl_s1:
     type: factory
     factory: build_rde
     status: pending
     args: {repo_root: third_party/RDE/2024-CVPR-RDE, config: runs/RDE_ctrl_s1/configs.yaml, ckpt: runs/RDE_ctrl_s1/best.pth, fusion: mean}
     gate: null
+    in_domain: [cuhk]       # trained on CUHK-PEDES only (E6)
   RDE_C1_s1:
     type: factory
     factory: build_rde
     status: pending
     args: {repo_root: third_party/RDE/2024-CVPR-RDE, config: runs/RDE_C1_s1/configs.yaml, ckpt: runs/RDE_C1_s1/best.pth, fusion: mean}
     gate: null
+    in_domain: [cuhk]       # trained on CUHK-PEDES only (E6)
   RDE_ctrl_s2:
     type: factory
     factory: build_rde
     status: pending
     args: {repo_root: third_party/RDE/2024-CVPR-RDE, config: runs/RDE_ctrl_s2/configs.yaml, ckpt: runs/RDE_ctrl_s2/best.pth, fusion: mean}
     gate: null
+    in_domain: [cuhk]       # trained on CUHK-PEDES only (E6)
   RDE_C1_s2:
     type: factory
     factory: build_rde
     status: pending
     args: {repo_root: third_party/RDE/2024-CVPR-RDE, config: runs/RDE_C1_s2/configs.yaml, ckpt: runs/RDE_C1_s2/best.pth, fusion: mean}
     gate: null
+    in_domain: [cuhk]       # trained on CUHK-PEDES only (E6)
 
   # ---------------- smoke test only (no weights, no GPU) ------------------------
   mock:
