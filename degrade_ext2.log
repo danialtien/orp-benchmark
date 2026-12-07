@@ -1,0 +1,362 @@
+[log] logs/2026-12-07/115200_run_v2_degrade.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.degradation --benchmark cuhk --data-root ../Dataset --evalset-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/evalsets --kinds blur --levels 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 1.25 1.5 2.0 --out-root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded --workers 8
+11:52:00 [evalset] loaded cached cuhk: {'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07}
+11:52:01 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/cuhk_deg_blur_l10.json ({'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07})
+11:52:01 [deg] cuhk_deg_blur_l10: 3074 images
+11:52:01 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/cuhk_deg_blur_l20.json ({'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07})
+11:52:01 [deg] cuhk_deg_blur_l20: 3074 images
+11:52:01 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/cuhk_deg_blur_l30.json ({'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07})
+11:52:01 [deg] cuhk_deg_blur_l30: 3074 images
+11:52:01 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/cuhk_deg_blur_l40.json ({'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07})
+11:52:01 [deg] cuhk_deg_blur_l40: 3074 images
+11:52:01 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/cuhk_deg_blur_l50.json ({'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07})
+11:52:01 [deg] cuhk_deg_blur_l50: 3074 images
+11:52:01 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/cuhk_deg_blur_l60.json ({'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07})
+11:52:01 [deg] cuhk_deg_blur_l60: 3074 images
+11:52:01 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/cuhk_deg_blur_l70.json ({'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07})
+11:52:01 [deg] cuhk_deg_blur_l70: 3074 images
+11:52:01 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/cuhk_deg_blur_l80.json ({'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07})
+11:52:01 [deg] cuhk_deg_blur_l80: 3074 images
+11:52:07 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/cuhk_deg_blur_l90.json ({'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07})
+11:52:07 [deg] cuhk_deg_blur_l90: 3074 images
+11:52:12 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/cuhk_deg_blur_l100.json ({'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07})
+11:52:12 [deg] cuhk_deg_blur_l100: 3074 images
+11:52:17 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/cuhk_deg_blur_l125.json ({'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07})
+11:52:17 [deg] cuhk_deg_blur_l125: 3074 images
+11:52:22 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/cuhk_deg_blur_l150.json ({'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07})
+11:52:22 [deg] cuhk_deg_blur_l150: 3074 images
+11:52:27 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/cuhk_deg_blur_l200.json ({'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07})
+11:52:27 [deg] cuhk_deg_blur_l200: 3074 images
+{
+  "index": "/home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/index_cuhk_deg.json",
+  "n_written": 13,
+  "n_manifests": 37
+}
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.degradation --benchmark cuhk --data-root ../Dataset --evalset-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/evalsets --kinds downscale --levels 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 --out-root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded --workers 8
+11:52:27 [evalset] loaded cached cuhk: {'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07}
+11:52:27 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/cuhk_deg_downscale_l10.json ({'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07})
+11:52:27 [deg] cuhk_deg_downscale_l10: 3074 images
+11:52:27 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/cuhk_deg_downscale_l20.json ({'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07})
+11:52:27 [deg] cuhk_deg_downscale_l20: 3074 images
+11:52:28 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/cuhk_deg_downscale_l30.json ({'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07})
+11:52:28 [deg] cuhk_deg_downscale_l30: 3074 images
+11:52:28 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/cuhk_deg_downscale_l40.json ({'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07})
+11:52:28 [deg] cuhk_deg_downscale_l40: 3074 images
+11:52:28 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/cuhk_deg_downscale_l50.json ({'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07})
+11:52:28 [deg] cuhk_deg_downscale_l50: 3074 images
+11:52:28 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/cuhk_deg_downscale_l60.json ({'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07})
+11:52:28 [deg] cuhk_deg_downscale_l60: 3074 images
+11:52:28 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/cuhk_deg_downscale_l70.json ({'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07})
+11:52:28 [deg] cuhk_deg_downscale_l70: 3074 images
+11:52:28 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/cuhk_deg_downscale_l80.json ({'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07})
+11:52:28 [deg] cuhk_deg_downscale_l80: 3074 images
+11:52:33 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/cuhk_deg_downscale_l90.json ({'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07})
+11:52:33 [deg] cuhk_deg_downscale_l90: 3074 images
+11:52:37 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/cuhk_deg_downscale_l100.json ({'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07})
+11:52:37 [deg] cuhk_deg_downscale_l100: 3074 images
+{
+  "index": "/home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/index_cuhk_deg.json",
+  "n_written": 10,
+  "n_manifests": 39
+}
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.degradation --benchmark cuhk --data-root ../Dataset --evalset-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/evalsets --kinds jpeg --levels 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 --out-root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded --workers 8
+11:52:38 [evalset] loaded cached cuhk: {'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07}
+11:52:38 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/cuhk_deg_jpeg_l10.json ({'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07})
+11:52:38 [deg] cuhk_deg_jpeg_l10: 3074 images
+11:52:38 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/cuhk_deg_jpeg_l20.json ({'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07})
+11:52:38 [deg] cuhk_deg_jpeg_l20: 3074 images
+11:52:38 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/cuhk_deg_jpeg_l30.json ({'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07})
+11:52:38 [deg] cuhk_deg_jpeg_l30: 3074 images
+11:52:38 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/cuhk_deg_jpeg_l40.json ({'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07})
+11:52:38 [deg] cuhk_deg_jpeg_l40: 3074 images
+11:52:38 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/cuhk_deg_jpeg_l50.json ({'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07})
+11:52:38 [deg] cuhk_deg_jpeg_l50: 3074 images
+11:52:38 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/cuhk_deg_jpeg_l60.json ({'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07})
+11:52:38 [deg] cuhk_deg_jpeg_l60: 3074 images
+11:52:38 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/cuhk_deg_jpeg_l70.json ({'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07})
+11:52:38 [deg] cuhk_deg_jpeg_l70: 3074 images
+11:52:38 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/cuhk_deg_jpeg_l80.json ({'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07})
+11:52:38 [deg] cuhk_deg_jpeg_l80: 3074 images
+11:52:41 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/cuhk_deg_jpeg_l90.json ({'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07})
+11:52:41 [deg] cuhk_deg_jpeg_l90: 3074 images
+11:52:42 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/cuhk_deg_jpeg_l100.json ({'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07})
+11:52:42 [deg] cuhk_deg_jpeg_l100: 3074 images
+{
+  "index": "/home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/index_cuhk_deg.json",
+  "n_written": 10,
+  "n_manifests": 41
+}
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.degradation --benchmark cuhk --data-root ../Dataset --evalset-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/evalsets --kinds noise --levels 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 1.25 1.5 2.0 --out-root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded --workers 8
+11:52:42 [evalset] loaded cached cuhk: {'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07}
+11:52:42 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/cuhk_deg_noise_l10.json ({'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07})
+11:52:42 [deg] cuhk_deg_noise_l10: 3074 images
+11:52:43 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/cuhk_deg_noise_l20.json ({'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07})
+11:52:43 [deg] cuhk_deg_noise_l20: 3074 images
+11:52:43 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/cuhk_deg_noise_l30.json ({'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07})
+11:52:43 [deg] cuhk_deg_noise_l30: 3074 images
+11:52:43 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/cuhk_deg_noise_l40.json ({'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07})
+11:52:43 [deg] cuhk_deg_noise_l40: 3074 images
+11:52:43 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/cuhk_deg_noise_l50.json ({'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07})
+11:52:43 [deg] cuhk_deg_noise_l50: 3074 images
+11:52:43 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/cuhk_deg_noise_l60.json ({'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07})
+11:52:43 [deg] cuhk_deg_noise_l60: 3074 images
+11:52:43 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/cuhk_deg_noise_l70.json ({'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07})
+11:52:43 [deg] cuhk_deg_noise_l70: 3074 images
+11:52:43 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/cuhk_deg_noise_l80.json ({'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07})
+11:52:43 [deg] cuhk_deg_noise_l80: 3074 images
+11:52:46 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/cuhk_deg_noise_l90.json ({'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07})
+11:52:46 [deg] cuhk_deg_noise_l90: 3074 images
+11:52:49 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/cuhk_deg_noise_l100.json ({'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07})
+11:52:49 [deg] cuhk_deg_noise_l100: 3074 images
+11:52:52 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/cuhk_deg_noise_l125.json ({'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07})
+11:52:52 [deg] cuhk_deg_noise_l125: 3074 images
+11:52:55 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/cuhk_deg_noise_l150.json ({'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07})
+11:52:55 [deg] cuhk_deg_noise_l150: 3074 images
+11:52:59 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/cuhk_deg_noise_l200.json ({'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07})
+11:52:59 [deg] cuhk_deg_noise_l200: 3074 images
+{
+  "index": "/home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/index_cuhk_deg.json",
+  "n_written": 13,
+  "n_manifests": 46
+}
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.degradation --benchmark icfg --data-root ../Dataset --evalset-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/evalsets --kinds blur --levels 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 1.25 1.5 2.0 --out-root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded --workers 8
+11:52:59 [evalset] loaded cached icfg: {'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85}
+11:53:00 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/icfg_deg_blur_l10.json ({'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85})
+11:53:00 [deg] icfg_deg_blur_l10: 19848 images
+11:53:00 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/icfg_deg_blur_l20.json ({'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85})
+11:53:00 [deg] icfg_deg_blur_l20: 19848 images
+11:53:01 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/icfg_deg_blur_l30.json ({'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85})
+11:53:01 [deg] icfg_deg_blur_l30: 19848 images
+11:53:01 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/icfg_deg_blur_l40.json ({'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85})
+11:53:01 [deg] icfg_deg_blur_l40: 19848 images
+11:53:02 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/icfg_deg_blur_l50.json ({'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85})
+11:53:02 [deg] icfg_deg_blur_l50: 19848 images
+11:53:02 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/icfg_deg_blur_l60.json ({'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85})
+11:53:02 [deg] icfg_deg_blur_l60: 19848 images
+11:53:03 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/icfg_deg_blur_l70.json ({'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85})
+11:53:03 [deg] icfg_deg_blur_l70: 19848 images
+11:53:04 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/icfg_deg_blur_l80.json ({'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85})
+11:53:04 [deg] icfg_deg_blur_l80: 19848 images
+11:54:18 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/icfg_deg_blur_l90.json ({'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85})
+11:54:18 [deg] icfg_deg_blur_l90: 19848 images
+11:55:26 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/icfg_deg_blur_l100.json ({'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85})
+11:55:26 [deg] icfg_deg_blur_l100: 19848 images
+11:56:33 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/icfg_deg_blur_l125.json ({'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85})
+11:56:33 [deg] icfg_deg_blur_l125: 19848 images
+11:57:38 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/icfg_deg_blur_l150.json ({'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85})
+11:57:38 [deg] icfg_deg_blur_l150: 19848 images
+11:58:42 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/icfg_deg_blur_l200.json ({'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85})
+11:58:42 [deg] icfg_deg_blur_l200: 19848 images
+{
+  "index": "/home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/index_icfg_deg.json",
+  "n_written": 13,
+  "n_manifests": 37
+}
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.degradation --benchmark icfg --data-root ../Dataset --evalset-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/evalsets --kinds downscale --levels 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 --out-root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded --workers 8
+11:58:43 [evalset] loaded cached icfg: {'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85}
+11:58:43 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/icfg_deg_downscale_l10.json ({'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85})
+11:58:43 [deg] icfg_deg_downscale_l10: 19848 images
+11:58:45 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/icfg_deg_downscale_l20.json ({'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85})
+11:58:45 [deg] icfg_deg_downscale_l20: 19848 images
+11:58:46 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/icfg_deg_downscale_l30.json ({'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85})
+11:58:46 [deg] icfg_deg_downscale_l30: 19848 images
+11:58:46 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/icfg_deg_downscale_l40.json ({'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85})
+11:58:46 [deg] icfg_deg_downscale_l40: 19848 images
+11:58:47 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/icfg_deg_downscale_l50.json ({'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85})
+11:58:47 [deg] icfg_deg_downscale_l50: 19848 images
+11:58:47 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/icfg_deg_downscale_l60.json ({'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85})
+11:58:47 [deg] icfg_deg_downscale_l60: 19848 images
+11:58:48 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/icfg_deg_downscale_l70.json ({'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85})
+11:58:48 [deg] icfg_deg_downscale_l70: 19848 images
+11:58:48 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/icfg_deg_downscale_l80.json ({'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85})
+11:58:48 [deg] icfg_deg_downscale_l80: 19848 images
+11:59:51 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/icfg_deg_downscale_l90.json ({'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85})
+11:59:51 [deg] icfg_deg_downscale_l90: 19848 images
+12:00:50 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/icfg_deg_downscale_l100.json ({'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85})
+12:00:50 [deg] icfg_deg_downscale_l100: 19848 images
+{
+  "index": "/home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/index_icfg_deg.json",
+  "n_written": 10,
+  "n_manifests": 39
+}
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.degradation --benchmark icfg --data-root ../Dataset --evalset-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/evalsets --kinds jpeg --levels 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 --out-root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded --workers 8
+12:00:51 [evalset] loaded cached icfg: {'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85}
+12:00:51 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/icfg_deg_jpeg_l10.json ({'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85})
+12:00:51 [deg] icfg_deg_jpeg_l10: 19848 images
+12:00:52 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/icfg_deg_jpeg_l20.json ({'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85})
+12:00:52 [deg] icfg_deg_jpeg_l20: 19848 images
+12:00:52 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/icfg_deg_jpeg_l30.json ({'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85})
+12:00:52 [deg] icfg_deg_jpeg_l30: 19848 images
+12:00:53 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/icfg_deg_jpeg_l40.json ({'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85})
+12:00:53 [deg] icfg_deg_jpeg_l40: 19848 images
+12:00:54 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/icfg_deg_jpeg_l50.json ({'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85})
+12:00:54 [deg] icfg_deg_jpeg_l50: 19848 images
+12:00:54 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/icfg_deg_jpeg_l60.json ({'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85})
+12:00:54 [deg] icfg_deg_jpeg_l60: 19848 images
+12:00:55 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/icfg_deg_jpeg_l70.json ({'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85})
+12:00:55 [deg] icfg_deg_jpeg_l70: 19848 images
+12:00:55 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/icfg_deg_jpeg_l80.json ({'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85})
+12:00:55 [deg] icfg_deg_jpeg_l80: 19848 images
+12:01:20 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/icfg_deg_jpeg_l90.json ({'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85})
+12:01:20 [deg] icfg_deg_jpeg_l90: 19848 images
+12:01:36 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/icfg_deg_jpeg_l100.json ({'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85})
+12:01:36 [deg] icfg_deg_jpeg_l100: 19848 images
+{
+  "index": "/home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/index_icfg_deg.json",
+  "n_written": 10,
+  "n_manifests": 41
+}
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.degradation --benchmark icfg --data-root ../Dataset --evalset-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/evalsets --kinds noise --levels 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 1.25 1.5 2.0 --out-root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded --workers 8
+12:01:36 [evalset] loaded cached icfg: {'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85}
+12:01:51 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/icfg_deg_noise_l10.json ({'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85})
+12:01:51 [deg] icfg_deg_noise_l10: 19848 images
+12:01:56 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/icfg_deg_noise_l20.json ({'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85})
+12:01:56 [deg] icfg_deg_noise_l20: 19848 images
+12:01:57 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/icfg_deg_noise_l30.json ({'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85})
+12:01:57 [deg] icfg_deg_noise_l30: 19848 images
+12:01:57 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/icfg_deg_noise_l40.json ({'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85})
+12:01:57 [deg] icfg_deg_noise_l40: 19848 images
+12:01:58 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/icfg_deg_noise_l50.json ({'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85})
+12:01:58 [deg] icfg_deg_noise_l50: 19848 images
+12:01:58 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/icfg_deg_noise_l60.json ({'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85})
+12:01:58 [deg] icfg_deg_noise_l60: 19848 images
+12:01:59 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/icfg_deg_noise_l70.json ({'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85})
+12:01:59 [deg] icfg_deg_noise_l70: 19848 images
+12:02:00 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/icfg_deg_noise_l80.json ({'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85})
+12:02:00 [deg] icfg_deg_noise_l80: 19848 images
+12:02:41 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/icfg_deg_noise_l90.json ({'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85})
+12:02:41 [deg] icfg_deg_noise_l90: 19848 images
+12:03:31 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/icfg_deg_noise_l100.json ({'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85})
+12:03:31 [deg] icfg_deg_noise_l100: 19848 images
+12:04:27 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/icfg_deg_noise_l125.json ({'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85})
+12:04:27 [deg] icfg_deg_noise_l125: 19848 images
+12:05:32 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/icfg_deg_noise_l150.json ({'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85})
+12:05:32 [deg] icfg_deg_noise_l150: 19848 images
+12:06:48 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/icfg_deg_noise_l200.json ({'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85})
+12:06:48 [deg] icfg_deg_noise_l200: 19848 images
+{
+  "index": "/home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/index_icfg_deg.json",
+  "n_written": 13,
+  "n_manifests": 46
+}
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.degradation --benchmark rstp --data-root ../Dataset --evalset-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/evalsets --kinds blur --levels 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 1.25 1.5 2.0 --out-root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded --workers 8
+12:06:48 [evalset] loaded cached rstp: {'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0}
+12:06:49 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/rstp_deg_blur_l10.json ({'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0})
+12:06:49 [deg] rstp_deg_blur_l10: 1000 images
+12:06:49 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/rstp_deg_blur_l20.json ({'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0})
+12:06:49 [deg] rstp_deg_blur_l20: 1000 images
+12:06:49 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/rstp_deg_blur_l30.json ({'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0})
+12:06:49 [deg] rstp_deg_blur_l30: 1000 images
+12:06:50 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/rstp_deg_blur_l40.json ({'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0})
+12:06:50 [deg] rstp_deg_blur_l40: 1000 images
+12:06:50 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/rstp_deg_blur_l50.json ({'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0})
+12:06:50 [deg] rstp_deg_blur_l50: 1000 images
+12:06:50 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/rstp_deg_blur_l60.json ({'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0})
+12:06:50 [deg] rstp_deg_blur_l60: 1000 images
+12:06:50 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/rstp_deg_blur_l70.json ({'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0})
+12:06:50 [deg] rstp_deg_blur_l70: 1000 images
+12:06:51 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/rstp_deg_blur_l80.json ({'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0})
+12:06:51 [deg] rstp_deg_blur_l80: 1000 images
+12:06:57 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/rstp_deg_blur_l90.json ({'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0})
+12:06:57 [deg] rstp_deg_blur_l90: 1000 images
+12:07:04 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/rstp_deg_blur_l100.json ({'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0})
+12:07:04 [deg] rstp_deg_blur_l100: 1000 images
+12:07:11 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/rstp_deg_blur_l125.json ({'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0})
+12:07:11 [deg] rstp_deg_blur_l125: 1000 images
+12:07:19 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/rstp_deg_blur_l150.json ({'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0})
+12:07:19 [deg] rstp_deg_blur_l150: 1000 images
+12:07:26 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/rstp_deg_blur_l200.json ({'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0})
+12:07:26 [deg] rstp_deg_blur_l200: 1000 images
+{
+  "index": "/home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/index_rstp_deg.json",
+  "n_written": 13,
+  "n_manifests": 37
+}
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.degradation --benchmark rstp --data-root ../Dataset --evalset-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/evalsets --kinds downscale --levels 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 --out-root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded --workers 8
+12:07:27 [evalset] loaded cached rstp: {'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0}
+12:07:29 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/rstp_deg_downscale_l10.json ({'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0})
+12:07:29 [deg] rstp_deg_downscale_l10: 1000 images
+12:07:30 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/rstp_deg_downscale_l20.json ({'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0})
+12:07:30 [deg] rstp_deg_downscale_l20: 1000 images
+12:07:30 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/rstp_deg_downscale_l30.json ({'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0})
+12:07:30 [deg] rstp_deg_downscale_l30: 1000 images
+12:07:30 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/rstp_deg_downscale_l40.json ({'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0})
+12:07:30 [deg] rstp_deg_downscale_l40: 1000 images
+12:07:31 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/rstp_deg_downscale_l50.json ({'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0})
+12:07:31 [deg] rstp_deg_downscale_l50: 1000 images
+12:07:32 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/rstp_deg_downscale_l60.json ({'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0})
+12:07:32 [deg] rstp_deg_downscale_l60: 1000 images
+12:07:34 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/rstp_deg_downscale_l70.json ({'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0})
+12:07:34 [deg] rstp_deg_downscale_l70: 1000 images
+12:07:34 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/rstp_deg_downscale_l80.json ({'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0})
+12:07:34 [deg] rstp_deg_downscale_l80: 1000 images
+12:07:40 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/rstp_deg_downscale_l90.json ({'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0})
+12:07:40 [deg] rstp_deg_downscale_l90: 1000 images
+12:07:47 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/rstp_deg_downscale_l100.json ({'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0})
+12:07:47 [deg] rstp_deg_downscale_l100: 1000 images
+{
+  "index": "/home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/index_rstp_deg.json",
+  "n_written": 10,
+  "n_manifests": 39
+}
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.degradation --benchmark rstp --data-root ../Dataset --evalset-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/evalsets --kinds jpeg --levels 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 --out-root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded --workers 8
+12:07:47 [evalset] loaded cached rstp: {'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0}
+12:07:49 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/rstp_deg_jpeg_l10.json ({'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0})
+12:07:49 [deg] rstp_deg_jpeg_l10: 1000 images
+12:07:51 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/rstp_deg_jpeg_l20.json ({'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0})
+12:07:51 [deg] rstp_deg_jpeg_l20: 1000 images
+12:07:52 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/rstp_deg_jpeg_l30.json ({'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0})
+12:07:52 [deg] rstp_deg_jpeg_l30: 1000 images
+12:07:54 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/rstp_deg_jpeg_l40.json ({'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0})
+12:07:54 [deg] rstp_deg_jpeg_l40: 1000 images
+12:07:54 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/rstp_deg_jpeg_l50.json ({'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0})
+12:07:54 [deg] rstp_deg_jpeg_l50: 1000 images
+12:07:57 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/rstp_deg_jpeg_l60.json ({'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0})
+12:07:57 [deg] rstp_deg_jpeg_l60: 1000 images
+12:07:57 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/rstp_deg_jpeg_l70.json ({'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0})
+12:07:57 [deg] rstp_deg_jpeg_l70: 1000 images
+12:07:57 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/rstp_deg_jpeg_l80.json ({'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0})
+12:07:57 [deg] rstp_deg_jpeg_l80: 1000 images
+12:08:00 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/rstp_deg_jpeg_l90.json ({'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0})
+12:08:00 [deg] rstp_deg_jpeg_l90: 1000 images
+12:08:01 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/rstp_deg_jpeg_l100.json ({'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0})
+12:08:01 [deg] rstp_deg_jpeg_l100: 1000 images
+{
+  "index": "/home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/index_rstp_deg.json",
+  "n_written": 10,
+  "n_manifests": 41
+}
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.degradation --benchmark rstp --data-root ../Dataset --evalset-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/evalsets --kinds noise --levels 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 1.25 1.5 2.0 --out-root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded --workers 8
+12:08:02 [evalset] loaded cached rstp: {'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0}
+12:08:04 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/rstp_deg_noise_l10.json ({'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0})
+12:08:04 [deg] rstp_deg_noise_l10: 1000 images
+12:08:05 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/rstp_deg_noise_l20.json ({'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0})
+12:08:05 [deg] rstp_deg_noise_l20: 1000 images
+12:08:07 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/rstp_deg_noise_l30.json ({'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0})
+12:08:07 [deg] rstp_deg_noise_l30: 1000 images
+12:08:07 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/rstp_deg_noise_l40.json ({'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0})
+12:08:07 [deg] rstp_deg_noise_l40: 1000 images
+12:08:07 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/rstp_deg_noise_l50.json ({'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0})
+12:08:07 [deg] rstp_deg_noise_l50: 1000 images
+12:08:07 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/rstp_deg_noise_l60.json ({'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0})
+12:08:07 [deg] rstp_deg_noise_l60: 1000 images
+12:08:07 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/rstp_deg_noise_l70.json ({'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0})
+12:08:07 [deg] rstp_deg_noise_l70: 1000 images
+12:08:07 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/rstp_deg_noise_l80.json ({'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0})
+12:08:07 [deg] rstp_deg_noise_l80: 1000 images
+12:08:12 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/rstp_deg_noise_l90.json ({'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0})
+12:08:12 [deg] rstp_deg_noise_l90: 1000 images
+12:08:19 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/rstp_deg_noise_l100.json ({'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0})
+12:08:19 [deg] rstp_deg_noise_l100: 1000 images
+12:08:25 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/rstp_deg_noise_l125.json ({'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0})
+12:08:25 [deg] rstp_deg_noise_l125: 1000 images
+12:08:31 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/rstp_deg_noise_l150.json ({'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0})
+12:08:31 [deg] rstp_deg_noise_l150: 1000 images
+12:08:40 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/manifests/rstp_deg_noise_l200.json ({'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0})
+12:08:40 [deg] rstp_deg_noise_l200: 1000 images
+{
+  "index": "/home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/degraded/index_rstp_deg.json",
+  "n_written": 13,
+  "n_manifests": 46
+}
+[log] saved: /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-07/115200_run_v2_degrade.log
