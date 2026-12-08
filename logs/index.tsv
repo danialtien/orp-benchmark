@@ -27,3 +27,11 @@ start	end	duration	status	log	command
 2026-12-08 03:33:25	2026-12-08 05:35:28	2h02m03s	ok (exit 0)	2026-12-08/033325_run_config_train_IRRA_PKA_s2.log	python tools/run_config.py train configs/v2/train/IRRA_PKA_s2.yaml --data-root ../Dataset --out-root runs --gpu 1 --init-ckpt ../Dataset/Result/261017/irra_cuhk_init/lora_ckpt.pt
 2026-12-08 05:35:28	2026-12-08 07:38:27	2h02m58s	ok (exit 0)	2026-12-08/053528_run_config_train_IRRA_C1A_s2.log	python tools/run_config.py train configs/v2/train/IRRA_C1A_s2.yaml --data-root ../Dataset --out-root runs --gpu 1 --init-ckpt ../Dataset/Result/261017/irra_cuhk_init/lora_ckpt.pt
 2026-12-08 10:43:56	2026-12-08 11:02:23	0h18m27s	ok (exit 0)	2026-12-08/104356_run_v2_analyze.log	python tools/run_v2.py analyze
+2026-12-08 11:19:13	2026-12-08 11:33:37	0h14m24s	ok (exit 0)	2026-12-08/111913_run_v2_score_IRRA_PK_s1.log	python tools/run_v2.py score --model IRRA_PK_s1 --cells clean orp --benchmarks cuhk --gpu 1
+2026-12-08 11:33:37	2026-12-08 11:47:19	0h13m41s	ok (exit 0)	2026-12-08/113337_run_v2_score_IRRA_C1_s1.log	python tools/run_v2.py score --model IRRA_C1_s1 --cells clean orp --benchmarks cuhk --gpu 1
+2026-12-08 11:47:19	2026-12-08 11:57:54	0h10m35s	ok (exit 0)	2026-12-08/114719_run_v2_score_IRRA_PKA_s1.log	python tools/run_v2.py score --model IRRA_PKA_s1 --cells clean orp --benchmarks cuhk --gpu 1
+2026-12-08 11:57:54	2026-12-08 12:10:55	0h13m01s	ok (exit 0)	2026-12-08/115754_run_v2_score_IRRA_C1A_s1.log	python tools/run_v2.py score --model IRRA_C1A_s1 --cells clean orp --benchmarks cuhk --gpu 1
+2026-12-08 12:10:55	2026-12-08 12:22:30	0h11m34s	ok (exit 0)	2026-12-08/121055_run_v2_score_IRRA_PK_s2.log	python tools/run_v2.py score --model IRRA_PK_s2 --cells clean orp --benchmarks cuhk --gpu 1
+2026-12-08 12:22:30	2026-12-08 12:33:22	0h10m52s	ok (exit 0)	2026-12-08/122230_run_v2_score_IRRA_C1_s2.log	python tools/run_v2.py score --model IRRA_C1_s2 --cells clean orp --benchmarks cuhk --gpu 1
+2026-12-08 12:33:22	2026-12-08 12:45:19	0h11m56s	ok (exit 0)	2026-12-08/123322_run_v2_score_IRRA_PKA_s2.log	python tools/run_v2.py score --model IRRA_PKA_s2 --cells clean orp --benchmarks cuhk --gpu 1
+2026-12-08 12:45:19	2026-12-08 12:57:58	0h12m39s	ok (exit 0)	2026-12-08/124519_run_v2_score_IRRA_C1A_s2.log	python tools/run_v2.py score --model IRRA_C1A_s2 --cells clean orp --benchmarks cuhk --gpu 1
