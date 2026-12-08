@@ -1,0 +1,14 @@
+# command : python tools/run_config.py train configs/v2/train/IRRA_PKA_s2.yaml --data-root ../Dataset --out-root runs --gpu 1 --init-ckpt ../Dataset/Result/261017/irra_cuhk_init/lora_ckpt.pt
+# cwd     : /home/tiendoit/Project/PersonIdentity/orp-benchmark
+# start   : 2026-12-08 03:33:25 +0900
+# host    : etriml-X299-WU8 | Linux-5.15.0-139-generic-x86_64-with-glibc2.31 | python 3.11.14 (/home/tiendoit/miniconda3/envs/kkk/bin/python)
+# git     : planb@cc51e08694
+# CUDA_VISIBLE_DEVICES = 1
+# log     : /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-08/033325_run_config_train_IRRA_PKA_s2.log
+------------------------------------------------------------------------------
+[log] logs/2026-12-08/033325_run_config_train_IRRA_PKA_s2.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -u -m sar_person.train_dataset --datasets cuhk_author --limit 0 --encoder clip --pretrain ViT-B/16 --img-size 384 128 --full-finetune --loss sdm --sdm-temp 0.02 --hard-neg-weight 0 --id-loss-weight 1.0 --mlm-loss-weight 1.0 --cmt-depth 4 --aug --sampler pk --num-instance 4 --optimizer adam --lr 1e-5 --lr-factor 5.0 --bias-lr-factor 2.0 --weight-decay 4e-5 --weight-decay-bias 0 --batch 64 --eval-every 5 --select-metric t2i_R@1 --eval-ids 300 --lr-schedule constant --warmup-epochs 5 --epochs 10 --eval-size 1000 --occ-prob 0.5 --occ-variants torso cutout foliage --occ-levels 0.25 0.5 0.7 --init-ckpt ../Dataset/Result/261017/irra_cuhk_init/lora_ckpt.pt --data-root ../Dataset --seed 2 --gpu 1 --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/IRRA_PKA_s2
+[train] IRRA_PKA_s2: the paper's checkpoint is /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/IRRA_PKA_s2/lora_ckpt.pt (selection: best, epoch TBD)
+------------------------------------------------------------------------------
+# end     : 2026-12-08 05:35:28 +0900  (2h02m03s)
+# status  : ok (exit 0)

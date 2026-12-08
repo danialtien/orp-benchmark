@@ -1,0 +1,7 @@
+benchmark,levels,n_models,n_pass,min_models,G1_pass,passing,cells_matched
+cuhk,prereg,5,5,4,True,D irra_published rde tbps_clip tbps_clip_simplified,D:12/15 irra_published:11/15 rde:11/15 tbps_clip:15/15 tbps_clip_simplified:10/15
+cuhk,extended,5,5,4,True,D irra_published rde tbps_clip tbps_clip_simplified,D:15/15 irra_published:15/15 rde:15/15 tbps_clip:15/15 tbps_clip_simplified:15/15
+icfg,prereg,4,0,4,False,,irra_published:7/15 rde:7/15 tbps_clip:12/15 tbps_clip_simplified:9/15
+icfg,extended,4,0,4,False,,irra_published:15/15 rde:15/15 tbps_clip:15/15 tbps_clip_simplified:15/15
+rstp,prereg,4,0,4,False,,irra_published:6/15 rde:7/15 tbps_clip:12/15 tbps_clip_simplified:8/15
+rstp,extended,4,0,4,False,,irra_published:15/15 rde:15/15 tbps_clip:15/15 tbps_clip_simplified:15/15
