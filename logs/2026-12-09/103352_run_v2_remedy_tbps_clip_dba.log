@@ -1,0 +1,37 @@
+# command : python tools/run_v2.py remedy --model tbps_clip --remedy dba
+# cwd     : /home/tiendoit/Project/PersonIdentity/orp-benchmark
+# start   : 2026-12-09 10:33:52 +0900
+# host    : etriml-X299-WU8 | Linux-5.15.0-139-generic-x86_64-with-glibc2.31 | python 3.11.14 (/home/tiendoit/miniconda3/envs/kkk/bin/python)
+# git     : planb@5b18a2a8c6
+# CUDA_VISIBLE_DEVICES = 1
+# log     : /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-09/103352_run_v2_remedy_tbps_clip_dba.log
+------------------------------------------------------------------------------
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.remedies --remedy dba --params '{"k": 5, "alpha": 3.0}' --model tbps_clip --root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2 --benchmarks cuhk icfg rstp
+[log] logs/2026-12-09/103352_run_v2_remedy_tbps_clip_dba.log
+tbps_clip+dba cuhk/clean: R@1=66.24 mINP=59.51
+tbps_clip+dba cuhk/cutout_l10: R@1=64.75 mINP=54.66
+tbps_clip+dba cuhk/cutout_l20: R@1=60.96 mINP=47.27
+tbps_clip+dba cuhk/cutout_l30: R@1=55.98 mINP=37.92
+tbps_clip+dba cuhk/cutout_l40: R@1=50.52 mINP=28.67
+tbps_clip+dba cuhk/cutout_l50: R@1=45.57 mINP=21.64
+tbps_clip+dba cuhk/foliage_l10: R@1=40.72 mINP=21.22
+tbps_clip+dba cuhk/foliage_l20: R@1=36.08 mINP=15.67
+tbps_clip+dba cuhk/foliage_l30: R@1=30.72 mINP=11.01
+tbps_clip+dba cuhk/foliage_l40: R@1=26.56 mINP=7.98
+tbps_clip+dba cuhk/foliage_l50: R@1=23.86 mINP=6.69
+tbps_clip+dba cuhk/torso_l10: R@1=64.29 mINP=56.16
+tbps_clip+dba cuhk/torso_l20: R@1=61.14 mINP=52.11
+tbps_clip+dba cuhk/torso_l30: R@1=55.90 mINP=46.47
+tbps_clip+dba cuhk/torso_l40: R@1=47.71 mINP=37.37
+tbps_clip+dba cuhk/torso_l50: R@1=37.07 mINP=25.59
+tbps_clip+dba icfg/clean: R@1=63.85 mINP=16.16
+tbps_clip+dba icfg/cutout_l10: R@1=63.02 mINP=13.15
+tbps_clip+dba icfg/cutout_l20: R@1=60.79 mINP=9.69
+tbps_clip+dba icfg/cutout_l30: R@1=58.23 mINP=5.90
+tbps_clip+dba icfg/cutout_l40: R@1=55.25 mINP=3.78
+tbps_clip+dba icfg/cutout_l50: R@1=52.59 mINP=2.33
+tbps_clip+dba icfg/foliage_l10: R@1=49.89 mINP=1.88
+tbps_clip+dba icfg/foliage_l20: R@1=46.10 mINP=0.90
+tbps_clip+dba icfg/foliage_l30: R@1=42.46 mINP=0.58
+tbps_clip+dba icfg/foliage_l40: R@1=39.12 mINP=0.38
+tbps_clip+dba icfg/foliage_l50: R@1=35.96 mINP=0.31
