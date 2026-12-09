@@ -1,0 +1,831 @@
+# command : python tools/run_v2.py score --model rde --cells clean orp --tta flip --gpu 0
+# cwd     : /home/tiendoit/Project/PersonIdentity/orp-benchmark
+# start   : 2026-12-08 15:12:49 +0900
+# host    : etriml-X299-WU8 | Linux-5.15.0-139-generic-x86_64-with-glibc2.31 | python 3.11.14 (/home/tiendoit/miniconda3/envs/kkk/bin/python)
+# git     : planb@09e5f093c9
+# CUDA_VISIBLE_DEVICES = 1
+# log     : /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-08/151249_run_v2_score_rde.log
+------------------------------------------------------------------------------
+[log] logs/2026-12-08/151249_run_v2_score_rde.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --benchmark cuhk --evalset-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/evalsets --bench-key cuhk --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/cuhk/clean --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:12:49 [evalset] loaded cached cuhk: {'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07}
+15:12:52 [irra] configs.yaml missing from 20240316_232359_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:13:01 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:13:02 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 135, in <module>
+    main()
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 102, in main
+    enc, tag = FlipTTA(enc, a.tta_cache), f"{tag}+flip"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/adapters/tta.py", line 18, in __init__
+    raise TypeError("FlipTTA needs a dual encoder (encode_images/encode_texts)")
+TypeError: FlipTTA needs a dual encoder (encode_images/encode_texts)
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/cuhk_torso_l10.json --bench-key cuhk --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/cuhk/torso_l10 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:13:08 [irra] configs.yaml missing from 20240316_232359_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:13:09 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:13:10 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 135, in <module>
+    main()
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 102, in main
+    enc, tag = FlipTTA(enc, a.tta_cache), f"{tag}+flip"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/adapters/tta.py", line 18, in __init__
+    raise TypeError("FlipTTA needs a dual encoder (encode_images/encode_texts)")
+TypeError: FlipTTA needs a dual encoder (encode_images/encode_texts)
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/cuhk_torso_l20.json --bench-key cuhk --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/cuhk/torso_l20 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:13:16 [irra] configs.yaml missing from 20240316_232359_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:13:17 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:13:18 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 135, in <module>
+    main()
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 102, in main
+    enc, tag = FlipTTA(enc, a.tta_cache), f"{tag}+flip"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/adapters/tta.py", line 18, in __init__
+    raise TypeError("FlipTTA needs a dual encoder (encode_images/encode_texts)")
+TypeError: FlipTTA needs a dual encoder (encode_images/encode_texts)
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/cuhk_torso_l30.json --bench-key cuhk --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/cuhk/torso_l30 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:13:25 [irra] configs.yaml missing from 20240316_232359_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:13:25 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:13:27 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 135, in <module>
+    main()
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 102, in main
+    enc, tag = FlipTTA(enc, a.tta_cache), f"{tag}+flip"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/adapters/tta.py", line 18, in __init__
+    raise TypeError("FlipTTA needs a dual encoder (encode_images/encode_texts)")
+TypeError: FlipTTA needs a dual encoder (encode_images/encode_texts)
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/cuhk_torso_l40.json --bench-key cuhk --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/cuhk/torso_l40 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:13:32 [irra] configs.yaml missing from 20240316_232359_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:13:33 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+15:13:35 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 135, in <module>
+    main()
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 102, in main
+    enc, tag = FlipTTA(enc, a.tta_cache), f"{tag}+flip"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/adapters/tta.py", line 18, in __init__
+    raise TypeError("FlipTTA needs a dual encoder (encode_images/encode_texts)")
+TypeError: FlipTTA needs a dual encoder (encode_images/encode_texts)
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/cuhk_torso_l50.json --bench-key cuhk --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/cuhk/torso_l50 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:13:41 [irra] configs.yaml missing from 20240316_232359_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:13:41 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:13:43 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 135, in <module>
+    main()
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 102, in main
+    enc, tag = FlipTTA(enc, a.tta_cache), f"{tag}+flip"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/adapters/tta.py", line 18, in __init__
+    raise TypeError("FlipTTA needs a dual encoder (encode_images/encode_texts)")
+TypeError: FlipTTA needs a dual encoder (encode_images/encode_texts)
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/cuhk_cutout_l10.json --bench-key cuhk --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/cuhk/cutout_l10 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:13:49 [irra] configs.yaml missing from 20240316_232359_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:13:50 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:13:51 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 135, in <module>
+    main()
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 102, in main
+    enc, tag = FlipTTA(enc, a.tta_cache), f"{tag}+flip"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/adapters/tta.py", line 18, in __init__
+    raise TypeError("FlipTTA needs a dual encoder (encode_images/encode_texts)")
+TypeError: FlipTTA needs a dual encoder (encode_images/encode_texts)
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/cuhk_cutout_l20.json --bench-key cuhk --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/cuhk/cutout_l20 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:13:57 [irra] configs.yaml missing from 20240316_232359_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:13:58 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:13:59 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 135, in <module>
+    main()
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 102, in main
+    enc, tag = FlipTTA(enc, a.tta_cache), f"{tag}+flip"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/adapters/tta.py", line 18, in __init__
+    raise TypeError("FlipTTA needs a dual encoder (encode_images/encode_texts)")
+TypeError: FlipTTA needs a dual encoder (encode_images/encode_texts)
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/cuhk_cutout_l30.json --bench-key cuhk --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/cuhk/cutout_l30 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:14:05 [irra] configs.yaml missing from 20240316_232359_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:14:06 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:14:07 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 135, in <module>
+    main()
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 102, in main
+    enc, tag = FlipTTA(enc, a.tta_cache), f"{tag}+flip"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/adapters/tta.py", line 18, in __init__
+    raise TypeError("FlipTTA needs a dual encoder (encode_images/encode_texts)")
+TypeError: FlipTTA needs a dual encoder (encode_images/encode_texts)
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/cuhk_cutout_l40.json --bench-key cuhk --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/cuhk/cutout_l40 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:14:14 [irra] configs.yaml missing from 20240316_232359_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:14:15 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:14:16 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 135, in <module>
+    main()
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 102, in main
+    enc, tag = FlipTTA(enc, a.tta_cache), f"{tag}+flip"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/adapters/tta.py", line 18, in __init__
+    raise TypeError("FlipTTA needs a dual encoder (encode_images/encode_texts)")
+TypeError: FlipTTA needs a dual encoder (encode_images/encode_texts)
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/cuhk_cutout_l50.json --bench-key cuhk --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/cuhk/cutout_l50 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:14:22 [irra] configs.yaml missing from 20240316_232359_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:14:23 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:14:25 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 135, in <module>
+    main()
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 102, in main
+    enc, tag = FlipTTA(enc, a.tta_cache), f"{tag}+flip"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/adapters/tta.py", line 18, in __init__
+    raise TypeError("FlipTTA needs a dual encoder (encode_images/encode_texts)")
+TypeError: FlipTTA needs a dual encoder (encode_images/encode_texts)
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/cuhk_foliage_l10.json --bench-key cuhk --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/cuhk/foliage_l10 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:14:30 [irra] configs.yaml missing from 20240316_232359_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:14:31 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:14:32 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 135, in <module>
+    main()
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 102, in main
+    enc, tag = FlipTTA(enc, a.tta_cache), f"{tag}+flip"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/adapters/tta.py", line 18, in __init__
+    raise TypeError("FlipTTA needs a dual encoder (encode_images/encode_texts)")
+TypeError: FlipTTA needs a dual encoder (encode_images/encode_texts)
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/cuhk_foliage_l20.json --bench-key cuhk --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/cuhk/foliage_l20 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:14:39 [irra] configs.yaml missing from 20240316_232359_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:14:39 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:14:41 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 135, in <module>
+    main()
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 102, in main
+    enc, tag = FlipTTA(enc, a.tta_cache), f"{tag}+flip"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/adapters/tta.py", line 18, in __init__
+    raise TypeError("FlipTTA needs a dual encoder (encode_images/encode_texts)")
+TypeError: FlipTTA needs a dual encoder (encode_images/encode_texts)
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/cuhk_foliage_l30.json --bench-key cuhk --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/cuhk/foliage_l30 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:14:46 [irra] configs.yaml missing from 20240316_232359_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:14:47 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:14:48 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 135, in <module>
+    main()
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 102, in main
+    enc, tag = FlipTTA(enc, a.tta_cache), f"{tag}+flip"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/adapters/tta.py", line 18, in __init__
+    raise TypeError("FlipTTA needs a dual encoder (encode_images/encode_texts)")
+TypeError: FlipTTA needs a dual encoder (encode_images/encode_texts)
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/cuhk_foliage_l40.json --bench-key cuhk --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/cuhk/foliage_l40 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:14:54 [irra] configs.yaml missing from 20240316_232359_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:14:55 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:14:56 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 135, in <module>
+    main()
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 102, in main
+    enc, tag = FlipTTA(enc, a.tta_cache), f"{tag}+flip"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/adapters/tta.py", line 18, in __init__
+    raise TypeError("FlipTTA needs a dual encoder (encode_images/encode_texts)")
+TypeError: FlipTTA needs a dual encoder (encode_images/encode_texts)
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/cuhk_foliage_l50.json --bench-key cuhk --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/cuhk/foliage_l50 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:15:02 [irra] configs.yaml missing from 20240316_232359_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:15:03 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:15:05 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 135, in <module>
+    main()
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 102, in main
+    enc, tag = FlipTTA(enc, a.tta_cache), f"{tag}+flip"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/adapters/tta.py", line 18, in __init__
+    raise TypeError("FlipTTA needs a dual encoder (encode_images/encode_texts)")
+TypeError: FlipTTA needs a dual encoder (encode_images/encode_texts)
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --benchmark icfg --evalset-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/evalsets --bench-key icfg --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/icfg/clean --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:15:08 [evalset] loaded cached icfg: {'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85}
+15:15:10 [irra] configs.yaml missing from 20240318_203025_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:15:19 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:15:20 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 135, in <module>
+    main()
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 102, in main
+    enc, tag = FlipTTA(enc, a.tta_cache), f"{tag}+flip"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/adapters/tta.py", line 18, in __init__
+    raise TypeError("FlipTTA needs a dual encoder (encode_images/encode_texts)")
+TypeError: FlipTTA needs a dual encoder (encode_images/encode_texts)
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/icfg_torso_l10.json --bench-key icfg --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/icfg/torso_l10 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:15:26 [irra] configs.yaml missing from 20240318_203025_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:15:27 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:15:28 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 135, in <module>
+    main()
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 102, in main
+    enc, tag = FlipTTA(enc, a.tta_cache), f"{tag}+flip"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/adapters/tta.py", line 18, in __init__
+    raise TypeError("FlipTTA needs a dual encoder (encode_images/encode_texts)")
+TypeError: FlipTTA needs a dual encoder (encode_images/encode_texts)
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/icfg_torso_l20.json --bench-key icfg --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/icfg/torso_l20 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:15:34 [irra] configs.yaml missing from 20240318_203025_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:15:35 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:15:36 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 135, in <module>
+    main()
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 102, in main
+    enc, tag = FlipTTA(enc, a.tta_cache), f"{tag}+flip"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/adapters/tta.py", line 18, in __init__
+    raise TypeError("FlipTTA needs a dual encoder (encode_images/encode_texts)")
+TypeError: FlipTTA needs a dual encoder (encode_images/encode_texts)
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/icfg_torso_l30.json --bench-key icfg --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/icfg/torso_l30 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:15:42 [irra] configs.yaml missing from 20240318_203025_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:15:43 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:15:44 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 135, in <module>
+    main()
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 102, in main
+    enc, tag = FlipTTA(enc, a.tta_cache), f"{tag}+flip"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/adapters/tta.py", line 18, in __init__
+    raise TypeError("FlipTTA needs a dual encoder (encode_images/encode_texts)")
+TypeError: FlipTTA needs a dual encoder (encode_images/encode_texts)
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/icfg_torso_l40.json --bench-key icfg --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/icfg/torso_l40 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:15:51 [irra] configs.yaml missing from 20240318_203025_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:15:52 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:15:53 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 135, in <module>
+    main()
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 102, in main
+    enc, tag = FlipTTA(enc, a.tta_cache), f"{tag}+flip"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/adapters/tta.py", line 18, in __init__
+    raise TypeError("FlipTTA needs a dual encoder (encode_images/encode_texts)")
+TypeError: FlipTTA needs a dual encoder (encode_images/encode_texts)
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/icfg_torso_l50.json --bench-key icfg --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/icfg/torso_l50 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:15:58 [irra] configs.yaml missing from 20240318_203025_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:15:59 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:16:01 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 135, in <module>
+    main()
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 102, in main
+    enc, tag = FlipTTA(enc, a.tta_cache), f"{tag}+flip"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/adapters/tta.py", line 18, in __init__
+    raise TypeError("FlipTTA needs a dual encoder (encode_images/encode_texts)")
+TypeError: FlipTTA needs a dual encoder (encode_images/encode_texts)
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/icfg_cutout_l10.json --bench-key icfg --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/icfg/cutout_l10 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:16:06 [irra] configs.yaml missing from 20240318_203025_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:16:07 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:16:08 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 135, in <module>
+    main()
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 102, in main
+    enc, tag = FlipTTA(enc, a.tta_cache), f"{tag}+flip"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/adapters/tta.py", line 18, in __init__
+    raise TypeError("FlipTTA needs a dual encoder (encode_images/encode_texts)")
+TypeError: FlipTTA needs a dual encoder (encode_images/encode_texts)
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/icfg_cutout_l20.json --bench-key icfg --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/icfg/cutout_l20 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:16:14 [irra] configs.yaml missing from 20240318_203025_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:16:15 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:16:16 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 135, in <module>
+    main()
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 102, in main
+    enc, tag = FlipTTA(enc, a.tta_cache), f"{tag}+flip"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/adapters/tta.py", line 18, in __init__
+    raise TypeError("FlipTTA needs a dual encoder (encode_images/encode_texts)")
+TypeError: FlipTTA needs a dual encoder (encode_images/encode_texts)
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/icfg_cutout_l30.json --bench-key icfg --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/icfg/cutout_l30 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:16:22 [irra] configs.yaml missing from 20240318_203025_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:16:23 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:16:25 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 135, in <module>
+    main()
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 102, in main
+    enc, tag = FlipTTA(enc, a.tta_cache), f"{tag}+flip"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/adapters/tta.py", line 18, in __init__
+    raise TypeError("FlipTTA needs a dual encoder (encode_images/encode_texts)")
+TypeError: FlipTTA needs a dual encoder (encode_images/encode_texts)
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/icfg_cutout_l40.json --bench-key icfg --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/icfg/cutout_l40 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:16:31 [irra] configs.yaml missing from 20240318_203025_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:16:32 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:16:33 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 135, in <module>
+    main()
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 102, in main
+    enc, tag = FlipTTA(enc, a.tta_cache), f"{tag}+flip"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/adapters/tta.py", line 18, in __init__
+    raise TypeError("FlipTTA needs a dual encoder (encode_images/encode_texts)")
+TypeError: FlipTTA needs a dual encoder (encode_images/encode_texts)
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/icfg_cutout_l50.json --bench-key icfg --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/icfg/cutout_l50 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:16:39 [irra] configs.yaml missing from 20240318_203025_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:16:40 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:16:41 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 135, in <module>
+    main()
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 102, in main
+    enc, tag = FlipTTA(enc, a.tta_cache), f"{tag}+flip"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/adapters/tta.py", line 18, in __init__
+    raise TypeError("FlipTTA needs a dual encoder (encode_images/encode_texts)")
+TypeError: FlipTTA needs a dual encoder (encode_images/encode_texts)
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/icfg_foliage_l10.json --bench-key icfg --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/icfg/foliage_l10 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:16:47 [irra] configs.yaml missing from 20240318_203025_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:16:48 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:16:49 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 135, in <module>
+    main()
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 102, in main
+    enc, tag = FlipTTA(enc, a.tta_cache), f"{tag}+flip"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/adapters/tta.py", line 18, in __init__
+    raise TypeError("FlipTTA needs a dual encoder (encode_images/encode_texts)")
+TypeError: FlipTTA needs a dual encoder (encode_images/encode_texts)
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/icfg_foliage_l20.json --bench-key icfg --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/icfg/foliage_l20 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:16:55 [irra] configs.yaml missing from 20240318_203025_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:16:56 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:16:57 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 135, in <module>
+    main()
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 102, in main
+    enc, tag = FlipTTA(enc, a.tta_cache), f"{tag}+flip"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/adapters/tta.py", line 18, in __init__
+    raise TypeError("FlipTTA needs a dual encoder (encode_images/encode_texts)")
+TypeError: FlipTTA needs a dual encoder (encode_images/encode_texts)
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/icfg_foliage_l30.json --bench-key icfg --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/icfg/foliage_l30 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:17:03 [irra] configs.yaml missing from 20240318_203025_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:17:04 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:17:05 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 135, in <module>
+    main()
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 102, in main
+    enc, tag = FlipTTA(enc, a.tta_cache), f"{tag}+flip"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/adapters/tta.py", line 18, in __init__
+    raise TypeError("FlipTTA needs a dual encoder (encode_images/encode_texts)")
+TypeError: FlipTTA needs a dual encoder (encode_images/encode_texts)
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/icfg_foliage_l40.json --bench-key icfg --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/icfg/foliage_l40 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:17:11 [irra] configs.yaml missing from 20240318_203025_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:17:12 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:17:13 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 135, in <module>
+    main()
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 102, in main
+    enc, tag = FlipTTA(enc, a.tta_cache), f"{tag}+flip"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/adapters/tta.py", line 18, in __init__
+    raise TypeError("FlipTTA needs a dual encoder (encode_images/encode_texts)")
+TypeError: FlipTTA needs a dual encoder (encode_images/encode_texts)
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/icfg_foliage_l50.json --bench-key icfg --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/icfg/foliage_l50 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:17:19 [irra] configs.yaml missing from 20240318_203025_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:17:20 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:17:21 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 135, in <module>
+    main()
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 102, in main
+    enc, tag = FlipTTA(enc, a.tta_cache), f"{tag}+flip"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/adapters/tta.py", line 18, in __init__
+    raise TypeError("FlipTTA needs a dual encoder (encode_images/encode_texts)")
+TypeError: FlipTTA needs a dual encoder (encode_images/encode_texts)
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --benchmark rstp --evalset-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/evalsets --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/clean --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:17:25 [evalset] loaded cached rstp: {'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0}
+15:17:27 [irra] configs.yaml missing from 20240316_232415_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:17:36 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:17:37 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 135, in <module>
+    main()
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 102, in main
+    enc, tag = FlipTTA(enc, a.tta_cache), f"{tag}+flip"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/adapters/tta.py", line 18, in __init__
+    raise TypeError("FlipTTA needs a dual encoder (encode_images/encode_texts)")
+TypeError: FlipTTA needs a dual encoder (encode_images/encode_texts)
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/rstp_torso_l10.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/torso_l10 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:17:43 [irra] configs.yaml missing from 20240316_232415_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:17:44 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:17:45 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 135, in <module>
+    main()
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 102, in main
+    enc, tag = FlipTTA(enc, a.tta_cache), f"{tag}+flip"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/adapters/tta.py", line 18, in __init__
+    raise TypeError("FlipTTA needs a dual encoder (encode_images/encode_texts)")
+TypeError: FlipTTA needs a dual encoder (encode_images/encode_texts)
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/rstp_torso_l20.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/torso_l20 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:17:52 [irra] configs.yaml missing from 20240316_232415_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:17:52 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:17:54 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 135, in <module>
+    main()
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 102, in main
+    enc, tag = FlipTTA(enc, a.tta_cache), f"{tag}+flip"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/adapters/tta.py", line 18, in __init__
+    raise TypeError("FlipTTA needs a dual encoder (encode_images/encode_texts)")
+TypeError: FlipTTA needs a dual encoder (encode_images/encode_texts)
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/rstp_torso_l30.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/torso_l30 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:18:00 [irra] configs.yaml missing from 20240316_232415_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:18:01 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:18:02 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 135, in <module>
+    main()
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 102, in main
+    enc, tag = FlipTTA(enc, a.tta_cache), f"{tag}+flip"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/adapters/tta.py", line 18, in __init__
+    raise TypeError("FlipTTA needs a dual encoder (encode_images/encode_texts)")
+TypeError: FlipTTA needs a dual encoder (encode_images/encode_texts)
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/rstp_torso_l40.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/torso_l40 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:18:08 [irra] configs.yaml missing from 20240316_232415_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:18:09 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:18:10 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 135, in <module>
+    main()
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 102, in main
+    enc, tag = FlipTTA(enc, a.tta_cache), f"{tag}+flip"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/adapters/tta.py", line 18, in __init__
+    raise TypeError("FlipTTA needs a dual encoder (encode_images/encode_texts)")
+TypeError: FlipTTA needs a dual encoder (encode_images/encode_texts)
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/rstp_torso_l50.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/torso_l50 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:18:16 [irra] configs.yaml missing from 20240316_232415_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:18:17 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:18:18 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 135, in <module>
+    main()
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 102, in main
+    enc, tag = FlipTTA(enc, a.tta_cache), f"{tag}+flip"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/adapters/tta.py", line 18, in __init__
+    raise TypeError("FlipTTA needs a dual encoder (encode_images/encode_texts)")
+TypeError: FlipTTA needs a dual encoder (encode_images/encode_texts)
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/rstp_cutout_l10.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/cutout_l10 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:18:24 [irra] configs.yaml missing from 20240316_232415_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:18:25 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:18:27 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 135, in <module>
+    main()
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 102, in main
+    enc, tag = FlipTTA(enc, a.tta_cache), f"{tag}+flip"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/adapters/tta.py", line 18, in __init__
+    raise TypeError("FlipTTA needs a dual encoder (encode_images/encode_texts)")
+TypeError: FlipTTA needs a dual encoder (encode_images/encode_texts)
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/rstp_cutout_l20.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/cutout_l20 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:18:33 [irra] configs.yaml missing from 20240316_232415_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:18:33 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:18:35 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 135, in <module>
+    main()
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 102, in main
+    enc, tag = FlipTTA(enc, a.tta_cache), f"{tag}+flip"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/adapters/tta.py", line 18, in __init__
+    raise TypeError("FlipTTA needs a dual encoder (encode_images/encode_texts)")
+TypeError: FlipTTA needs a dual encoder (encode_images/encode_texts)
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/rstp_cutout_l30.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/cutout_l30 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:18:41 [irra] configs.yaml missing from 20240316_232415_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:18:42 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:18:43 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 135, in <module>
+    main()
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 102, in main
+    enc, tag = FlipTTA(enc, a.tta_cache), f"{tag}+flip"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/adapters/tta.py", line 18, in __init__
+    raise TypeError("FlipTTA needs a dual encoder (encode_images/encode_texts)")
+TypeError: FlipTTA needs a dual encoder (encode_images/encode_texts)
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/rstp_cutout_l40.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/cutout_l40 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:18:49 [irra] configs.yaml missing from 20240316_232415_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:18:50 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:18:51 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 135, in <module>
+    main()
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 102, in main
+    enc, tag = FlipTTA(enc, a.tta_cache), f"{tag}+flip"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/adapters/tta.py", line 18, in __init__
+    raise TypeError("FlipTTA needs a dual encoder (encode_images/encode_texts)")
+TypeError: FlipTTA needs a dual encoder (encode_images/encode_texts)
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/rstp_cutout_l50.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/cutout_l50 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:18:57 [irra] configs.yaml missing from 20240316_232415_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:18:58 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:18:59 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 135, in <module>
+    main()
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 102, in main
+    enc, tag = FlipTTA(enc, a.tta_cache), f"{tag}+flip"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/adapters/tta.py", line 18, in __init__
+    raise TypeError("FlipTTA needs a dual encoder (encode_images/encode_texts)")
+TypeError: FlipTTA needs a dual encoder (encode_images/encode_texts)
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/rstp_foliage_l10.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/foliage_l10 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:19:06 [irra] configs.yaml missing from 20240316_232415_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:19:07 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:19:08 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 135, in <module>
+    main()
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 102, in main
+    enc, tag = FlipTTA(enc, a.tta_cache), f"{tag}+flip"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/adapters/tta.py", line 18, in __init__
+    raise TypeError("FlipTTA needs a dual encoder (encode_images/encode_texts)")
+TypeError: FlipTTA needs a dual encoder (encode_images/encode_texts)
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/rstp_foliage_l20.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/foliage_l20 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:19:14 [irra] configs.yaml missing from 20240316_232415_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:19:15 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:19:17 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 135, in <module>
+    main()
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 102, in main
+    enc, tag = FlipTTA(enc, a.tta_cache), f"{tag}+flip"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/adapters/tta.py", line 18, in __init__
+    raise TypeError("FlipTTA needs a dual encoder (encode_images/encode_texts)")
+TypeError: FlipTTA needs a dual encoder (encode_images/encode_texts)
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/rstp_foliage_l30.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/foliage_l30 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:19:23 [irra] configs.yaml missing from 20240316_232415_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:19:24 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:19:25 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 135, in <module>
+    main()
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 102, in main
+    enc, tag = FlipTTA(enc, a.tta_cache), f"{tag}+flip"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/adapters/tta.py", line 18, in __init__
+    raise TypeError("FlipTTA needs a dual encoder (encode_images/encode_texts)")
+TypeError: FlipTTA needs a dual encoder (encode_images/encode_texts)
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/rstp_foliage_l40.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/foliage_l40 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:19:31 [irra] configs.yaml missing from 20240316_232415_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:19:32 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:19:33 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 135, in <module>
+    main()
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 102, in main
+    enc, tag = FlipTTA(enc, a.tta_cache), f"{tag}+flip"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/adapters/tta.py", line 18, in __init__
+    raise TypeError("FlipTTA needs a dual encoder (encode_images/encode_texts)")
+TypeError: FlipTTA needs a dual encoder (encode_images/encode_texts)
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/rstp_foliage_l50.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/foliage_l50 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:19:39 [irra] configs.yaml missing from 20240316_232415_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:19:40 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:19:41 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 135, in <module>
+    main()
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/cli/score.py", line 102, in main
+    enc, tag = FlipTTA(enc, a.tta_cache), f"{tag}+flip"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/adapters/tta.py", line 18, in __init__
+    raise TypeError("FlipTTA needs a dual encoder (encode_images/encode_texts)")
+TypeError: FlipTTA needs a dual encoder (encode_images/encode_texts)
+------------------------------------------------------------------------------
+# end     : 2026-12-08 15:19:44 +0900  (0h06m54s)
+# status  : failed (exit 1)

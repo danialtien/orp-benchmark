@@ -35,3 +35,8 @@ start	end	duration	status	log	command
 2026-12-08 12:22:30	2026-12-08 12:33:22	0h10m52s	ok (exit 0)	2026-12-08/122230_run_v2_score_IRRA_C1_s2.log	python tools/run_v2.py score --model IRRA_C1_s2 --cells clean orp --benchmarks cuhk --gpu 1
 2026-12-08 12:33:22	2026-12-08 12:45:19	0h11m56s	ok (exit 0)	2026-12-08/123322_run_v2_score_IRRA_PKA_s2.log	python tools/run_v2.py score --model IRRA_PKA_s2 --cells clean orp --benchmarks cuhk --gpu 1
 2026-12-08 12:45:19	2026-12-08 12:57:58	0h12m39s	ok (exit 0)	2026-12-08/124519_run_v2_score_IRRA_C1A_s2.log	python tools/run_v2.py score --model IRRA_C1A_s2 --cells clean orp --benchmarks cuhk --gpu 1
+2026-12-08 11:19:26	2026-12-08 15:12:49	3h53m23s	ok (exit 0)	2026-12-08/111926_run_v2_score_irra_published.log	python tools/run_v2.py score --model irra_published --cells clean orp --tta flip --gpu 0
+2026-12-08 15:12:49	2026-12-08 15:19:44	0h06m54s	failed (exit 1)	2026-12-08/151249_run_v2_score_rde.log	python tools/run_v2.py score --model rde --cells clean orp --tta flip --gpu 0
+2026-12-08 15:19:44	2026-12-08 17:04:53	1h45m08s	ok (exit 0)	2026-12-08/151944_run_v2_score_tbps_clip.log	python tools/run_v2.py score --model tbps_clip --cells clean orp --tta flip --gpu 0
+2026-12-08 17:04:53	2026-12-08 19:14:44	2h09m51s	ok (exit 0)	2026-12-08/170453_run_v2_score_tbps_clip_simplified.log	python tools/run_v2.py score --model tbps_clip_simplified --cells clean orp --tta flip --gpu 0
+2026-12-08 21:18:08	2026-12-08 21:30:56	0h12m48s	ok (exit 0)	2026-12-08/211808_run_v2_score_D.log	python tools/run_v2.py score --model D --cells clean orp --benchmarks cuhk --tta flip --gpu 0
