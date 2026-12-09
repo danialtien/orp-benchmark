@@ -1,0 +1,61 @@
+# command : python tools/run_v2.py remedy --model tbps_clip_simplified --remedy aqe
+# cwd     : /home/tiendoit/Project/PersonIdentity/orp-benchmark
+# start   : 2026-12-09 11:16:04 +0900
+# host    : etriml-X299-WU8 | Linux-5.15.0-139-generic-x86_64-with-glibc2.31 | python 3.11.14 (/home/tiendoit/miniconda3/envs/kkk/bin/python)
+# git     : planb@07df960bfb
+# CUDA_VISIBLE_DEVICES = 1
+# log     : /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-09/111604_run_v2_remedy_tbps_clip_simplified_aqe.log
+------------------------------------------------------------------------------
+[log] logs/2026-12-09/111604_run_v2_remedy_tbps_clip_simplified_aqe.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.remedies --remedy aqe --params '{"k": 5, "alpha": 3.0, "weight": 1.0}' --model tbps_clip_simplified --root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2 --benchmarks cuhk icfg rstp
+tbps_clip_simplified+aqe cuhk/clean: R@1=70.61 mINP=56.83
+tbps_clip_simplified+aqe cuhk/cutout_l10: R@1=68.14 mINP=51.71
+tbps_clip_simplified+aqe cuhk/cutout_l20: R@1=64.28 mINP=44.06
+tbps_clip_simplified+aqe cuhk/cutout_l30: R@1=59.83 mINP=36.32
+tbps_clip_simplified+aqe cuhk/cutout_l40: R@1=54.78 mINP=28.90
+tbps_clip_simplified+aqe cuhk/cutout_l50: R@1=50.45 mINP=23.13
+tbps_clip_simplified+aqe cuhk/foliage_l10: R@1=45.14 mINP=21.08
+tbps_clip_simplified+aqe cuhk/foliage_l20: R@1=40.19 mINP=15.84
+tbps_clip_simplified+aqe cuhk/foliage_l30: R@1=34.28 mINP=11.57
+tbps_clip_simplified+aqe cuhk/foliage_l40: R@1=30.72 mINP=8.84
+tbps_clip_simplified+aqe cuhk/foliage_l50: R@1=26.51 mINP=7.58
+tbps_clip_simplified+aqe cuhk/torso_l10: R@1=67.51 mINP=53.36
+tbps_clip_simplified+aqe cuhk/torso_l20: R@1=64.60 mINP=50.06
+tbps_clip_simplified+aqe cuhk/torso_l30: R@1=58.64 mINP=43.51
+tbps_clip_simplified+aqe cuhk/torso_l40: R@1=51.22 mINP=35.49
+tbps_clip_simplified+aqe cuhk/torso_l50: R@1=38.56 mINP=24.67
+tbps_clip_simplified+aqe icfg/clean: R@1=65.34 mINP=14.52
+tbps_clip_simplified+aqe icfg/cutout_l10: R@1=63.42 mINP=11.73
+tbps_clip_simplified+aqe icfg/cutout_l20: R@1=61.40 mINP=8.94
+tbps_clip_simplified+aqe icfg/cutout_l30: R@1=58.84 mINP=6.13
+tbps_clip_simplified+aqe icfg/cutout_l40: R@1=55.94 mINP=4.49
+tbps_clip_simplified+aqe icfg/cutout_l50: R@1=53.12 mINP=3.02
+tbps_clip_simplified+aqe icfg/foliage_l10: R@1=49.28 mINP=2.13
+tbps_clip_simplified+aqe icfg/foliage_l20: R@1=45.56 mINP=1.35
+tbps_clip_simplified+aqe icfg/foliage_l30: R@1=42.38 mINP=0.96
+tbps_clip_simplified+aqe icfg/foliage_l40: R@1=39.25 mINP=0.72
+tbps_clip_simplified+aqe icfg/foliage_l50: R@1=36.91 mINP=0.49
+tbps_clip_simplified+aqe icfg/torso_l10: R@1=63.53 mINP=12.52
+tbps_clip_simplified+aqe icfg/torso_l20: R@1=61.63 mINP=10.88
+tbps_clip_simplified+aqe icfg/torso_l30: R@1=58.16 mINP=8.90
+tbps_clip_simplified+aqe icfg/torso_l40: R@1=54.03 mINP=6.49
+tbps_clip_simplified+aqe icfg/torso_l50: R@1=47.80 mINP=3.78
+tbps_clip_simplified+aqe rstp/clean: R@1=59.75 mINP=35.72
+tbps_clip_simplified+aqe rstp/cutout_l10: R@1=59.80 mINP=32.76
+tbps_clip_simplified+aqe rstp/cutout_l20: R@1=58.15 mINP=30.09
+tbps_clip_simplified+aqe rstp/cutout_l30: R@1=54.55 mINP=26.41
+tbps_clip_simplified+aqe rstp/cutout_l40: R@1=52.75 mINP=21.90
+tbps_clip_simplified+aqe rstp/cutout_l50: R@1=49.25 mINP=18.87
+tbps_clip_simplified+aqe rstp/foliage_l10: R@1=44.00 mINP=15.29
+tbps_clip_simplified+aqe rstp/foliage_l20: R@1=41.00 mINP=11.07
+tbps_clip_simplified+aqe rstp/foliage_l30: R@1=39.35 mINP=7.77
+tbps_clip_simplified+aqe rstp/foliage_l40: R@1=36.95 mINP=6.45
+tbps_clip_simplified+aqe rstp/foliage_l50: R@1=32.20 mINP=5.32
+tbps_clip_simplified+aqe rstp/torso_l10: R@1=59.55 mINP=34.29
+tbps_clip_simplified+aqe rstp/torso_l20: R@1=56.35 mINP=32.47
+tbps_clip_simplified+aqe rstp/torso_l30: R@1=53.95 mINP=30.02
+tbps_clip_simplified+aqe rstp/torso_l40: R@1=52.00 mINP=25.18
+tbps_clip_simplified+aqe rstp/torso_l50: R@1=46.60 mINP=19.34
+------------------------------------------------------------------------------
+# end     : 2026-12-09 11:26:39 +0900  (0h10m34s)
+# status  : ok (exit 0)

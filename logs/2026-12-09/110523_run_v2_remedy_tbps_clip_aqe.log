@@ -1,0 +1,61 @@
+# command : python tools/run_v2.py remedy --model tbps_clip --remedy aqe
+# cwd     : /home/tiendoit/Project/PersonIdentity/orp-benchmark
+# start   : 2026-12-09 11:05:23 +0900
+# host    : etriml-X299-WU8 | Linux-5.15.0-139-generic-x86_64-with-glibc2.31 | python 3.11.14 (/home/tiendoit/miniconda3/envs/kkk/bin/python)
+# git     : planb@07df960bfb
+# CUDA_VISIBLE_DEVICES = 1
+# log     : /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-09/110523_run_v2_remedy_tbps_clip_aqe.log
+------------------------------------------------------------------------------
+[log] logs/2026-12-09/110523_run_v2_remedy_tbps_clip_aqe.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.remedies --remedy aqe --params '{"k": 5, "alpha": 3.0, "weight": 1.0}' --model tbps_clip --root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2 --benchmarks cuhk icfg rstp
+tbps_clip+aqe cuhk/clean: R@1=70.45 mINP=57.10
+tbps_clip+aqe cuhk/cutout_l10: R@1=68.29 mINP=52.10
+tbps_clip+aqe cuhk/cutout_l20: R@1=64.15 mINP=44.76
+tbps_clip+aqe cuhk/cutout_l30: R@1=59.88 mINP=36.43
+tbps_clip+aqe cuhk/cutout_l40: R@1=54.21 mINP=28.33
+tbps_clip+aqe cuhk/cutout_l50: R@1=49.77 mINP=22.27
+tbps_clip+aqe cuhk/foliage_l10: R@1=48.25 mINP=24.82
+tbps_clip+aqe cuhk/foliage_l20: R@1=42.37 mINP=19.06
+tbps_clip+aqe cuhk/foliage_l30: R@1=37.93 mINP=14.66
+tbps_clip+aqe cuhk/foliage_l40: R@1=34.06 mINP=10.89
+tbps_clip+aqe cuhk/foliage_l50: R@1=30.72 mINP=9.30
+tbps_clip+aqe cuhk/torso_l10: R@1=68.14 mINP=54.14
+tbps_clip+aqe cuhk/torso_l20: R@1=65.11 mINP=50.35
+tbps_clip+aqe cuhk/torso_l30: R@1=59.57 mINP=44.63
+tbps_clip+aqe cuhk/torso_l40: R@1=51.87 mINP=36.21
+tbps_clip+aqe cuhk/torso_l50: R@1=39.68 mINP=25.64
+tbps_clip+aqe icfg/clean: R@1=65.47 mINP=12.46
+tbps_clip+aqe icfg/cutout_l10: R@1=63.72 mINP=10.79
+tbps_clip+aqe icfg/cutout_l20: R@1=61.88 mINP=8.32
+tbps_clip+aqe icfg/cutout_l30: R@1=59.15 mINP=5.53
+tbps_clip+aqe icfg/cutout_l40: R@1=56.24 mINP=4.05
+tbps_clip+aqe icfg/cutout_l50: R@1=53.63 mINP=2.73
+tbps_clip+aqe icfg/foliage_l10: R@1=50.63 mINP=2.42
+tbps_clip+aqe icfg/foliage_l20: R@1=46.72 mINP=1.52
+tbps_clip+aqe icfg/foliage_l30: R@1=43.72 mINP=1.01
+tbps_clip+aqe icfg/foliage_l40: R@1=40.66 mINP=0.76
+tbps_clip+aqe icfg/foliage_l50: R@1=38.28 mINP=0.58
+tbps_clip+aqe icfg/torso_l10: R@1=64.05 mINP=11.49
+tbps_clip+aqe icfg/torso_l20: R@1=61.80 mINP=10.17
+tbps_clip+aqe icfg/torso_l30: R@1=59.18 mINP=8.27
+tbps_clip+aqe icfg/torso_l40: R@1=54.92 mINP=6.28
+tbps_clip+aqe icfg/torso_l50: R@1=48.91 mINP=3.77
+tbps_clip+aqe rstp/clean: R@1=58.90 mINP=34.69
+tbps_clip+aqe rstp/cutout_l10: R@1=57.70 mINP=32.62
+tbps_clip+aqe rstp/cutout_l20: R@1=56.75 mINP=30.20
+tbps_clip+aqe rstp/cutout_l30: R@1=54.30 mINP=26.05
+tbps_clip+aqe rstp/cutout_l40: R@1=51.20 mINP=21.69
+tbps_clip+aqe rstp/cutout_l50: R@1=49.60 mINP=18.49
+tbps_clip+aqe rstp/foliage_l10: R@1=44.70 mINP=15.21
+tbps_clip+aqe rstp/foliage_l20: R@1=41.70 mINP=11.36
+tbps_clip+aqe rstp/foliage_l30: R@1=37.90 mINP=8.81
+tbps_clip+aqe rstp/foliage_l40: R@1=37.25 mINP=7.51
+tbps_clip+aqe rstp/foliage_l50: R@1=33.35 mINP=5.74
+tbps_clip+aqe rstp/torso_l10: R@1=57.90 mINP=33.52
+tbps_clip+aqe rstp/torso_l20: R@1=56.75 mINP=31.67
+tbps_clip+aqe rstp/torso_l30: R@1=54.45 mINP=29.43
+tbps_clip+aqe rstp/torso_l40: R@1=51.60 mINP=25.12
+tbps_clip+aqe rstp/torso_l50: R@1=44.90 mINP=20.16
+------------------------------------------------------------------------------
+# end     : 2026-12-09 11:16:04 +0900  (0h10m41s)
+# status  : ok (exit 0)

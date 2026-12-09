@@ -1,0 +1,61 @@
+# command : python tools/run_v2.py remedy --model rde --remedy kre
+# cwd     : /home/tiendoit/Project/PersonIdentity/orp-benchmark
+# start   : 2026-12-09 11:39:48 +0900
+# host    : etriml-X299-WU8 | Linux-5.15.0-139-generic-x86_64-with-glibc2.31 | python 3.11.14 (/home/tiendoit/miniconda3/envs/kkk/bin/python)
+# git     : planb@07df960bfb
+# CUDA_VISIBLE_DEVICES = 1
+# log     : /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-09/113948_run_v2_remedy_rde_kre.log
+------------------------------------------------------------------------------
+[log] logs/2026-12-09/113948_run_v2_remedy_rde_kre.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.remedies --remedy kre --params '{"k1": 20, "lam": 0.3, "tau": 0.05}' --model rde --root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2 --benchmarks cuhk icfg rstp
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/cuhk/clean/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/cuhk/cutout_l10/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/cuhk/cutout_l20/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/cuhk/cutout_l30/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/cuhk/cutout_l40/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/cuhk/cutout_l50/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/cuhk/foliage_l10/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/cuhk/foliage_l20/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/cuhk/foliage_l30/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/cuhk/foliage_l40/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/cuhk/foliage_l50/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/cuhk/torso_l10/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/cuhk/torso_l20/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/cuhk/torso_l30/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/cuhk/torso_l40/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/cuhk/torso_l50/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/icfg/clean/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/icfg/cutout_l10/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/icfg/cutout_l20/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/icfg/cutout_l30/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/icfg/cutout_l40/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/icfg/cutout_l50/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/icfg/foliage_l10/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/icfg/foliage_l20/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/icfg/foliage_l30/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/icfg/foliage_l40/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/icfg/foliage_l50/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/icfg/torso_l10/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/icfg/torso_l20/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/icfg/torso_l30/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/icfg/torso_l40/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/icfg/torso_l50/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/rstp/clean/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/rstp/cutout_l10/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/rstp/cutout_l20/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/rstp/cutout_l30/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/rstp/cutout_l40/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/rstp/cutout_l50/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/rstp/foliage_l10/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/rstp/foliage_l20/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/rstp/foliage_l30/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/rstp/foliage_l40/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/rstp/foliage_l50/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/rstp/torso_l10/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/rstp/torso_l20/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/rstp/torso_l30/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/rstp/torso_l40/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/rstp/torso_l50/features.npz: no dual-encoder features
+------------------------------------------------------------------------------
+# end     : 2026-12-09 11:39:48 +0900  (0h00m00s)
+# status  : ok (exit 0)

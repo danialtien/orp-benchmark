@@ -43,3 +43,16 @@ start	end	duration	status	log	command
 2026-12-09 10:23:05	2026-12-09 10:33:51	0h10m45s	ok (exit 0)	2026-12-09/102305_run_v2_remedy_irra_published_dba.log	python tools/run_v2.py remedy --model irra_published --remedy dba
 2026-12-09 10:33:51	2026-12-09 10:33:52	0h00m01s	ok (exit 0)	2026-12-09/103351_run_v2_remedy_rde_dba.log	python tools/run_v2.py remedy --model rde --remedy dba
 2026-12-09 10:20:33	2026-12-09 10:42:17	0h21m43s	ok (exit 0)	2026-12-09/102033_run_v2_analyze.log	python tools/run_v2.py analyze
+2026-12-09 10:33:52	2026-12-09 10:44:48	0h10m55s	ok (exit 0)	2026-12-09/103352_run_v2_remedy_tbps_clip_dba.log	python tools/run_v2.py remedy --model tbps_clip --remedy dba
+2026-12-09 10:44:48	2026-12-09 10:54:43	0h09m55s	ok (exit 0)	2026-12-09/104448_run_v2_remedy_tbps_clip_simplified_dba.log	python tools/run_v2.py remedy --model tbps_clip_simplified --remedy dba
+2026-12-09 10:54:43	2026-12-09 10:55:15	0h00m31s	ok (exit 0)	2026-12-09/105443_run_v2_remedy_D_dba.log	python tools/run_v2.py remedy --model D --remedy dba --benchmarks cuhk
+2026-12-09 10:55:15	2026-12-09 11:05:23	0h10m07s	ok (exit 0)	2026-12-09/105515_run_v2_remedy_irra_published_aqe.log	python tools/run_v2.py remedy --model irra_published --remedy aqe
+2026-12-09 11:05:23	2026-12-09 11:05:23	0h00m00s	ok (exit 0)	2026-12-09/110523_run_v2_remedy_rde_aqe.log	python tools/run_v2.py remedy --model rde --remedy aqe
+2026-12-09 11:05:23	2026-12-09 11:16:04	0h10m41s	ok (exit 0)	2026-12-09/110523_run_v2_remedy_tbps_clip_aqe.log	python tools/run_v2.py remedy --model tbps_clip --remedy aqe
+2026-12-09 11:16:04	2026-12-09 11:26:39	0h10m34s	ok (exit 0)	2026-12-09/111604_run_v2_remedy_tbps_clip_simplified_aqe.log	python tools/run_v2.py remedy --model tbps_clip_simplified --remedy aqe
+2026-12-09 11:26:39	2026-12-09 11:27:15	0h00m35s	ok (exit 0)	2026-12-09/112639_run_v2_remedy_D_aqe.log	python tools/run_v2.py remedy --model D --remedy aqe --benchmarks cuhk
+2026-12-09 11:27:15	2026-12-09 11:39:48	0h12m32s	ok (exit 0)	2026-12-09/112715_run_v2_remedy_irra_published_kre.log	python tools/run_v2.py remedy --model irra_published --remedy kre
+2026-12-09 11:39:48	2026-12-09 11:39:48	0h00m00s	ok (exit 0)	2026-12-09/113948_run_v2_remedy_rde_kre.log	python tools/run_v2.py remedy --model rde --remedy kre
+2026-12-09 11:39:48	2026-12-09 11:52:24	0h12m35s	ok (exit 0)	2026-12-09/113948_run_v2_remedy_tbps_clip_kre.log	python tools/run_v2.py remedy --model tbps_clip --remedy kre
+2026-12-09 11:52:24	2026-12-09 12:04:51	0h12m26s	ok (exit 0)	2026-12-09/115224_run_v2_remedy_tbps_clip_simplified_kre.log	python tools/run_v2.py remedy --model tbps_clip_simplified --remedy kre
+2026-12-09 12:04:51	2026-12-09 12:05:41	0h00m50s	ok (exit 0)	2026-12-09/120451_run_v2_remedy_D_kre.log	python tools/run_v2.py remedy --model D --remedy kre --benchmarks cuhk

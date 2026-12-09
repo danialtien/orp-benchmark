@@ -35,3 +35,27 @@ tbps_clip+dba icfg/foliage_l20: R@1=46.10 mINP=0.90
 tbps_clip+dba icfg/foliage_l30: R@1=42.46 mINP=0.58
 tbps_clip+dba icfg/foliage_l40: R@1=39.12 mINP=0.38
 tbps_clip+dba icfg/foliage_l50: R@1=35.96 mINP=0.31
+tbps_clip+dba icfg/torso_l10: R@1=62.78 mINP=14.07
+tbps_clip+dba icfg/torso_l20: R@1=61.14 mINP=12.41
+tbps_clip+dba icfg/torso_l30: R@1=57.49 mINP=9.61
+tbps_clip+dba icfg/torso_l40: R@1=53.93 mINP=7.11
+tbps_clip+dba icfg/torso_l50: R@1=47.65 mINP=3.87
+tbps_clip+dba rstp/clean: R@1=55.90 mINP=36.31
+tbps_clip+dba rstp/cutout_l10: R@1=56.90 mINP=34.52
+tbps_clip+dba rstp/cutout_l20: R@1=53.30 mINP=30.51
+tbps_clip+dba rstp/cutout_l30: R@1=50.75 mINP=25.67
+tbps_clip+dba rstp/cutout_l40: R@1=47.35 mINP=21.72
+tbps_clip+dba rstp/cutout_l50: R@1=46.15 mINP=17.65
+tbps_clip+dba rstp/foliage_l10: R@1=39.25 mINP=11.58
+tbps_clip+dba rstp/foliage_l20: R@1=37.75 mINP=8.31
+tbps_clip+dba rstp/foliage_l30: R@1=31.55 mINP=6.76
+tbps_clip+dba rstp/foliage_l40: R@1=31.10 mINP=4.33
+tbps_clip+dba rstp/foliage_l50: R@1=28.25 mINP=3.28
+tbps_clip+dba rstp/torso_l10: R@1=55.35 mINP=34.86
+tbps_clip+dba rstp/torso_l20: R@1=54.30 mINP=33.19
+tbps_clip+dba rstp/torso_l30: R@1=51.25 mINP=30.50
+tbps_clip+dba rstp/torso_l40: R@1=47.95 mINP=25.30
+tbps_clip+dba rstp/torso_l50: R@1=42.15 mINP=19.20
+------------------------------------------------------------------------------
+# end     : 2026-12-09 10:44:48 +0900  (0h10m55s)
+# status  : ok (exit 0)

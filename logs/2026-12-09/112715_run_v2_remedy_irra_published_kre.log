@@ -1,0 +1,61 @@
+# command : python tools/run_v2.py remedy --model irra_published --remedy kre
+# cwd     : /home/tiendoit/Project/PersonIdentity/orp-benchmark
+# start   : 2026-12-09 11:27:15 +0900
+# host    : etriml-X299-WU8 | Linux-5.15.0-139-generic-x86_64-with-glibc2.31 | python 3.11.14 (/home/tiendoit/miniconda3/envs/kkk/bin/python)
+# git     : planb@07df960bfb
+# CUDA_VISIBLE_DEVICES = 1
+# log     : /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-09/112715_run_v2_remedy_irra_published_kre.log
+------------------------------------------------------------------------------
+[log] logs/2026-12-09/112715_run_v2_remedy_irra_published_kre.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.remedies --remedy kre --params '{"k1": 20, "lam": 0.3, "tau": 0.05}' --model irra_published --root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2 --benchmarks cuhk icfg rstp
+irra_published+kre cuhk/clean: R@1=72.97 mINP=53.00
+irra_published+kre cuhk/cutout_l10: R@1=68.62 mINP=43.76
+irra_published+kre cuhk/cutout_l20: R@1=62.31 mINP=34.45
+irra_published+kre cuhk/cutout_l30: R@1=56.77 mINP=26.60
+irra_published+kre cuhk/cutout_l40: R@1=50.97 mINP=20.37
+irra_published+kre cuhk/cutout_l50: R@1=45.00 mINP=15.68
+irra_published+kre cuhk/foliage_l10: R@1=51.43 mINP=25.64
+irra_published+kre cuhk/foliage_l20: R@1=46.65 mINP=20.67
+irra_published+kre cuhk/foliage_l30: R@1=42.14 mINP=16.69
+irra_published+kre cuhk/foliage_l40: R@1=38.61 mINP=12.96
+irra_published+kre cuhk/foliage_l50: R@1=35.74 mINP=11.22
+irra_published+kre cuhk/torso_l10: R@1=70.47 mINP=49.56
+irra_published+kre cuhk/torso_l20: R@1=66.89 mINP=46.37
+irra_published+kre cuhk/torso_l30: R@1=62.13 mINP=41.39
+irra_published+kre cuhk/torso_l40: R@1=55.10 mINP=34.82
+irra_published+kre cuhk/torso_l50: R@1=42.43 mINP=24.25
+irra_published+kre icfg/clean: R@1=64.83 mINP=10.65
+irra_published+kre icfg/cutout_l10: R@1=61.83 mINP=7.56
+irra_published+kre icfg/cutout_l20: R@1=58.58 mINP=5.40
+irra_published+kre icfg/cutout_l30: R@1=54.94 mINP=3.47
+irra_published+kre icfg/cutout_l40: R@1=51.14 mINP=2.30
+irra_published+kre icfg/cutout_l50: R@1=47.57 mINP=1.51
+irra_published+kre icfg/foliage_l10: R@1=50.16 mINP=2.11
+irra_published+kre icfg/foliage_l20: R@1=45.89 mINP=1.40
+irra_published+kre icfg/foliage_l30: R@1=43.30 mINP=1.04
+irra_published+kre icfg/foliage_l40: R@1=40.25 mINP=0.86
+irra_published+kre icfg/foliage_l50: R@1=37.90 mINP=0.68
+irra_published+kre icfg/torso_l10: R@1=63.02 mINP=9.07
+irra_published+kre icfg/torso_l20: R@1=60.72 mINP=7.75
+irra_published+kre icfg/torso_l30: R@1=57.77 mINP=6.55
+irra_published+kre icfg/torso_l40: R@1=53.65 mINP=4.87
+irra_published+kre icfg/torso_l50: R@1=47.96 mINP=2.93
+irra_published+kre rstp/clean: R@1=59.75 mINP=26.42
+irra_published+kre rstp/cutout_l10: R@1=58.35 mINP=23.71
+irra_published+kre rstp/cutout_l20: R@1=54.30 mINP=20.79
+irra_published+kre rstp/cutout_l30: R@1=50.70 mINP=17.31
+irra_published+kre rstp/cutout_l40: R@1=49.50 mINP=14.39
+irra_published+kre rstp/cutout_l50: R@1=47.00 mINP=12.19
+irra_published+kre rstp/foliage_l10: R@1=44.35 mINP=14.65
+irra_published+kre rstp/foliage_l20: R@1=45.50 mINP=11.93
+irra_published+kre rstp/foliage_l30: R@1=42.75 mINP=9.51
+irra_published+kre rstp/foliage_l40: R@1=39.70 mINP=8.62
+irra_published+kre rstp/foliage_l50: R@1=38.85 mINP=7.65
+irra_published+kre rstp/torso_l10: R@1=58.60 mINP=25.28
+irra_published+kre rstp/torso_l20: R@1=56.00 mINP=23.43
+irra_published+kre rstp/torso_l30: R@1=52.75 mINP=22.35
+irra_published+kre rstp/torso_l40: R@1=48.20 mINP=19.15
+irra_published+kre rstp/torso_l50: R@1=45.05 mINP=14.94
+------------------------------------------------------------------------------
+# end     : 2026-12-09 11:39:48 +0900  (0h12m32s)
+# status  : ok (exit 0)

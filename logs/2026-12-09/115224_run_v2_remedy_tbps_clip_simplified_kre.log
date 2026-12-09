@@ -1,0 +1,61 @@
+# command : python tools/run_v2.py remedy --model tbps_clip_simplified --remedy kre
+# cwd     : /home/tiendoit/Project/PersonIdentity/orp-benchmark
+# start   : 2026-12-09 11:52:24 +0900
+# host    : etriml-X299-WU8 | Linux-5.15.0-139-generic-x86_64-with-glibc2.31 | python 3.11.14 (/home/tiendoit/miniconda3/envs/kkk/bin/python)
+# git     : planb@07df960bfb
+# CUDA_VISIBLE_DEVICES = 1
+# log     : /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-09/115224_run_v2_remedy_tbps_clip_simplified_kre.log
+------------------------------------------------------------------------------
+[log] logs/2026-12-09/115224_run_v2_remedy_tbps_clip_simplified_kre.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.remedies --remedy kre --params '{"k1": 20, "lam": 0.3, "tau": 0.05}' --model tbps_clip_simplified --root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2 --benchmarks cuhk icfg rstp
+tbps_clip_simplified+kre cuhk/clean: R@1=57.67 mINP=47.21
+tbps_clip_simplified+kre cuhk/cutout_l10: R@1=55.70 mINP=43.53
+tbps_clip_simplified+kre cuhk/cutout_l20: R@1=52.24 mINP=37.28
+tbps_clip_simplified+kre cuhk/cutout_l30: R@1=47.90 mINP=31.34
+tbps_clip_simplified+kre cuhk/cutout_l40: R@1=43.34 mINP=24.95
+tbps_clip_simplified+kre cuhk/cutout_l50: R@1=38.74 mINP=20.06
+tbps_clip_simplified+kre cuhk/foliage_l10: R@1=31.06 mINP=16.56
+tbps_clip_simplified+kre cuhk/foliage_l20: R@1=25.52 mINP=11.97
+tbps_clip_simplified+kre cuhk/foliage_l30: R@1=20.66 mINP=8.45
+tbps_clip_simplified+kre cuhk/foliage_l40: R@1=18.53 mINP=6.85
+tbps_clip_simplified+kre cuhk/foliage_l50: R@1=15.76 mINP=5.34
+tbps_clip_simplified+kre cuhk/torso_l10: R@1=55.73 mINP=44.19
+tbps_clip_simplified+kre cuhk/torso_l20: R@1=52.89 mINP=41.71
+tbps_clip_simplified+kre cuhk/torso_l30: R@1=47.24 mINP=36.54
+tbps_clip_simplified+kre cuhk/torso_l40: R@1=38.69 mINP=29.25
+tbps_clip_simplified+kre cuhk/torso_l50: R@1=29.09 mINP=20.41
+tbps_clip_simplified+kre icfg/clean: R@1=62.36 mINP=17.77
+tbps_clip_simplified+kre icfg/cutout_l10: R@1=60.72 mINP=14.02
+tbps_clip_simplified+kre icfg/cutout_l20: R@1=58.89 mINP=10.50
+tbps_clip_simplified+kre icfg/cutout_l30: R@1=56.30 mINP=6.79
+tbps_clip_simplified+kre icfg/cutout_l40: R@1=53.03 mINP=4.74
+tbps_clip_simplified+kre icfg/cutout_l50: R@1=49.85 mINP=2.96
+tbps_clip_simplified+kre icfg/foliage_l10: R@1=44.99 mINP=1.98
+tbps_clip_simplified+kre icfg/foliage_l20: R@1=40.46 mINP=1.08
+tbps_clip_simplified+kre icfg/foliage_l30: R@1=36.41 mINP=0.80
+tbps_clip_simplified+kre icfg/foliage_l40: R@1=33.30 mINP=0.60
+tbps_clip_simplified+kre icfg/foliage_l50: R@1=29.93 mINP=0.38
+tbps_clip_simplified+kre icfg/torso_l10: R@1=60.66 mINP=15.10
+tbps_clip_simplified+kre icfg/torso_l20: R@1=58.53 mINP=13.02
+tbps_clip_simplified+kre icfg/torso_l30: R@1=55.09 mINP=10.45
+tbps_clip_simplified+kre icfg/torso_l40: R@1=50.96 mINP=7.29
+tbps_clip_simplified+kre icfg/torso_l50: R@1=44.55 mINP=3.80
+tbps_clip_simplified+kre rstp/clean: R@1=50.40 mINP=33.61
+tbps_clip_simplified+kre rstp/cutout_l10: R@1=47.40 mINP=31.58
+tbps_clip_simplified+kre rstp/cutout_l20: R@1=46.30 mINP=28.86
+tbps_clip_simplified+kre rstp/cutout_l30: R@1=43.85 mINP=24.49
+tbps_clip_simplified+kre rstp/cutout_l40: R@1=39.75 mINP=20.64
+tbps_clip_simplified+kre rstp/cutout_l50: R@1=36.95 mINP=17.41
+tbps_clip_simplified+kre rstp/foliage_l10: R@1=32.00 mINP=13.57
+tbps_clip_simplified+kre rstp/foliage_l20: R@1=27.60 mINP=10.09
+tbps_clip_simplified+kre rstp/foliage_l30: R@1=25.90 mINP=7.60
+tbps_clip_simplified+kre rstp/foliage_l40: R@1=22.75 mINP=5.55
+tbps_clip_simplified+kre rstp/foliage_l50: R@1=20.75 mINP=4.31
+tbps_clip_simplified+kre rstp/torso_l10: R@1=48.35 mINP=32.33
+tbps_clip_simplified+kre rstp/torso_l20: R@1=46.00 mINP=29.99
+tbps_clip_simplified+kre rstp/torso_l30: R@1=43.10 mINP=27.61
+tbps_clip_simplified+kre rstp/torso_l40: R@1=40.80 mINP=23.29
+tbps_clip_simplified+kre rstp/torso_l50: R@1=36.05 mINP=18.85
+------------------------------------------------------------------------------
+# end     : 2026-12-09 12:04:51 +0900  (0h12m26s)
+# status  : ok (exit 0)
