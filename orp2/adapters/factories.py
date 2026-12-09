@@ -52,7 +52,19 @@ def _isolated_import(repo_root: str | Path):
 # RDE (Qin et al., CVPR 2024)                                                  #
 # --------------------------------------------------------------------------- #
 class RdeEncoder:
-    """RDE behind ``similarity()``: (S_BGE + S_TSE) / 2, as RDE's evaluator."""
+    """RDE as a dual encoder whose dot product is RDE's fused score.
+
+    RDE's evaluator ranks by (S_BGE + S_TSE) / 2. With unit branch features,
+    the concatenation [g_bge, g_tse] / sqrt(2) is itself a unit vector and
+
+        q . g = (q_bge . g_bge + q_tse . g_tse) / 2 = (S_BGE + S_TSE) / 2,
+
+    so ``encode_images`` / ``encode_texts`` return those concatenations
+    (``fusion="mean"``) or one branch (``"bge"`` / ``"tse"``). Exposing features
+    instead of only a similarity matrix is what lets the training-free remedies
+    (DBA, alpha-QE, k-reciprocal) and flip TTA run on RDE; the ranking is
+    unchanged up to float rounding (checked by ``fused_similarity``).
+    """
 
     def __init__(self, repo_root, config, ckpt=None, device=None, batch=64,
                  fusion="mean"):
@@ -117,7 +129,41 @@ class RdeEncoder:
         return (_l2(np.concatenate(G)), _l2(np.concatenate(Gt)),
                 _l2(np.concatenate(Q)), _l2(np.concatenate(Qt)))
 
-    def similarity(self, gallery_paths, query_texts):
+    def _fuse(self, a: np.ndarray, b: np.ndarray) -> np.ndarray:
+        if self.fusion == "bge":
+            return a
+        if self.fusion == "tse":
+            return b
+        return (np.concatenate([a, b], axis=1) / np.sqrt(2.0)).astype(np.float32)
+
+    def encode_images(self, paths, batch: int | None = None):
+        t, m = self.torch, self.model
+        if batch:
+            self.batch = batch
+        G, Gt = [], []
+        with t.no_grad():
+            for x in self._imgs(list(paths)):
+                G.append(m.encode_image(x).float().cpu().numpy())
+                Gt.append(m.encode_image_tse(x).float().cpu().numpy())
+        return self._fuse(_l2(np.concatenate(G)), _l2(np.concatenate(Gt)))
+
+    def encode_texts(self, texts, batch: int | None = None):
+        t, m = self.torch, self.model
+        if batch:
+            self.batch = batch
+        Q, Qt = [], []
+        with t.no_grad():
+            for y in self._txts(list(texts)):
+                Q.append(m.encode_text(y).float().cpu().numpy())
+                Qt.append(m.encode_text_tse(y).float().cpu().numpy())
+        return self._fuse(_l2(np.concatenate(Q)), _l2(np.concatenate(Qt)))
+
+    def fused_similarity(self, gallery_paths, query_texts):
+        """RDE's own (S_BGE + S_TSE) / 2, for checking the dual-encoder form.
+
+        Deliberately not named ``similarity``: orp2.cli.score prefers that
+        method and would then never save features.
+        """
         G, Gt, Q, Qt = self.features(gallery_paths, query_texts)
         s_bge, s_tse = Q @ G.T, Qt @ Gt.T
         if self.fusion == "bge":

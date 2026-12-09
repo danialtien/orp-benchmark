@@ -96,5 +96,24 @@ comparisons:
   - {base: RDE_ctrl_s0, new: RDE_C1_s0}
   - {base: RDE_ctrl_s1, new: RDE_C1_s1}
   - {base: RDE_ctrl_s2, new: RDE_C1_s2}
+  # E5: every training-free remedy vs its base model (paired identity bootstrap)
+  - {base: D, new: "D+flip"}
+  - {base: D, new: "D+dba"}
+  - {base: D, new: "D+aqe"}
+  - {base: D, new: "D+kre"}
+  - {base: irra_published, new: "irra_published+flip"}
   - {base: irra_published, new: "irra_published+dba"}
+  - {base: irra_published, new: "irra_published+aqe"}
+  - {base: irra_published, new: "irra_published+kre"}
+  - {base: rde, new: "rde+flip"}
   - {base: rde, new: "rde+dba"}
+  - {base: rde, new: "rde+aqe"}
+  - {base: rde, new: "rde+kre"}
+  - {base: tbps_clip, new: "tbps_clip+flip"}
+  - {base: tbps_clip, new: "tbps_clip+dba"}
+  - {base: tbps_clip, new: "tbps_clip+aqe"}
+  - {base: tbps_clip, new: "tbps_clip+kre"}
+  - {base: tbps_clip_simplified, new: "tbps_clip_simplified+flip"}
+  - {base: tbps_clip_simplified, new: "tbps_clip_simplified+dba"}
+  - {base: tbps_clip_simplified, new: "tbps_clip_simplified+aqe"}
+  - {base: tbps_clip_simplified, new: "tbps_clip_simplified+kre"}

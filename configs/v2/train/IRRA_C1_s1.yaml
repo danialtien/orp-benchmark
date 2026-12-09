@@ -37,7 +37,7 @@ args:
   hp-loss-weight: 1.0
   hp-temp: 0.05
   hp-margin: 0.1
-checkpoint: {selection: best, selected_epoch: TBD, validation: '300 held-out CUHK-PEDES training identities (seed 0), capped at 1,000 images'}
+checkpoint: {selection: best, selected_epoch: 4, validation: '300 held-out CUHK-PEDES training identities (seed 0), capped at 1,000 images'}
 notes: Plan B (E6). Same recipe as configs/train/IRRA_plus_A.yaml except sampler=pk (C1 needs several positives per caption)
   and the arm's own change. tools/run_config.py train configs/v2/train/IRRA_C1_s1.yaml --data-root ../Dataset --out-root runs
   --gpu 0
