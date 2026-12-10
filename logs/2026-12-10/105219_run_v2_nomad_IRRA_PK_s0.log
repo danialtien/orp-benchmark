@@ -23,3 +23,28 @@ Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Si
 [clip] full fine-tune | ALL 149,617,664 params trainable (149.62 M) | ⚠  use lr ≤ 5e-5 to avoid forgetting
 [clip] loading FULL fine-tuned backbone (301 tensor(s)) -- LoRA not injected
 [clip] resumed 301 tensor(s) from /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/IRRA_PK_s0/lora_ckpt.pt
+10:54:10 [encode] gallery (1029, 512), queries (100, 512) in 16.4s
+nomad_vis050_060 [IRRA_PK_s0] R@1=40.00 mAP=23.18 mINP=5.87 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/IRRA_PK_s0/nomad/nomad_vis050_060/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model IRRA_PK_s0 --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis070_080.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/IRRA_PK_s0/nomad/nomad_vis070_080 --gpu 1
+10:54:13 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+10:54:15 [eval] lora_ckpt.pt is a FULL fine-tuned backbone (no LoRA); loading all parameters
+[clip] full fine-tune | ALL 149,617,664 params trainable (149.62 M) | ⚠  use lr ≤ 5e-5 to avoid forgetting
+[clip] loading FULL fine-tuned backbone (301 tensor(s)) -- LoRA not injected
+[clip] resumed 301 tensor(s) from /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/IRRA_PK_s0/lora_ckpt.pt
+10:54:22 [encode] gallery (1029, 512), queries (100, 512) in 5.9s
+10:54:22 [metrics] 1/100 query/queries have no gallery match and were excluded
+nomad_vis070_080 [IRRA_PK_s0] R@1=51.52 mAP=33.98 mINP=9.59 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/IRRA_PK_s0/nomad/nomad_vis070_080/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model IRRA_PK_s0 --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis090_100.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/IRRA_PK_s0/nomad/nomad_vis090_100 --gpu 1
+10:54:26 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+10:54:28 [eval] lora_ckpt.pt is a FULL fine-tuned backbone (no LoRA); loading all parameters
+[clip] full fine-tune | ALL 149,617,664 params trainable (149.62 M) | ⚠  use lr ≤ 5e-5 to avoid forgetting
+[clip] loading FULL fine-tuned backbone (301 tensor(s)) -- LoRA not injected
+[clip] resumed 301 tensor(s) from /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/IRRA_PK_s0/lora_ckpt.pt
+10:54:34 [encode] gallery (1029, 512), queries (100, 512) in 5.9s
+10:54:34 [metrics] 4/100 query/queries have no gallery match and were excluded
+nomad_vis090_100 [IRRA_PK_s0] R@1=48.96 mAP=39.14 mINP=15.12 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/IRRA_PK_s0/nomad/nomad_vis090_100/metrics.json
+------------------------------------------------------------------------------
+# end     : 2026-12-10 10:54:35 +0900  (0h02m15s)
+# status  : ok (exit 0)

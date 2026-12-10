@@ -90,3 +90,34 @@ start	end	duration	status	log	command
 2026-12-10 09:53:29	2026-12-10 10:19:52	0h26m22s	ok (exit 0)	2026-12-10/095329_run_v2_analyze.log	python tools/run_v2.py analyze
 2026-12-10 10:03:18	2026-12-10 10:29:27	0h26m09s	ok (exit 0)	2026-12-10/100318_run_v2_analyze.log	python tools/run_v2.py analyze
 2026-12-10 10:29:27	2026-12-10 10:54:09	0h24m41s	ok (exit 0)	2026-12-10/102927_run_v2_analyze.log	python tools/run_v2.py analyze
+2026-12-10 10:52:19	2026-12-10 10:54:35	0h02m15s	ok (exit 0)	2026-12-10/105219_run_v2_nomad_IRRA_PK_s0.log	python tools/run_v2.py nomad --model IRRA_PK_s0 --gpu 1
+2026-12-10 10:54:35	2026-12-10 10:55:23	0h00m48s	ok (exit 0)	2026-12-10/105435_run_v2_nomad_IRRA_C1_s0.log	python tools/run_v2.py nomad --model IRRA_C1_s0 --gpu 1
+2026-12-10 10:55:23	2026-12-10 10:56:11	0h00m48s	ok (exit 0)	2026-12-10/105523_run_v2_nomad_IRRA_PKA_s0.log	python tools/run_v2.py nomad --model IRRA_PKA_s0 --gpu 1
+2026-12-10 10:56:11	2026-12-10 10:57:00	0h00m48s	ok (exit 0)	2026-12-10/105611_run_v2_nomad_IRRA_C1A_s0.log	python tools/run_v2.py nomad --model IRRA_C1A_s0 --gpu 1
+2026-12-10 10:57:40	2026-12-10 10:57:40	0h00m00s	ok (exit 0)	2026-12-10/105740_fetch_oil.log	python scripts/fetch_oil.py --out ../Dataset/OIL
+2026-12-10 10:57:40	2026-12-10 10:57:44	0h00m04s	ok (exit 0)	2026-12-10/105740_run_config_occlude_oof_mgcc.log	python tools/run_config.py occlude configs/eval/oof_mgcc.yaml --data-root ../Dataset --out-root runs
+2026-12-10 10:57:00	2026-12-10 10:57:49	0h00m48s	ok (exit 0)	2026-12-10/105700_run_v2_nomad_IRRA_PK_s1.log	python tools/run_v2.py nomad --model IRRA_PK_s1 --gpu 1
+2026-12-10 10:57:49	2026-12-10 10:58:48	0h00m59s	ok (exit 0)	2026-12-10/105749_run_v2_nomad_IRRA_C1_s1.log	python tools/run_v2.py nomad --model IRRA_C1_s1 --gpu 1
+2026-12-10 10:58:48	2026-12-10 10:59:49	0h01m00s	ok (exit 0)	2026-12-10/105848_run_v2_nomad_IRRA_PKA_s1.log	python tools/run_v2.py nomad --model IRRA_PKA_s1 --gpu 1
+2026-12-10 10:59:49	2026-12-10 11:00:40	0h00m50s	ok (exit 0)	2026-12-10/105949_run_v2_nomad_IRRA_C1A_s1.log	python tools/run_v2.py nomad --model IRRA_C1A_s1 --gpu 1
+2026-12-10 10:57:44	2026-12-10 11:01:25	0h03m40s	ok (exit 0)	2026-12-10/105744_run_v2_score_irra_published.log	python tools/run_v2.py score --model irra_published --cells oof --gpu 0
+2026-12-10 11:00:40	2026-12-10 11:01:31	0h00m51s	ok (exit 0)	2026-12-10/110040_run_v2_nomad_IRRA_PK_s2.log	python tools/run_v2.py nomad --model IRRA_PK_s2 --gpu 1
+2026-12-10 11:01:31	2026-12-10 11:02:25	0h00m53s	ok (exit 0)	2026-12-10/110131_run_v2_nomad_IRRA_C1_s2.log	python tools/run_v2.py nomad --model IRRA_C1_s2 --gpu 1
+2026-12-10 11:02:25	2026-12-10 11:03:22	0h00m56s	ok (exit 0)	2026-12-10/110225_run_v2_nomad_IRRA_PKA_s2.log	python tools/run_v2.py nomad --model IRRA_PKA_s2 --gpu 1
+2026-12-10 11:03:22	2026-12-10 11:04:14	0h00m52s	ok (exit 0)	2026-12-10/110322_run_v2_nomad_IRRA_C1A_s2.log	python tools/run_v2.py nomad --model IRRA_C1A_s2 --gpu 1
+2026-12-10 11:01:25	2026-12-10 11:05:50	0h04m24s	ok (exit 0)	2026-12-10/110125_run_v2_score_rde.log	python tools/run_v2.py score --model rde --cells oof --gpu 0
+2026-12-10 11:05:50	2026-12-10 11:10:39	0h04m49s	ok (exit 0)	2026-12-10/110550_run_v2_score_tbps_clip.log	python tools/run_v2.py score --model tbps_clip --cells oof --gpu 0
+2026-12-10 11:10:39	2026-12-10 11:15:20	0h04m40s	ok (exit 0)	2026-12-10/111039_run_v2_score_tbps_clip_simplified.log	python tools/run_v2.py score --model tbps_clip_simplified --cells oof --gpu 0
+2026-12-10 11:15:20	2026-12-10 11:15:48	0h00m28s	ok (exit 0)	2026-12-10/111520_run_v2_score_D.log	python tools/run_v2.py score --model D --cells oof --benchmarks cuhk --gpu 0
+2026-12-10 14:17:25	2026-12-10 14:17:53	0h00m28s	ok (exit 0)	2026-12-10/141725_run_v2_score_IRRA_PK_s0.log	python tools/run_v2.py score --model IRRA_PK_s0 --cells oof --benchmarks cuhk --gpu 0
+2026-12-10 14:17:53	2026-12-10 14:18:21	0h00m28s	ok (exit 0)	2026-12-10/141753_run_v2_score_IRRA_C1_s0.log	python tools/run_v2.py score --model IRRA_C1_s0 --cells oof --benchmarks cuhk --gpu 0
+2026-12-10 14:18:21	2026-12-10 14:18:49	0h00m28s	ok (exit 0)	2026-12-10/141821_run_v2_score_IRRA_PKA_s0.log	python tools/run_v2.py score --model IRRA_PKA_s0 --cells oof --benchmarks cuhk --gpu 0
+2026-12-10 14:18:50	2026-12-10 14:19:18	0h00m28s	ok (exit 0)	2026-12-10/141850_run_v2_score_IRRA_C1A_s0.log	python tools/run_v2.py score --model IRRA_C1A_s0 --cells oof --benchmarks cuhk --gpu 0
+2026-12-10 14:19:18	2026-12-10 14:19:46	0h00m28s	ok (exit 0)	2026-12-10/141918_run_v2_score_IRRA_PK_s1.log	python tools/run_v2.py score --model IRRA_PK_s1 --cells oof --benchmarks cuhk --gpu 0
+2026-12-10 14:19:46	2026-12-10 14:20:14	0h00m28s	ok (exit 0)	2026-12-10/141946_run_v2_score_IRRA_C1_s1.log	python tools/run_v2.py score --model IRRA_C1_s1 --cells oof --benchmarks cuhk --gpu 0
+2026-12-10 14:20:14	2026-12-10 14:20:43	0h00m28s	ok (exit 0)	2026-12-10/142014_run_v2_score_IRRA_PKA_s1.log	python tools/run_v2.py score --model IRRA_PKA_s1 --cells oof --benchmarks cuhk --gpu 0
+2026-12-10 14:20:43	2026-12-10 14:21:11	0h00m28s	ok (exit 0)	2026-12-10/142043_run_v2_score_IRRA_C1A_s1.log	python tools/run_v2.py score --model IRRA_C1A_s1 --cells oof --benchmarks cuhk --gpu 0
+2026-12-10 14:21:11	2026-12-10 14:21:39	0h00m28s	ok (exit 0)	2026-12-10/142111_run_v2_score_IRRA_PK_s2.log	python tools/run_v2.py score --model IRRA_PK_s2 --cells oof --benchmarks cuhk --gpu 0
+2026-12-10 14:21:40	2026-12-10 14:22:08	0h00m28s	ok (exit 0)	2026-12-10/142140_run_v2_score_IRRA_C1_s2.log	python tools/run_v2.py score --model IRRA_C1_s2 --cells oof --benchmarks cuhk --gpu 0
+2026-12-10 14:22:08	2026-12-10 14:22:36	0h00m28s	ok (exit 0)	2026-12-10/142208_run_v2_score_IRRA_PKA_s2.log	python tools/run_v2.py score --model IRRA_PKA_s2 --cells oof --benchmarks cuhk --gpu 0
+2026-12-10 14:22:36	2026-12-10 14:23:04	0h00m28s	ok (exit 0)	2026-12-10/142236_run_v2_score_IRRA_C1A_s2.log	python tools/run_v2.py score --model IRRA_C1A_s2 --cells oof --benchmarks cuhk --gpu 0

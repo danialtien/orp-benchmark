@@ -1,0 +1,172 @@
+# command : python tools/run_config.py occlude configs/eval/oof_mgcc.yaml --data-root ../Dataset --out-root runs
+# cwd     : /home/tiendoit/Project/PersonIdentity/orp-benchmark
+# start   : 2026-12-10 10:57:40 +0900
+# host    : etriml-X299-WU8 | Linux-5.15.0-139-generic-x86_64-with-glibc2.31 | python 3.11.14 (/home/tiendoit/miniconda3/envs/kkk/bin/python)
+# git     : planb@9db2f939c5
+# CUDA_VISIBLE_DEVICES = 1
+# log     : /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-10/105740_run_config_occlude_oof_mgcc.log
+------------------------------------------------------------------------------
+[log] logs/2026-12-10/105740_run_config_occlude_oof_mgcc.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m sar_person.occlude_bench --benchmark cuhk --data-root ../Dataset --evalset-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/evalsets --out-root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof --quality 95 --workers 8 --variants ogor --levels 0.0 --occ-select one_per_id
+10:57:40 [evalset] loaded cached cuhk: {'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07}
+10:57:40 [occ] OIL: 60 instance(s) over 15 class(es) from /home/tiendoit/Project/PersonIdentity/Dataset/OIL
+10:57:40 [ogor] bike4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:40 [ogor] card4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:40 [ogor] card4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:40 [ogor] bike4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:40 [ogor] bike4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:40 [ogor] card4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:40 [ogor] bike4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:40 [ogor] card4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:40 [ogor] bike4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:40 [ogor] card4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:40 [ogor] card4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:40 [ogor] card3.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:40 [ogor] card3.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:40 [ogor] card3.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:40 [ogor] card4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:40 [ogor] card3.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:40 [ogor] card3.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:40 [ogor] bike4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:40 [ogor] bike4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:41 [ogor] card4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:41 [occ] cuhk_ogor_l00_one_per_id: 3074/3074 gallery image(s), 1000 occluded (32.5%)
+10:57:41 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/cuhk_ogor_l00_one_per_id.json ({'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07})
+{
+  "index": "/home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/index_cuhk.json",
+  "n_manifests": 1
+}
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m sar_person.occlude_bench --benchmark rstp --data-root ../Dataset --evalset-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/evalsets --out-root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof --quality 95 --workers 8 --variants ogor --levels 0.5 --occ-select all --ogor-sweep-scale
+10:57:41 [evalset] loaded cached rstp: {'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0}
+10:57:41 [occ] OIL: 60 instance(s) over 15 class(es) from /home/tiendoit/Project/PersonIdentity/Dataset/OIL
+10:57:41 [ogor] card4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:41 [ogor] card4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:41 [ogor] card4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:41 [ogor] bike4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:41 [ogor] card3.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:41 [ogor] card3.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:41 [ogor] card3.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:41 [ogor] card4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:41 [ogor] card4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:41 [ogor] card3.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:41 [ogor] bike4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:41 [ogor] bike4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:41 [ogor] card3.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:41 [ogor] bike4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:41 [ogor] card4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:41 [ogor] bike4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:41 [ogor] bike4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:41 [ogor] card3.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:41 [ogor] card3.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:41 [occ] rstp_ogor_l50: 1000/1000 gallery image(s), 1000 occluded (100.0%)
+10:57:41 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/rstp_ogor_l50.json ({'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0})
+{
+  "index": "/home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/index_rstp.json",
+  "n_manifests": 1
+}
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m sar_person.occlude_bench --benchmark rstp --data-root ../Dataset --evalset-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/evalsets --out-root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof --quality 95 --workers 8 --variants ogor --levels 0.25 --occ-select all --ogor-sweep-scale
+10:57:42 [evalset] loaded cached rstp: {'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0}
+10:57:42 [occ] OIL: 60 instance(s) over 15 class(es) from /home/tiendoit/Project/PersonIdentity/Dataset/OIL
+10:57:42 [ogor] card4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:42 [ogor] card4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:42 [ogor] card4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:42 [ogor] bike4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:42 [ogor] card3.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:42 [ogor] card3.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:42 [ogor] card3.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:42 [ogor] card4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:42 [ogor] card3.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:42 [ogor] card4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:42 [ogor] bike4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:42 [ogor] card4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:42 [ogor] card3.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:42 [ogor] bike4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:42 [ogor] card4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:42 [ogor] bike4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:42 [ogor] card3.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:42 [ogor] bike4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:42 [ogor] card3.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:42 [ogor] bike4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:42 [occ] rstp_ogor_l25: 1000/1000 gallery image(s), 1000 occluded (100.0%)
+10:57:42 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/rstp_ogor_l25.json ({'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0})
+{
+  "index": "/home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/index_rstp.json",
+  "n_manifests": 1
+}
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m sar_person.occlude_bench --benchmark rstp --data-root ../Dataset --evalset-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/evalsets --out-root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof --quality 95 --workers 8 --variants ogor --levels 0.7 --occ-select all --ogor-sweep-scale
+10:57:42 [evalset] loaded cached rstp: {'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0}
+10:57:42 [occ] OIL: 60 instance(s) over 15 class(es) from /home/tiendoit/Project/PersonIdentity/Dataset/OIL
+10:57:42 [ogor] card4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:42 [ogor] card4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:42 [ogor] card4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:42 [ogor] bike4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:42 [ogor] card3.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:42 [ogor] card3.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:42 [ogor] card4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:42 [ogor] card3.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:42 [ogor] card3.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:42 [ogor] card4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:43 [ogor] card3.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:43 [ogor] bike4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:43 [ogor] bike4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:43 [ogor] card3.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:43 [ogor] card4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:43 [ogor] bike4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:43 [ogor] card3.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:43 [ogor] bike4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:43 [ogor] card3.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:43 [ogor] bike4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:43 [ogor] bike4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:43 [occ] rstp_ogor_l70: 1000/1000 gallery image(s), 1000 occluded (100.0%)
+10:57:43 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/rstp_ogor_l70.json ({'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0})
+{
+  "index": "/home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/index_rstp.json",
+  "n_manifests": 1
+}
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m sar_person.occlude_bench --benchmark rstp --data-root ../Dataset --evalset-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/evalsets --out-root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof --quality 95 --workers 8 --variants ogor --levels 0.0 --occ-select one_per_id
+10:57:43 [evalset] loaded cached rstp: {'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0}
+10:57:43 [occ] OIL: 60 instance(s) over 15 class(es) from /home/tiendoit/Project/PersonIdentity/Dataset/OIL
+10:57:43 [ogor] card3.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:43 [ogor] card4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:43 [ogor] bike4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:43 [ogor] bike4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:43 [ogor] card3.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:43 [occ] rstp_ogor_l00_one_per_id: 1000/1000 gallery image(s), 200 occluded (20.0%)
+10:57:43 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/rstp_ogor_l00_one_per_id.json ({'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0})
+{
+  "index": "/home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/index_rstp.json",
+  "n_manifests": 1
+}
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m sar_person.occlude_bench --benchmark icfg --data-root ../Dataset --evalset-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/evalsets --out-root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof --quality 95 --workers 8 --variants ogor --levels 0.0 --occ-select one_per_id
+10:57:44 [evalset] loaded cached icfg: {'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85}
+10:57:44 [occ] OIL: 60 instance(s) over 15 class(es) from /home/tiendoit/Project/PersonIdentity/Dataset/OIL
+10:57:44 [ogor] card3.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:44 [ogor] card4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:44 [ogor] card3.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:44 [ogor] card3.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:44 [ogor] card4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:44 [ogor] bike4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:44 [ogor] bike4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:44 [ogor] bike4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:44 [ogor] card4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:44 [ogor] card3.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:44 [ogor] bike4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:44 [ogor] bike4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:44 [ogor] card3.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:44 [ogor] card4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:44 [ogor] card3.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:44 [ogor] card4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:44 [ogor] card3.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:44 [ogor] bike4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:44 [ogor] bike4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:44 [ogor] card4.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:44 [ogor] card3.png is opaque -- its bounding box is pasted whole. This matches MGCC (their transPNG helper is never called), so leave it alone for the reproduction; --whiten-to-alpha only if you are building your own library.
+10:57:44 [occ] icfg_ogor_l00_one_per_id: 19848/19848 gallery image(s), 1000 occluded (5.0%)
+10:57:44 [evalset] wrote /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/icfg_ogor_l00_one_per_id.json ({'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85})
+{
+  "index": "/home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/index_icfg.json",
+  "n_manifests": 1
+}
+------------------------------------------------------------------------------
+# end     : 2026-12-10 10:57:44 +0900  (0h00m04s)
+# status  : ok (exit 0)

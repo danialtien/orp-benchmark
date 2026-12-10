@@ -1,0 +1,21 @@
+# command : python tools/run_v2.py score --model IRRA_C1A_s2 --cells oof --benchmarks cuhk --gpu 0
+# cwd     : /home/tiendoit/Project/PersonIdentity/orp-benchmark
+# start   : 2026-12-10 14:22:36 +0900
+# host    : etriml-X299-WU8 | Linux-5.15.0-139-generic-x86_64-with-glibc2.31 | python 3.11.14 (/home/tiendoit/miniconda3/envs/kkk/bin/python)
+# git     : planb@9db2f939c5
+# CUDA_VISIBLE_DEVICES = 1
+# log     : /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-10/142236_run_v2_score_IRRA_C1A_s2.log
+------------------------------------------------------------------------------
+[log] logs/2026-12-10/142236_run_v2_score_IRRA_C1A_s2.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model IRRA_C1A_s2 --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/cuhk_ogor_l00_one_per_id.json --bench-key cuhk --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/IRRA_C1A_s2/cuhk/oof_ogor_l00_one_per_id --tta none --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/IRRA_C1A_s2 --gpu 0 --save-features
+14:22:39 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+14:22:41 [eval] lora_ckpt.pt is a FULL fine-tuned backbone (no LoRA); loading all parameters
+[clip] full fine-tune | ALL 149,617,664 params trainable (149.62 M) | ⚠  use lr ≤ 5e-5 to avoid forgetting
+[clip] loading FULL fine-tuned backbone (301 tensor(s)) -- LoRA not injected
+[clip] resumed 301 tensor(s) from /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/IRRA_C1A_s2/lora_ckpt.pt
+14:23:01 [encode] gallery (3074, 512), queries (6156, 512) in 20.0s
+cuhk_ogor_l00_one_per_id [IRRA_C1A_s2] R@1=68.03 mAP=61.88 mINP=45.44 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/IRRA_C1A_s2/cuhk/oof_ogor_l00_one_per_id/metrics.json
+------------------------------------------------------------------------------
+# end     : 2026-12-10 14:23:04 +0900  (0h00m28s)
+# status  : ok (exit 0)

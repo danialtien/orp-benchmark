@@ -1,0 +1,18 @@
+# command : python scripts/fetch_oil.py --out ../Dataset/OIL
+# cwd     : /home/tiendoit/Project/PersonIdentity/orp-benchmark
+# start   : 2026-12-10 10:57:40 +0900
+# host    : etriml-X299-WU8 | Linux-5.15.0-139-generic-x86_64-with-glibc2.31 | python 3.11.14 (/home/tiendoit/miniconda3/envs/kkk/bin/python)
+# git     : planb@9db2f939c5
+# CUDA_VISIBLE_DEVICES = 1
+# log     : /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-10/105740_fetch_oil.log
+------------------------------------------------------------------------------
+[log] logs/2026-12-10/105740_fetch_oil.log
+
+OIL -> /home/tiendoit/Project/PersonIdentity/Dataset/OIL
+  60/60 instance(s)
+  3 opaque (no cut-out): bike4.png, card3.png, card4.png
+  -> re-run with --whiten-to-alpha, or these become blackout rectangles
+  complete -- ready for: occlude_bench --variants ogor
+------------------------------------------------------------------------------
+# end     : 2026-12-10 10:57:40 +0900  (0h00m00s)
+# status  : ok (exit 0)

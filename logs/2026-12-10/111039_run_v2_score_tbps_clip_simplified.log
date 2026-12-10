@@ -1,0 +1,48 @@
+# command : python tools/run_v2.py score --model tbps_clip_simplified --cells oof --gpu 0
+# cwd     : /home/tiendoit/Project/PersonIdentity/orp-benchmark
+# start   : 2026-12-10 11:10:39 +0900
+# host    : etriml-X299-WU8 | Linux-5.15.0-139-generic-x86_64-with-glibc2.31 | python 3.11.14 (/home/tiendoit/miniconda3/envs/kkk/bin/python)
+# git     : planb@9db2f939c5
+# CUDA_VISIBLE_DEVICES = 1
+# log     : /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-10/111039_run_v2_score_tbps_clip_simplified.log
+------------------------------------------------------------------------------
+[log] logs/2026-12-10/111039_run_v2_score_tbps_clip_simplified.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model tbps_clip_simplified --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/cuhk_ogor_l00_one_per_id.json --bench-key cuhk --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip_simplified/cuhk/oof_ogor_l00_one_per_id --tta none --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/tbps_clip_simplified --gpu 0 --save-features
+11:10:40 [tbps] nltk or its corpora unavailable; stubbed (EDA is training-only)
+11:10:43 [load] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/cuhk/simplified/simplified-ViT-B-16.pth needs a full unpickle (Weights only load failed. This file can still be loaded, to do so you have two options, do those steps only if you t); loading with weights_only=False
+11:10:46 [tbps] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/cuhk/simplified/simplified-ViT-B-16.pth, input [224, 224], 11003 classes
+11:11:04 [encode] gallery (3074, 512), queries (6156, 512) in 17.6s
+cuhk_ogor_l00_one_per_id [tbps_clip_simplified] R@1=69.64 mAP=59.58 mINP=38.65 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip_simplified/cuhk/oof_ogor_l00_one_per_id/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model tbps_clip_simplified --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/icfg_ogor_l00_one_per_id.json --bench-key icfg --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip_simplified/icfg/oof_ogor_l00_one_per_id --tta none --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/tbps_clip_simplified --gpu 0 --save-features
+11:11:08 [tbps] nltk or its corpora unavailable; stubbed (EDA is training-only)
+11:11:25 [load] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/icfg/simplified/simplified-ViT-B-16.pth needs a full unpickle (Weights only load failed. This file can still be loaded, to do so you have two options, do those steps only if you t); loading with weights_only=False
+11:11:28 [tbps] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/icfg/simplified/simplified-ViT-B-16.pth, input [224, 224], 11003 classes
+11:13:24 [encode] gallery (19848, 512), queries (19848, 512) in 115.8s
+icfg_ogor_l00_one_per_id [tbps_clip_simplified@icfg] R@1=64.21 mAP=38.87 mINP=7.17 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip_simplified/icfg/oof_ogor_l00_one_per_id/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model tbps_clip_simplified --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/rstp_ogor_l00_one_per_id.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip_simplified/rstp/oof_ogor_l00_one_per_id --tta none --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/tbps_clip_simplified --gpu 0 --save-features
+11:14:04 [tbps] nltk or its corpora unavailable; stubbed (EDA is training-only)
+11:14:21 [load] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/rstp/simplified/simplified-ViT-B-16.pth needs a full unpickle (Weights only load failed. This file can still be loaded, to do so you have two options, do those steps only if you t); loading with weights_only=False
+11:14:23 [tbps] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/rstp/simplified/simplified-ViT-B-16.pth, input [224, 224], 11003 classes
+11:14:30 [encode] gallery (1000, 512), queries (2000, 512) in 7.0s
+rstp_ogor_l00_one_per_id [tbps_clip_simplified@rstp] R@1=60.15 mAP=45.34 mINP=22.40 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip_simplified/rstp/oof_ogor_l00_one_per_id/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model tbps_clip_simplified --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/rstp_ogor_l25.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip_simplified/rstp/oof_ogor_l25 --tta none --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/tbps_clip_simplified --gpu 0 --save-features
+11:14:33 [tbps] nltk or its corpora unavailable; stubbed (EDA is training-only)
+11:14:36 [load] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/rstp/simplified/simplified-ViT-B-16.pth needs a full unpickle (Weights only load failed. This file can still be loaded, to do so you have two options, do those steps only if you t); loading with weights_only=False
+11:14:39 [tbps] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/rstp/simplified/simplified-ViT-B-16.pth, input [224, 224], 11003 classes
+11:14:46 [encode] gallery (1000, 512), queries (2000, 512) in 7.3s
+rstp_ogor_l25 [tbps_clip_simplified@rstp] R@1=52.40 mAP=39.04 mINP=17.03 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip_simplified/rstp/oof_ogor_l25/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model tbps_clip_simplified --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/rstp_ogor_l50.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip_simplified/rstp/oof_ogor_l50 --tta none --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/tbps_clip_simplified --gpu 0 --save-features
+11:14:49 [tbps] nltk or its corpora unavailable; stubbed (EDA is training-only)
+11:14:52 [load] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/rstp/simplified/simplified-ViT-B-16.pth needs a full unpickle (Weights only load failed. This file can still be loaded, to do so you have two options, do those steps only if you t); loading with weights_only=False
+11:14:55 [tbps] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/rstp/simplified/simplified-ViT-B-16.pth, input [224, 224], 11003 classes
+11:15:02 [encode] gallery (1000, 512), queries (2000, 512) in 7.3s
+rstp_ogor_l50 [tbps_clip_simplified@rstp] R@1=47.30 mAP=31.85 mINP=10.37 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip_simplified/rstp/oof_ogor_l50/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model tbps_clip_simplified --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/rstp_ogor_l70.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip_simplified/rstp/oof_ogor_l70 --tta none --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/tbps_clip_simplified --gpu 0 --save-features
+11:15:05 [tbps] nltk or its corpora unavailable; stubbed (EDA is training-only)
+11:15:08 [load] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/rstp/simplified/simplified-ViT-B-16.pth needs a full unpickle (Weights only load failed. This file can still be loaded, to do so you have two options, do those steps only if you t); loading with weights_only=False
+11:15:11 [tbps] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/rstp/simplified/simplified-ViT-B-16.pth, input [224, 224], 11003 classes
+11:15:18 [encode] gallery (1000, 512), queries (2000, 512) in 7.3s
+rstp_ogor_l70 [tbps_clip_simplified@rstp] R@1=43.20 mAP=27.48 mINP=6.58 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip_simplified/rstp/oof_ogor_l70/metrics.json
+------------------------------------------------------------------------------
+# end     : 2026-12-10 11:15:20 +0900  (0h04m40s)
+# status  : ok (exit 0)
