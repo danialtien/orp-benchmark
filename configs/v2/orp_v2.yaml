@@ -69,6 +69,8 @@ gates:
     on_fail: "report C1 as a negative result; the paper stays an analysis + benchmark paper"
   G4:   # C1 transfers (E7)
     statistic: "C1 gain on out-of-family occluders > +0.34 (KSC OOF bound) and >= 0 on matched NOMAD"
+    oof_bound: 0.34
+    scope: "every seed, per C1 pair; d mINP on the in-domain OOF cell(s) and every matched NOMAD bin (low bin decisive); point estimate is the pre-registered reading, CI lower bound reported as the strict one"
 
 # ---- E5: training-free remedies (hyper-parameters frozen on CUHK held-out train ids) ----
 remedies:
@@ -96,6 +98,10 @@ comparisons:
   - {base: RDE_ctrl_s0, new: RDE_C1_s0}
   - {base: RDE_ctrl_s1, new: RDE_C1_s1}
   - {base: RDE_ctrl_s2, new: RDE_C1_s2}
+  # occlusion augmentation alone (KSC 'A'), same seeds: does the in-family gain transfer (G4 table)?
+  - {base: IRRA_PK_s0, new: IRRA_PKA_s0}
+  - {base: IRRA_PK_s1, new: IRRA_PKA_s1}
+  - {base: IRRA_PK_s2, new: IRRA_PKA_s2}
   # E5: every training-free remedy vs its base model (paired identity bootstrap)
   - {base: D, new: "D+flip"}
   - {base: D, new: "D+dba"}

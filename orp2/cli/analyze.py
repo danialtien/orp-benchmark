@@ -15,6 +15,8 @@ Writes to ``--out``:
                          in-domain models pass (excess over deg_max, CI > 0)
     comparisons.csv      configured pairs (C1 vs its control, remedy vs base):
                          d AUC_abs(mINP) [CI], d clean R@1 [CI], G3 verdict
+    g4.csv               G4: d mINP of every C1 comparison on the OOF cells
+                         (in-domain benchmarks) and the matched NOMAD bins
     tau.json             H3: Kendall tau between metric rankings on ORP and
                          the matched NOMAD low-visibility bucket
     report.md            the same, readable
@@ -225,6 +227,66 @@ def main(argv=None):
             wr.writeheader()
             wr.writerows(comp)
 
+    # ---- G4: does C1 transfer to out-of-family occluders and real occlusion? --
+    # Single cells, so the statistic is d mINP (points) of the cell itself,
+    # paired over identities (ORP benchmarks) or over NOMAD actors (one query each).
+    g4rows = []
+    g4cfg = cfg["gates"].get("G4", {})
+    bound = float(g4cfg.get("oof_bound", 0.34))
+    nm_bench = (cfg.get("nomad_matched") or {}).get("benchmark", "nomad")
+
+    def _cell_delta(base, new, bench, cell, w_fn):
+        try:
+            ra = load_run(Path(a.root), base, bench, cells=[cell])
+            rb = load_run(Path(a.root), new, bench, cells=[cell])
+        except (FileNotFoundError, ValueError):
+            return None
+        ca, cb = ra.cells[cell], rb.cells[cell]
+        if not np.array_equal(ca.query_index, cb.query_index):
+            print(f"[g4] {base} vs {new} {bench}/{cell}: query sets differ; skipped")
+            return None
+        w = w_fn(ra)
+        d = BS.summarize(100 * (w.mean(cb.data["inp"]) - w.mean(ca.data["inp"])))
+        return d, 100 * float(np.mean(ca.data["inp"])), 100 * float(np.mean(cb.data["inp"]))
+
+    for pair in cfg.get("comparisons", []):
+        base, new = pair["base"], pair["new"]
+        if "+" in new:                                   # remedies are not part of G4
+            continue
+        for b in [*cfg["benchmarks"], nm_bench]:
+            base_dir = Path(a.root) / base / b
+            if not base_dir.is_dir():
+                continue
+            if b == nm_bench:
+                cells_b = sorted(c.name for c in base_dir.iterdir() if c.name.startswith("nomad_vis"))
+                w_fn = lambda r: BS.unit_weights(len(r.query_pids), B=B, seed=seed)
+            else:
+                if not in_domain_of(base, models_cfg, b):
+                    continue
+                cells_b = sorted(c.name for c in base_dir.iterdir() if c.name.startswith("oof_"))
+                w_fn = lambda r: BS.identity_weights(r.query_pids, B=B, seed=seed)
+            for cell in cells_b:
+                res = _cell_delta(base, new, b, cell, w_fn)
+                if res is None:
+                    continue
+                d, m_a, m_b = res
+                kind = "nomad" if b == nm_bench else "oof"
+                row = {"base": base, "new": new, "benchmark": b, "cell": cell, "kind": kind,
+                       "mINP_base": round(m_a, 2), "mINP_new": round(m_b, 2),
+                       "d_mINP": round(d["est"], 3), "lo": round(d["lo"], 3), "hi": round(d["hi"], 3)}
+                if kind == "oof":
+                    row["pass_point"] = bool(d["est"] > bound)      # pre-registered: gain > +0.34
+                    row["pass_ci"] = bool(d["lo"] > bound)          # stricter reading, reported too
+                else:
+                    row["pass_point"] = bool(d["est"] >= 0)          # pre-registered: >= 0 on matched NOMAD
+                    row["pass_ci"] = bool(d["lo"] >= 0)
+                g4rows.append(row)
+    with open(out / "g4.csv", "w", newline="", encoding="utf-8") as f:
+        if g4rows:
+            wr = csv.DictWriter(f, fieldnames=list(g4rows[0]))
+            wr.writeheader()
+            wr.writerows(g4rows)
+
     # ---- H3: ranking agreement with real occlusion ------------------------
     tau = {}
     nm = cfg.get("nomad_matched")
@@ -307,6 +369,14 @@ def main(argv=None):
         for c in comp:
             L.append(f"| {c['base']} | {c['new']} | {c['benchmark']} | {c['d_AUCabs_mINP']} | "
                      f"{c['d_clean_R1']} | {c['G3_pass']} |")
+    if g4rows:
+        L += ["", f"## G4: C1 transfer (d mINP of single cells; OOF needs > +{bound}, matched NOMAD >= 0)", "",
+              "| base | new | bench | cell | mINP base | mINP new | d mINP [95% CI] | pass (point) | pass (CI) |",
+              "|---|---|---|---|---|---|---|---|---|"]
+        for g in g4rows:
+            L.append(f"| {g['base']} | {g['new']} | {g['benchmark']} | {g['cell']} | {g['mINP_base']:.2f} | "
+                     f"{g['mINP_new']:.2f} | {g['d_mINP']:+.2f} [{g['lo']:+.2f}, {g['hi']:+.2f}] | "
+                     f"{g['pass_point']} | {g['pass_ci']} |")
     if tau:
         L += ["", "## H3: Kendall tau vs matched NOMAD", "", "| bench/metric | tau [95% CI] | models |",
               "|---|---|---|"]
