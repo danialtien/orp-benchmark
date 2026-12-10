@@ -381,6 +381,9 @@ Bootstrap: paired identity-level, B = 2000, seed 0.
 | IRRA_PKA_s0 | IRRA_C1A_s0 | cuhk | 0.15 [0.09, 0.21] | -0.31 [-0.61, -0.03] | True |
 | IRRA_PKA_s1 | IRRA_C1A_s1 | cuhk | 0.19 [0.13, 0.26] | 0.06 [-0.25, 0.36] | True |
 | IRRA_PKA_s2 | IRRA_C1A_s2 | cuhk | 0.17 [0.10, 0.25] | -0.32 [-0.70, 0.05] | True |
+| IRRA_PK_s0 | IRRA_PKA_s0 | cuhk | 7.58 [7.11, 8.05] | 1.04 [0.26, 1.82] | True |
+| IRRA_PK_s1 | IRRA_PKA_s1 | cuhk | 7.35 [6.87, 7.82] | 0.54 [-0.19, 1.28] | True |
+| IRRA_PK_s2 | IRRA_PKA_s2 | cuhk | 7.09 [6.60, 7.59] | 0.13 [-0.69, 0.94] | True |
 | D | D+flip | cuhk | 0.49 [0.41, 0.57] | 0.34 [-0.10, 0.79] | True |
 | D | D+dba | cuhk | 7.07 [6.66, 7.47] | -1.36 [-2.18, -0.58] | False |
 | D | D+aqe | cuhk | 6.22 [5.82, 6.61] | -0.41 [-1.19, 0.34] | True |
@@ -433,6 +436,56 @@ Bootstrap: paired identity-level, B = 2000, seed 0.
 | tbps_clip_simplified | tbps_clip_simplified+kre | cuhk | -0.01 [-0.60, 0.59] | -14.99 [-16.32, -13.71] | False |
 | tbps_clip_simplified | tbps_clip_simplified+kre | icfg | 3.15 [2.78, 3.57] | -2.15 [-2.75, -1.52] | False |
 | tbps_clip_simplified | tbps_clip_simplified+kre | rstp | 4.38 [3.36, 5.42] | -11.70 [-14.60, -9.05] | False |
+
+## G4: C1 transfer (d mINP of single cells; OOF needs > +0.34, matched NOMAD >= 0)
+
+| base | new | bench | cell | mINP base | mINP new | d mINP [95% CI] | pass (point) | pass (CI) |
+|---|---|---|---|---|---|---|---|---|
+| IRRA_PK_s0 | IRRA_C1_s0 | cuhk | oof_ogor_l00_one_per_id | 45.49 | 45.74 | +0.24 [+0.10, +0.38] | False | False |
+| IRRA_PK_s0 | IRRA_C1_s0 | nomad | nomad_vis010_040 | 3.44 | 3.39 | -0.05 [-0.27, +0.07] | False | False |
+| IRRA_PK_s0 | IRRA_C1_s0 | nomad | nomad_vis050_060 | 5.87 | 5.91 | +0.04 [-0.16, +0.24] | True | False |
+| IRRA_PK_s0 | IRRA_C1_s0 | nomad | nomad_vis070_080 | 9.59 | 9.71 | +0.12 [-0.32, +0.57] | True | False |
+| IRRA_PK_s0 | IRRA_C1_s0 | nomad | nomad_vis090_100 | 15.12 | 15.26 | +0.14 [-0.60, +0.87] | True | False |
+| IRRA_PK_s1 | IRRA_C1_s1 | cuhk | oof_ogor_l00_one_per_id | 45.79 | 46.09 | +0.30 [+0.16, +0.44] | False | False |
+| IRRA_PK_s1 | IRRA_C1_s1 | nomad | nomad_vis010_040 | 3.24 | 3.27 | +0.04 [-0.01, +0.08] | True | False |
+| IRRA_PK_s1 | IRRA_C1_s1 | nomad | nomad_vis050_060 | 6.53 | 6.68 | +0.15 [-0.26, +0.61] | True | False |
+| IRRA_PK_s1 | IRRA_C1_s1 | nomad | nomad_vis070_080 | 11.60 | 11.49 | -0.10 [-0.80, +0.51] | False | False |
+| IRRA_PK_s1 | IRRA_C1_s1 | nomad | nomad_vis090_100 | 15.21 | 15.21 | +0.00 [-1.12, +0.94] | True | False |
+| IRRA_PK_s2 | IRRA_C1_s2 | cuhk | oof_ogor_l00_one_per_id | 45.83 | 45.99 | +0.17 [+0.04, +0.29] | False | False |
+| IRRA_PK_s2 | IRRA_C1_s2 | nomad | nomad_vis010_040 | 3.92 | 3.98 | +0.06 [+0.01, +0.12] | True | True |
+| IRRA_PK_s2 | IRRA_C1_s2 | nomad | nomad_vis050_060 | 5.77 | 6.01 | +0.23 [-0.10, +0.59] | True | False |
+| IRRA_PK_s2 | IRRA_C1_s2 | nomad | nomad_vis070_080 | 10.34 | 10.73 | +0.39 [-0.48, +1.68] | True | False |
+| IRRA_PK_s2 | IRRA_C1_s2 | nomad | nomad_vis090_100 | 14.94 | 15.04 | +0.10 [-0.27, +0.48] | True | False |
+| IRRA_PKA_s0 | IRRA_C1A_s0 | cuhk | oof_ogor_l00_one_per_id | 44.46 | 44.90 | +0.44 [+0.31, +0.58] | True | False |
+| IRRA_PKA_s0 | IRRA_C1A_s0 | nomad | nomad_vis010_040 | 3.00 | 3.05 | +0.05 [-0.01, +0.12] | True | False |
+| IRRA_PKA_s0 | IRRA_C1A_s0 | nomad | nomad_vis050_060 | 5.36 | 5.43 | +0.08 [-0.28, +0.35] | True | False |
+| IRRA_PKA_s0 | IRRA_C1A_s0 | nomad | nomad_vis070_080 | 10.01 | 10.06 | +0.04 [-0.24, +0.25] | True | False |
+| IRRA_PKA_s0 | IRRA_C1A_s0 | nomad | nomad_vis090_100 | 13.69 | 13.09 | -0.61 [-1.88, +0.22] | False | False |
+| IRRA_PKA_s1 | IRRA_C1A_s1 | cuhk | oof_ogor_l00_one_per_id | 44.62 | 44.99 | +0.37 [+0.24, +0.51] | True | False |
+| IRRA_PKA_s1 | IRRA_C1A_s1 | nomad | nomad_vis010_040 | 3.09 | 3.20 | +0.12 [+0.01, +0.27] | True | True |
+| IRRA_PKA_s1 | IRRA_C1A_s1 | nomad | nomad_vis050_060 | 5.22 | 5.57 | +0.34 [+0.14, +0.57] | True | True |
+| IRRA_PKA_s1 | IRRA_C1A_s1 | nomad | nomad_vis070_080 | 11.03 | 11.13 | +0.10 [-0.35, +0.56] | True | False |
+| IRRA_PKA_s1 | IRRA_C1A_s1 | nomad | nomad_vis090_100 | 14.80 | 15.05 | +0.25 [-0.30, +0.97] | True | False |
+| IRRA_PKA_s2 | IRRA_C1A_s2 | cuhk | oof_ogor_l00_one_per_id | 45.08 | 45.44 | +0.36 [+0.19, +0.53] | True | False |
+| IRRA_PKA_s2 | IRRA_C1A_s2 | nomad | nomad_vis010_040 | 3.60 | 3.60 | -0.01 [-0.20, +0.13] | False | False |
+| IRRA_PKA_s2 | IRRA_C1A_s2 | nomad | nomad_vis050_060 | 4.93 | 5.16 | +0.24 [+0.07, +0.42] | True | True |
+| IRRA_PKA_s2 | IRRA_C1A_s2 | nomad | nomad_vis070_080 | 10.03 | 10.38 | +0.35 [+0.11, +0.60] | True | True |
+| IRRA_PKA_s2 | IRRA_C1A_s2 | nomad | nomad_vis090_100 | 13.76 | 13.77 | +0.01 [-0.60, +0.64] | True | False |
+| IRRA_PK_s0 | IRRA_PKA_s0 | cuhk | oof_ogor_l00_one_per_id | 45.49 | 44.46 | -1.04 [-1.58, -0.53] | False | False |
+| IRRA_PK_s0 | IRRA_PKA_s0 | nomad | nomad_vis010_040 | 3.44 | 3.00 | -0.44 [-1.28, +0.05] | False | False |
+| IRRA_PK_s0 | IRRA_PKA_s0 | nomad | nomad_vis050_060 | 5.87 | 5.36 | -0.52 [-1.32, +0.54] | False | False |
+| IRRA_PK_s0 | IRRA_PKA_s0 | nomad | nomad_vis070_080 | 9.59 | 10.01 | +0.42 [-1.11, +2.23] | True | False |
+| IRRA_PK_s0 | IRRA_PKA_s0 | nomad | nomad_vis090_100 | 15.12 | 13.69 | -1.43 [-3.95, +1.09] | False | False |
+| IRRA_PK_s1 | IRRA_PKA_s1 | cuhk | oof_ogor_l00_one_per_id | 45.79 | 44.62 | -1.17 [-1.64, -0.70] | False | False |
+| IRRA_PK_s1 | IRRA_PKA_s1 | nomad | nomad_vis010_040 | 3.24 | 3.09 | -0.15 [-0.56, +0.25] | False | False |
+| IRRA_PK_s1 | IRRA_PKA_s1 | nomad | nomad_vis050_060 | 6.53 | 5.22 | -1.31 [-2.34, -0.48] | False | False |
+| IRRA_PK_s1 | IRRA_PKA_s1 | nomad | nomad_vis070_080 | 11.60 | 11.03 | -0.57 [-1.50, +0.40] | False | False |
+| IRRA_PK_s1 | IRRA_PKA_s1 | nomad | nomad_vis090_100 | 15.21 | 14.80 | -0.41 [-3.27, +2.50] | False | False |
+| IRRA_PK_s2 | IRRA_PKA_s2 | cuhk | oof_ogor_l00_one_per_id | 45.83 | 45.08 | -0.75 [-1.24, -0.26] | False | False |
+| IRRA_PK_s2 | IRRA_PKA_s2 | nomad | nomad_vis010_040 | 3.92 | 3.60 | -0.32 [-1.54, +0.52] | False | False |
+| IRRA_PK_s2 | IRRA_PKA_s2 | nomad | nomad_vis050_060 | 5.77 | 4.93 | -0.85 [-1.56, -0.20] | False | False |
+| IRRA_PK_s2 | IRRA_PKA_s2 | nomad | nomad_vis070_080 | 10.34 | 10.03 | -0.31 [-2.04, +1.60] | False | False |
+| IRRA_PK_s2 | IRRA_PKA_s2 | nomad | nomad_vis090_100 | 14.94 | 13.76 | -1.18 [-3.69, +1.13] | False | False |
 
 ## H3: Kendall tau vs matched NOMAD
 
