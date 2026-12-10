@@ -121,3 +121,4 @@ start	end	duration	status	log	command
 2026-12-10 14:21:40	2026-12-10 14:22:08	0h00m28s	ok (exit 0)	2026-12-10/142140_run_v2_score_IRRA_C1_s2.log	python tools/run_v2.py score --model IRRA_C1_s2 --cells oof --benchmarks cuhk --gpu 0
 2026-12-10 14:22:08	2026-12-10 14:22:36	0h00m28s	ok (exit 0)	2026-12-10/142208_run_v2_score_IRRA_PKA_s2.log	python tools/run_v2.py score --model IRRA_PKA_s2 --cells oof --benchmarks cuhk --gpu 0
 2026-12-10 14:22:36	2026-12-10 14:23:04	0h00m28s	ok (exit 0)	2026-12-10/142236_run_v2_score_IRRA_C1A_s2.log	python tools/run_v2.py score --model IRRA_C1A_s2 --cells oof --benchmarks cuhk --gpu 0
+2026-12-10 15:30:03	2026-12-10 15:54:27	0h24m24s	ok (exit 0)	2026-12-10/153003_run_v2_analyze.log	python tools/run_v2.py analyze

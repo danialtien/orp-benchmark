@@ -438,10 +438,10 @@ Bootstrap: paired identity-level, B = 2000, seed 0.
 
 | bench/metric | tau [95% CI] | models |
 |---|---|---|
-| cuhk/AUCabs_mINP | -0.20 [-0.60, 0.20] | 5 |
-| cuhk/AURC_mINP | 0.60 [-0.20, 0.80] | 5 |
-| cuhk/AUCabs_R1 | -0.40 [-0.80, 0.20] | 5 |
-| cuhk/clean_R1 | -0.40 [-0.80, 0.20] | 5 |
+| cuhk/AUCabs_mINP | -0.07 [-0.38, 0.22] | 17 |
+| cuhk/AURC_mINP | -0.22 [-0.41, 0.28] | 17 |
+| cuhk/AUCabs_R1 | -0.40 [-0.53, 0.10] | 17 |
+| cuhk/clean_R1 | -0.49 [-0.60, 0.10] | 17 |
 | icfg/AUCabs_mINP | -0.60 [-1.00, 0.40] | 5 |
 | icfg/AURC_mINP | 0.40 [-0.60, 0.80] | 5 |
 | icfg/AUCabs_R1 | -0.60 [-0.80, 0.20] | 5 |
