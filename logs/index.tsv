@@ -87,3 +87,5 @@ start	end	duration	status	log	command
 2026-12-10 09:51:46	2026-12-10 09:52:33	0h00m46s	ok (exit 0)	2026-12-10/095146_run_v2_remedy_rde_aqe.log	python tools/run_v2.py remedy --model rde --remedy aqe --benchmarks cuhk
 2026-12-10 09:52:33	2026-12-10 09:53:29	0h00m56s	ok (exit 0)	2026-12-10/095233_run_v2_remedy_rde_kre.log	python tools/run_v2.py remedy --model rde --remedy kre --benchmarks cuhk
 2026-12-10 09:36:18	2026-12-10 10:03:16	0h26m58s	ok (exit 0)	2026-12-10/093618_run_v2_analyze.log	python tools/run_v2.py analyze
+2026-12-10 09:53:29	2026-12-10 10:19:52	0h26m22s	ok (exit 0)	2026-12-10/095329_run_v2_analyze.log	python tools/run_v2.py analyze
+2026-12-10 10:03:18	2026-12-10 10:29:27	0h26m09s	ok (exit 0)	2026-12-10/100318_run_v2_analyze.log	python tools/run_v2.py analyze
