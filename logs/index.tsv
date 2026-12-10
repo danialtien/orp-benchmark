@@ -80,3 +80,4 @@ start	end	duration	status	log	command
 2026-12-10 09:12:19	2026-12-10 09:13:24	0h01m05s	ok (exit 0)	2026-12-10/091219_run_v2_nomad_tbps_clip.log	python tools/run_v2.py nomad --model tbps_clip --gpu 1
 2026-12-10 09:13:24	2026-12-10 09:14:29	0h01m05s	ok (exit 0)	2026-12-10/091324_run_v2_nomad_tbps_clip_simplified.log	python tools/run_v2.py nomad --model tbps_clip_simplified --gpu 1
 2026-12-10 09:14:29	2026-12-10 09:15:18	0h00m48s	ok (exit 0)	2026-12-10/091429_run_v2_nomad_D.log	python tools/run_v2.py nomad --model D --gpu 1
+2026-12-10 09:22:58	2026-12-10 09:36:15	0h13m17s	failed (exit -11)	2026-12-10/092258_run_v2_analyze.log	python tools/run_v2.py analyze
