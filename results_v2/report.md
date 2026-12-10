@@ -427,3 +427,20 @@ Bootstrap: paired identity-level, B = 2000, seed 0.
 | tbps_clip_simplified | tbps_clip_simplified+kre | cuhk | -0.01 [-0.60, 0.59] | -14.99 [-16.32, -13.71] | False |
 | tbps_clip_simplified | tbps_clip_simplified+kre | icfg | 3.15 [2.78, 3.57] | -2.15 [-2.75, -1.52] | False |
 | tbps_clip_simplified | tbps_clip_simplified+kre | rstp | 4.38 [3.36, 5.42] | -11.70 [-14.60, -9.05] | False |
+
+## H3: Kendall tau vs matched NOMAD
+
+| bench/metric | tau [95% CI] | models |
+|---|---|---|
+| cuhk/AUCabs_mINP | -0.20 [-0.60, 0.20] | 5 |
+| cuhk/AURC_mINP | 0.60 [-0.20, 0.80] | 5 |
+| cuhk/AUCabs_R1 | -0.40 [-0.80, 0.20] | 5 |
+| cuhk/clean_R1 | -0.40 [-0.80, 0.20] | 5 |
+| icfg/AUCabs_mINP | -0.60 [-1.00, 0.40] | 5 |
+| icfg/AURC_mINP | 0.40 [-0.60, 0.80] | 5 |
+| icfg/AUCabs_R1 | -0.60 [-0.80, 0.20] | 5 |
+| icfg/clean_R1 | -0.60 [-0.80, 0.20] | 5 |
+| rstp/AUCabs_mINP | -0.20 [-0.80, 0.20] | 5 |
+| rstp/AURC_mINP | -0.20 [-0.60, 0.40] | 5 |
+| rstp/AUCabs_R1 | -0.80 [-1.00, 0.00] | 5 |
+| rstp/clean_R1 | -0.60 [-1.00, 0.00] | 5 |

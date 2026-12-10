@@ -1,1 +1,146 @@
-{}
+{
+ "cuhk/AUCabs_mINP": {
+  "tau": -0.2,
+  "lo": -0.6,
+  "hi": 0.2,
+  "models": [
+   "D",
+   "irra_published",
+   "rde",
+   "tbps_clip",
+   "tbps_clip_simplified"
+  ]
+ },
+ "cuhk/AURC_mINP": {
+  "tau": 0.6,
+  "lo": -0.2,
+  "hi": 0.8,
+  "models": [
+   "D",
+   "irra_published",
+   "rde",
+   "tbps_clip",
+   "tbps_clip_simplified"
+  ]
+ },
+ "cuhk/AUCabs_R1": {
+  "tau": -0.4,
+  "lo": -0.8,
+  "hi": 0.20499999999997273,
+  "models": [
+   "D",
+   "irra_published",
+   "rde",
+   "tbps_clip",
+   "tbps_clip_simplified"
+  ]
+ },
+ "cuhk/clean_R1": {
+  "tau": -0.4,
+  "lo": -0.8,
+  "hi": 0.2,
+  "models": [
+   "D",
+   "irra_published",
+   "rde",
+   "tbps_clip",
+   "tbps_clip_simplified"
+  ]
+ },
+ "icfg/AUCabs_mINP": {
+  "tau": -0.6,
+  "lo": -1.0,
+  "hi": 0.4,
+  "models": [
+   "D",
+   "irra_published",
+   "rde",
+   "tbps_clip",
+   "tbps_clip_simplified"
+  ]
+ },
+ "icfg/AURC_mINP": {
+  "tau": 0.4,
+  "lo": -0.6,
+  "hi": 0.8,
+  "models": [
+   "D",
+   "irra_published",
+   "rde",
+   "tbps_clip",
+   "tbps_clip_simplified"
+  ]
+ },
+ "icfg/AUCabs_R1": {
+  "tau": -0.6,
+  "lo": -0.8,
+  "hi": 0.2,
+  "models": [
+   "D",
+   "irra_published",
+   "rde",
+   "tbps_clip",
+   "tbps_clip_simplified"
+  ]
+ },
+ "icfg/clean_R1": {
+  "tau": -0.6,
+  "lo": -0.8,
+  "hi": 0.2,
+  "models": [
+   "D",
+   "irra_published",
+   "rde",
+   "tbps_clip",
+   "tbps_clip_simplified"
+  ]
+ },
+ "rstp/AUCabs_mINP": {
+  "tau": -0.2,
+  "lo": -0.8,
+  "hi": 0.2,
+  "models": [
+   "D",
+   "irra_published",
+   "rde",
+   "tbps_clip",
+   "tbps_clip_simplified"
+  ]
+ },
+ "rstp/AURC_mINP": {
+  "tau": -0.2,
+  "lo": -0.6,
+  "hi": 0.4,
+  "models": [
+   "D",
+   "irra_published",
+   "rde",
+   "tbps_clip",
+   "tbps_clip_simplified"
+  ]
+ },
+ "rstp/AUCabs_R1": {
+  "tau": -0.8,
+  "lo": -1.0,
+  "hi": 0.0,
+  "models": [
+   "D",
+   "irra_published",
+   "rde",
+   "tbps_clip",
+   "tbps_clip_simplified"
+  ]
+ },
+ "rstp/clean_R1": {
+  "tau": -0.6,
+  "lo": -1.0,
+  "hi": 0.0,
+  "models": [
+   "D",
+   "irra_published",
+   "rde",
+   "tbps_clip",
+   "tbps_clip_simplified"
+  ]
+ }
+}
