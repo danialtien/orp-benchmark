@@ -1,0 +1,29 @@
+# command : python tools/run_v2.py remedy --model rde --remedy aqe --benchmarks cuhk
+# cwd     : /home/tiendoit/Project/PersonIdentity/orp-benchmark
+# start   : 2026-12-10 09:51:46 +0900
+# host    : etriml-X299-WU8 | Linux-5.15.0-139-generic-x86_64-with-glibc2.31 | python 3.11.14 (/home/tiendoit/miniconda3/envs/kkk/bin/python)
+# git     : planb@4cb59ecb0f
+# CUDA_VISIBLE_DEVICES = 1
+# log     : /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-10/095146_run_v2_remedy_rde_aqe.log
+------------------------------------------------------------------------------
+[log] logs/2026-12-10/095146_run_v2_remedy_rde_aqe.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.remedies --remedy aqe --params '{"k": 5, "alpha": 3.0, "weight": 1.0}' --model rde --root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2 --benchmarks cuhk
+rde+aqe cuhk/clean: R@1=74.85 mINP=60.89
+rde+aqe cuhk/cutout_l10: R@1=71.22 mINP=53.61
+rde+aqe cuhk/cutout_l20: R@1=65.82 mINP=44.76
+rde+aqe cuhk/cutout_l30: R@1=60.33 mINP=35.82
+rde+aqe cuhk/cutout_l40: R@1=54.42 mINP=28.43
+rde+aqe cuhk/cutout_l50: R@1=49.74 mINP=21.71
+rde+aqe cuhk/foliage_l10: R@1=55.80 mINP=31.88
+rde+aqe cuhk/foliage_l20: R@1=51.77 mINP=25.89
+rde+aqe cuhk/foliage_l30: R@1=45.81 mINP=20.99
+rde+aqe cuhk/foliage_l40: R@1=41.99 mINP=16.45
+rde+aqe cuhk/foliage_l50: R@1=37.91 mINP=13.70
+rde+aqe cuhk/torso_l10: R@1=72.01 mINP=57.84
+rde+aqe cuhk/torso_l20: R@1=69.51 mINP=54.12
+rde+aqe cuhk/torso_l30: R@1=64.18 mINP=49.22
+rde+aqe cuhk/torso_l40: R@1=57.36 mINP=41.67
+rde+aqe cuhk/torso_l50: R@1=45.50 mINP=29.78
+------------------------------------------------------------------------------
+# end     : 2026-12-10 09:52:33 +0900  (0h00m46s)
+# status  : ok (exit 0)
