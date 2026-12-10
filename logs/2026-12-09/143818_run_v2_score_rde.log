@@ -1,0 +1,400 @@
+# command : python tools/run_v2.py score --model rde --cells clean orp --tta flip --gpu 0
+# cwd     : /home/tiendoit/Project/PersonIdentity/orp-benchmark
+# start   : 2026-12-09 14:38:18 +0900
+# host    : etriml-X299-WU8 | Linux-5.15.0-139-generic-x86_64-with-glibc2.31 | python 3.11.14 (/home/tiendoit/miniconda3/envs/kkk/bin/python)
+# git     : planb@64a4e014c5
+# CUDA_VISIBLE_DEVICES = 1
+# log     : /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-09/143818_run_v2_score_rde.log
+------------------------------------------------------------------------------
+[log] logs/2026-12-09/143818_run_v2_score_rde.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --benchmark cuhk --evalset-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/evalsets --bench-key cuhk --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/cuhk/clean --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+14:38:18 [evalset] loaded cached cuhk: {'gallery_images': 3074, 'gallery_ids': 1000, 'queries': 6156, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 3.07}
+14:38:21 [irra] configs.yaml missing from 20240316_232359_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+14:38:21 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+14:38:23 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+14:38:55 [encode] gallery (3074, 1536), queries (6156, 1536) in 30.5s
+cuhk [rde+flip] R@1=75.81 mAP=67.85 mINP=51.88 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/cuhk/clean/metrics.json
+[gate] rde: clean cuhk R@1 75.81 vs 75.97 (tol 1.0) -> PASS
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/cuhk_torso_l10.json --bench-key cuhk --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/cuhk/torso_l10 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+14:39:03 [irra] configs.yaml missing from 20240316_232359_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+14:39:04 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+14:39:05 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+14:39:37 [encode] gallery (3074, 1536), queries (6156, 1536) in 30.2s
+cuhk_torso_l10 [rde+flip] R@1=73.44 mAP=65.36 mINP=49.07 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/cuhk/torso_l10/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/cuhk_torso_l20.json --bench-key cuhk --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/cuhk/torso_l20 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+14:39:45 [irra] configs.yaml missing from 20240316_232359_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+14:39:46 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+14:39:47 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+14:40:18 [encode] gallery (3074, 1536), queries (6156, 1536) in 29.5s
+cuhk_torso_l20 [rde+flip] R@1=70.53 mAP=62.41 mINP=45.70 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/cuhk/torso_l20/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/cuhk_torso_l30.json --bench-key cuhk --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/cuhk/torso_l30 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+14:40:26 [irra] configs.yaml missing from 20240316_232359_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+14:40:27 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+14:40:28 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+14:41:00 [encode] gallery (3074, 1536), queries (6156, 1536) in 29.3s
+cuhk_torso_l30 [rde+flip] R@1=65.25 mAP=57.89 mINP=41.12 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/cuhk/torso_l30/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/cuhk_torso_l40.json --bench-key cuhk --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/cuhk/torso_l40 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+14:41:07 [irra] configs.yaml missing from 20240316_232359_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+14:41:08 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+14:41:09 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+14:41:41 [encode] gallery (3074, 1536), queries (6156, 1536) in 29.3s
+cuhk_torso_l40 [rde+flip] R@1=57.72 mAP=51.23 mINP=34.47 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/cuhk/torso_l40/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/cuhk_torso_l50.json --bench-key cuhk --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/cuhk/torso_l50 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+14:41:49 [irra] configs.yaml missing from 20240316_232359_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+14:41:50 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+14:41:51 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+14:42:22 [encode] gallery (3074, 1536), queries (6156, 1536) in 28.7s
+cuhk_torso_l50 [rde+flip] R@1=45.06 mAP=39.86 mINP=23.90 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/cuhk/torso_l50/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/cuhk_cutout_l10.json --bench-key cuhk --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/cuhk/cutout_l10 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+14:42:29 [irra] configs.yaml missing from 20240316_232359_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+14:42:30 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+14:42:31 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+14:43:04 [encode] gallery (3074, 1536), queries (6156, 1536) in 30.3s
+cuhk_cutout_l10 [rde+flip] R@1=72.09 mAP=63.07 mINP=45.01 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/cuhk/cutout_l10/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/cuhk_cutout_l20.json --bench-key cuhk --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/cuhk/cutout_l20 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+14:43:11 [irra] configs.yaml missing from 20240316_232359_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+14:43:12 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+14:43:13 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+14:43:46 [encode] gallery (3074, 1536), queries (6156, 1536) in 30.1s
+cuhk_cutout_l20 [rde+flip] R@1=66.54 mAP=56.75 mINP=36.71 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/cuhk/cutout_l20/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/cuhk_cutout_l30.json --bench-key cuhk --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/cuhk/cutout_l30 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+14:43:53 [irra] configs.yaml missing from 20240316_232359_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+14:43:54 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+14:43:55 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+14:44:27 [encode] gallery (3074, 1536), queries (6156, 1536) in 29.4s
+cuhk_cutout_l30 [rde+flip] R@1=60.96 mAP=50.31 mINP=29.44 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/cuhk/cutout_l30/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/cuhk_cutout_l40.json --bench-key cuhk --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/cuhk/cutout_l40 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+14:44:35 [irra] configs.yaml missing from 20240316_232359_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+14:44:35 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+14:44:37 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+14:45:08 [encode] gallery (3074, 1536), queries (6156, 1536) in 29.6s
+cuhk_cutout_l40 [rde+flip] R@1=55.02 mAP=44.06 mINP=22.92 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/cuhk/cutout_l40/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/cuhk_cutout_l50.json --bench-key cuhk --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/cuhk/cutout_l50 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+14:45:16 [irra] configs.yaml missing from 20240316_232359_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+14:45:17 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+14:45:18 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+14:45:49 [encode] gallery (3074, 1536), queries (6156, 1536) in 29.2s
+cuhk_cutout_l50 [rde+flip] R@1=50.16 mAP=38.29 mINP=17.44 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/cuhk/cutout_l50/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/cuhk_foliage_l10.json --bench-key cuhk --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/cuhk/foliage_l10 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+14:45:57 [irra] configs.yaml missing from 20240316_232359_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+14:45:57 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+14:45:59 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+14:46:31 [encode] gallery (3074, 1536), queries (6156, 1536) in 30.5s
+cuhk_foliage_l10 [rde+flip] R@1=56.21 mAP=46.23 mINP=26.65 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/cuhk/foliage_l10/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/cuhk_foliage_l20.json --bench-key cuhk --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/cuhk/foliage_l20 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+14:46:39 [irra] configs.yaml missing from 20240316_232359_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+14:46:40 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+14:46:41 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+14:47:13 [encode] gallery (3074, 1536), queries (6156, 1536) in 30.2s
+cuhk_foliage_l20 [rde+flip] R@1=51.38 mAP=41.39 mINP=21.67 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/cuhk/foliage_l20/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/cuhk_foliage_l30.json --bench-key cuhk --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/cuhk/foliage_l30 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+14:47:22 [irra] configs.yaml missing from 20240316_232359_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+14:47:23 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+14:47:24 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+14:47:57 [encode] gallery (3074, 1536), queries (6156, 1536) in 30.6s
+cuhk_foliage_l30 [rde+flip] R@1=46.07 mAP=36.74 mINP=17.90 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/cuhk/foliage_l30/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/cuhk_foliage_l40.json --bench-key cuhk --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/cuhk/foliage_l40 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+14:48:05 [irra] configs.yaml missing from 20240316_232359_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+14:48:06 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+14:48:07 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+14:48:40 [encode] gallery (3074, 1536), queries (6156, 1536) in 30.7s
+cuhk_foliage_l40 [rde+flip] R@1=42.45 mAP=32.69 mINP=14.22 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/cuhk/foliage_l40/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/cuhk_foliage_l50.json --bench-key cuhk --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/cuhk/foliage_l50 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+14:48:49 [irra] configs.yaml missing from 20240316_232359_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+14:48:50 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+14:48:51 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+14:49:24 [encode] gallery (3074, 1536), queries (6156, 1536) in 30.8s
+cuhk_foliage_l50 [rde+flip] R@1=38.87 mAP=29.47 mINP=12.03 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/cuhk/foliage_l50/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --benchmark icfg --evalset-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/evalsets --bench-key icfg --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/icfg/clean --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+14:49:31 [evalset] loaded cached icfg: {'gallery_images': 19848, 'gallery_ids': 1000, 'queries': 19848, 'query_ids': 1000, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 19.85}
+14:49:33 [irra] configs.yaml missing from 20240318_203025_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+14:49:34 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+14:49:35 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+14:53:21 [encode] gallery (19848, 1536), queries (19848, 1536) in 224.0s
+icfg [rde@icfg+flip] R@1=67.62 mAP=40.33 mINP=8.03 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/icfg/clean/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/icfg_torso_l10.json --bench-key icfg --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/icfg/torso_l10 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+14:54:28 [irra] configs.yaml missing from 20240318_203025_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+14:54:29 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+14:54:30 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+14:58:18 [encode] gallery (19848, 1536), queries (19848, 1536) in 225.7s
+icfg_torso_l10 [rde@icfg+flip] R@1=65.83 mAP=38.32 mINP=7.07 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/icfg/torso_l10/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/icfg_torso_l20.json --bench-key icfg --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/icfg/torso_l20 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+14:59:14 [irra] configs.yaml missing from 20240318_203025_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+14:59:15 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+14:59:16 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+15:02:56 [encode] gallery (19848, 1536), queries (19848, 1536) in 218.4s
+icfg_torso_l20 [rde@icfg+flip] R@1=63.05 mAP=36.17 mINP=6.26 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/icfg/torso_l20/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/icfg_torso_l30.json --bench-key icfg --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/icfg/torso_l30 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:03:52 [irra] configs.yaml missing from 20240318_203025_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:03:53 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:03:54 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+15:07:53 [encode] gallery (19848, 1536), queries (19848, 1536) in 236.8s
+icfg_torso_l30 [rde@icfg+flip] R@1=60.45 mAP=33.75 mINP=5.41 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/icfg/torso_l30/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/icfg_torso_l40.json --bench-key icfg --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/icfg/torso_l40 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:08:48 [irra] configs.yaml missing from 20240318_203025_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:08:49 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:08:50 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+15:12:35 [encode] gallery (19848, 1536), queries (19848, 1536) in 222.5s
+icfg_torso_l40 [rde@icfg+flip] R@1=56.39 mAP=30.61 mINP=4.08 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/icfg/torso_l40/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/icfg_torso_l50.json --bench-key icfg --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/icfg/torso_l50 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:13:29 [irra] configs.yaml missing from 20240318_203025_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:13:30 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:13:31 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+15:17:10 [encode] gallery (19848, 1536), queries (19848, 1536) in 216.6s
+icfg_torso_l50 [rde@icfg+flip] R@1=50.33 mAP=25.69 mINP=2.48 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/icfg/torso_l50/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/icfg_cutout_l10.json --bench-key icfg --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/icfg/cutout_l10 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:18:05 [irra] configs.yaml missing from 20240318_203025_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:18:06 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:18:07 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+15:22:27 [encode] gallery (19848, 1536), queries (19848, 1536) in 257.9s
+icfg_cutout_l10 [rde@icfg+flip] R@1=64.42 mAP=36.85 mINP=6.01 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/icfg/cutout_l10/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/icfg_cutout_l20.json --bench-key icfg --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/icfg/cutout_l20 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:23:23 [irra] configs.yaml missing from 20240318_203025_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:23:24 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:23:25 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+15:27:27 [encode] gallery (19848, 1536), queries (19848, 1536) in 239.4s
+icfg_cutout_l20 [rde@icfg+flip] R@1=61.46 mAP=33.56 mINP=4.51 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/icfg/cutout_l20/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/icfg_cutout_l30.json --bench-key icfg --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/icfg/cutout_l30 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:28:21 [irra] configs.yaml missing from 20240318_203025_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:28:22 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:28:23 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+15:32:16 [encode] gallery (19848, 1536), queries (19848, 1536) in 230.7s
+icfg_cutout_l30 [rde@icfg+flip] R@1=58.46 mAP=29.94 mINP=3.02 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/icfg/cutout_l30/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/icfg_cutout_l40.json --bench-key icfg --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/icfg/cutout_l40 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:33:10 [irra] configs.yaml missing from 20240318_203025_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:33:11 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:33:12 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+15:37:26 [encode] gallery (19848, 1536), queries (19848, 1536) in 252.0s
+icfg_cutout_l40 [rde@icfg+flip] R@1=54.76 mAP=26.68 mINP=2.10 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/icfg/cutout_l40/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/icfg_cutout_l50.json --bench-key icfg --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/icfg/cutout_l50 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:38:21 [irra] configs.yaml missing from 20240318_203025_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:38:22 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:38:23 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+15:42:33 [encode] gallery (19848, 1536), queries (19848, 1536) in 248.0s
+icfg_cutout_l50 [rde@icfg+flip] R@1=52.07 mAP=23.81 mINP=1.51 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/icfg/cutout_l50/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/icfg_foliage_l10.json --bench-key icfg --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/icfg/foliage_l10 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:43:29 [irra] configs.yaml missing from 20240318_203025_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:43:30 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:43:31 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+15:48:49 [encode] gallery (19848, 1536), queries (19848, 1536) in 316.0s
+icfg_foliage_l10 [rde@icfg+flip] R@1=53.56 mAP=24.21 mINP=1.74 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/icfg/foliage_l10/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/icfg_foliage_l20.json --bench-key icfg --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/icfg/foliage_l20 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:49:45 [irra] configs.yaml missing from 20240318_203025_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:49:46 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:49:47 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+15:55:07 [encode] gallery (19848, 1536), queries (19848, 1536) in 317.2s
+icfg_foliage_l20 [rde@icfg+flip] R@1=50.22 mAP=21.22 mINP=1.20 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/icfg/foliage_l20/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/icfg_foliage_l30.json --bench-key icfg --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/icfg/foliage_l30 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+15:56:04 [irra] configs.yaml missing from 20240318_203025_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+15:56:05 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+15:56:06 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+16:00:13 [encode] gallery (19848, 1536), queries (19848, 1536) in 245.1s
+icfg_foliage_l30 [rde@icfg+flip] R@1=47.77 mAP=18.97 mINP=0.86 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/icfg/foliage_l30/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/icfg_foliage_l40.json --bench-key icfg --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/icfg/foliage_l40 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+16:01:06 [irra] configs.yaml missing from 20240318_203025_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+16:01:07 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+16:01:08 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+16:05:14 [encode] gallery (19848, 1536), queries (19848, 1536) in 243.4s
+icfg_foliage_l40 [rde@icfg+flip] R@1=44.94 mAP=17.10 mINP=0.73 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/icfg/foliage_l40/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/icfg_foliage_l50.json --bench-key icfg --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/icfg/foliage_l50 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+16:06:08 [irra] configs.yaml missing from 20240318_203025_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+16:06:09 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+16:06:10 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+16:10:52 [encode] gallery (19848, 1536), queries (19848, 1536) in 280.0s
+icfg_foliage_l50 [rde@icfg+flip] R@1=43.09 mAP=15.43 mINP=0.57 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/icfg/foliage_l50/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --benchmark rstp --evalset-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/evalsets --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/clean --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+16:11:44 [evalset] loaded cached rstp: {'gallery_images': 1000, 'gallery_ids': 200, 'queries': 2000, 'query_ids': 200, 'queries_without_gallery_match': 0, 'avg_gallery_per_query_id': 5.0}
+16:11:46 [irra] configs.yaml missing from 20240316_232415_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+16:11:47 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+16:11:48 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+16:12:07 [encode] gallery (1000, 1536), queries (2000, 1536) in 16.9s
+rstp [rde@rstp+flip] R@1=65.45 mAP=51.04 mINP=28.40 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/clean/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/rstp_torso_l10.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/torso_l10 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+16:12:12 [irra] configs.yaml missing from 20240316_232415_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+16:12:13 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+16:12:14 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+16:12:32 [encode] gallery (1000, 1536), queries (2000, 1536) in 15.4s
+rstp_torso_l10 [rde@rstp+flip] R@1=63.50 mAP=49.66 mINP=27.09 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/torso_l10/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/rstp_torso_l20.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/torso_l20 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+16:12:36 [irra] configs.yaml missing from 20240316_232415_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+16:12:37 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+16:12:38 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+16:12:55 [encode] gallery (1000, 1536), queries (2000, 1536) in 15.0s
+rstp_torso_l20 [rde@rstp+flip] R@1=62.60 mAP=48.39 mINP=25.72 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/torso_l20/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/rstp_torso_l30.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/torso_l30 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+16:13:00 [irra] configs.yaml missing from 20240316_232415_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+16:13:01 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+16:13:02 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+16:13:19 [encode] gallery (1000, 1536), queries (2000, 1536) in 15.0s
+rstp_torso_l30 [rde@rstp+flip] R@1=59.95 mAP=46.37 mINP=24.16 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/torso_l30/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/rstp_torso_l40.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/torso_l40 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+16:13:24 [irra] configs.yaml missing from 20240316_232415_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+16:13:25 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+16:13:26 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+16:13:42 [encode] gallery (1000, 1536), queries (2000, 1536) in 13.9s
+rstp_torso_l40 [rde@rstp+flip] R@1=55.90 mAP=43.36 mINP=21.17 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/torso_l40/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/rstp_torso_l50.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/torso_l50 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+16:13:46 [irra] configs.yaml missing from 20240316_232415_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+16:13:47 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+16:13:48 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+16:14:04 [encode] gallery (1000, 1536), queries (2000, 1536) in 13.7s
+rstp_torso_l50 [rde@rstp+flip] R@1=51.30 mAP=38.78 mINP=17.59 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/torso_l50/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/rstp_cutout_l10.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/cutout_l10 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+16:14:09 [irra] configs.yaml missing from 20240316_232415_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+16:14:09 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+16:14:11 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+16:14:29 [encode] gallery (1000, 1536), queries (2000, 1536) in 16.3s
+rstp_cutout_l10 [rde@rstp+flip] R@1=64.50 mAP=48.85 mINP=25.64 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/cutout_l10/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/rstp_cutout_l20.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/cutout_l20 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+16:14:34 [irra] configs.yaml missing from 20240316_232415_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+16:14:34 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+16:14:36 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+16:14:53 [encode] gallery (1000, 1536), queries (2000, 1536) in 15.5s
+rstp_cutout_l20 [rde@rstp+flip] R@1=60.20 mAP=46.24 mINP=23.07 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/cutout_l20/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/rstp_cutout_l30.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/cutout_l30 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+16:14:58 [irra] configs.yaml missing from 20240316_232415_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+16:14:59 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+16:15:00 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+16:15:18 [encode] gallery (1000, 1536), queries (2000, 1536) in 16.0s
+rstp_cutout_l30 [rde@rstp+flip] R@1=58.20 mAP=43.07 mINP=20.05 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/cutout_l30/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/rstp_cutout_l40.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/cutout_l40 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+16:15:22 [irra] configs.yaml missing from 20240316_232415_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+16:15:23 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+16:15:24 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+16:15:43 [encode] gallery (1000, 1536), queries (2000, 1536) in 16.3s
+rstp_cutout_l40 [rde@rstp+flip] R@1=53.65 mAP=39.47 mINP=16.89 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/cutout_l40/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/rstp_cutout_l50.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/cutout_l50 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+16:15:47 [irra] configs.yaml missing from 20240316_232415_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+16:15:48 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+16:15:49 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+16:16:07 [encode] gallery (1000, 1536), queries (2000, 1536) in 15.5s
+rstp_cutout_l50 [rde@rstp+flip] R@1=50.45 mAP=36.64 mINP=13.85 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/cutout_l50/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/rstp_foliage_l10.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/foliage_l10 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+16:16:11 [irra] configs.yaml missing from 20240316_232415_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+16:16:12 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+16:16:13 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+16:16:32 [encode] gallery (1000, 1536), queries (2000, 1536) in 16.1s
+rstp_foliage_l10 [rde@rstp+flip] R@1=49.35 mAP=37.45 mINP=16.10 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/foliage_l10/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/rstp_foliage_l20.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/foliage_l20 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+16:16:36 [irra] configs.yaml missing from 20240316_232415_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+16:16:37 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+16:16:38 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+16:16:56 [encode] gallery (1000, 1536), queries (2000, 1536) in 15.5s
+rstp_foliage_l20 [rde@rstp+flip] R@1=49.35 mAP=35.55 mINP=13.02 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/foliage_l20/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/rstp_foliage_l30.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/foliage_l30 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+16:17:00 [irra] configs.yaml missing from 20240316_232415_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+16:17:01 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+16:17:02 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+16:17:20 [encode] gallery (1000, 1536), queries (2000, 1536) in 15.9s
+rstp_foliage_l30 [rde@rstp+flip] R@1=47.60 mAP=33.09 mINP=11.04 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/foliage_l30/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/rstp_foliage_l40.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/foliage_l40 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+16:17:25 [irra] configs.yaml missing from 20240316_232415_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+16:17:25 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+16:17:27 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+16:17:44 [encode] gallery (1000, 1536), queries (2000, 1536) in 15.3s
+rstp_foliage_l40 [rde@rstp+flip] R@1=45.45 mAP=31.20 mINP=10.08 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/foliage_l40/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded/manifests/rstp_foliage_l50.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/foliage_l50 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+16:17:49 [irra] configs.yaml missing from 20240316_232415_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+16:17:49 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+16:17:51 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+16:18:11 [encode] gallery (1000, 1536), queries (2000, 1536) in 18.5s
+rstp_foliage_l50 [rde@rstp+flip] R@1=42.30 mAP=28.56 mINP=7.82 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/foliage_l50/metrics.json
+------------------------------------------------------------------------------
+# end     : 2026-12-09 16:18:13 +0900  (1h39m55s)
+# status  : ok (exit 0)

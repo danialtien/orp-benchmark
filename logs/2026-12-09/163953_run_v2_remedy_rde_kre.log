@@ -1,0 +1,61 @@
+# command : python tools/run_v2.py remedy --model rde --remedy kre
+# cwd     : /home/tiendoit/Project/PersonIdentity/orp-benchmark
+# start   : 2026-12-09 16:39:53 +0900
+# host    : etriml-X299-WU8 | Linux-5.15.0-139-generic-x86_64-with-glibc2.31 | python 3.11.14 (/home/tiendoit/miniconda3/envs/kkk/bin/python)
+# git     : planb@64a4e014c5
+# CUDA_VISIBLE_DEVICES = 1
+# log     : /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-09/163953_run_v2_remedy_rde_kre.log
+------------------------------------------------------------------------------
+[log] logs/2026-12-09/163953_run_v2_remedy_rde_kre.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.remedies --remedy kre --params '{"k1": 20, "lam": 0.3, "tau": 0.05}' --model rde --root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2 --benchmarks cuhk icfg rstp
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/cuhk/clean/features.npz: no dual-encoder features
+rde+kre cuhk/cutout_l10: R@1=71.60 mINP=45.20
+rde+kre cuhk/cutout_l20: R@1=66.18 mINP=36.90
+rde+kre cuhk/cutout_l30: R@1=60.28 mINP=29.05
+rde+kre cuhk/cutout_l40: R@1=54.42 mINP=22.77
+rde+kre cuhk/cutout_l50: R@1=49.29 mINP=17.23
+rde+kre cuhk/foliage_l10: R@1=55.75 mINP=26.29
+rde+kre cuhk/foliage_l20: R@1=51.07 mINP=21.29
+rde+kre cuhk/foliage_l30: R@1=45.99 mINP=17.40
+rde+kre cuhk/foliage_l40: R@1=42.14 mINP=13.87
+rde+kre cuhk/foliage_l50: R@1=37.88 mINP=11.80
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/cuhk/torso_l10/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/cuhk/torso_l20/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/cuhk/torso_l30/features.npz: no dual-encoder features
+rde+kre cuhk/torso_l40: R@1=57.02 mINP=34.89
+rde+kre cuhk/torso_l50: R@1=45.06 mINP=24.45
+rde+kre icfg/clean: R@1=67.92 mINP=9.07
+rde+kre icfg/cutout_l10: R@1=64.70 mINP=6.51
+rde+kre icfg/cutout_l20: R@1=61.94 mINP=4.74
+rde+kre icfg/cutout_l30: R@1=58.45 mINP=3.04
+rde+kre icfg/cutout_l40: R@1=54.69 mINP=2.06
+rde+kre icfg/cutout_l50: R@1=51.80 mINP=1.48
+rde+kre icfg/foliage_l10: R@1=53.62 mINP=1.73
+rde+kre icfg/foliage_l20: R@1=49.85 mINP=1.19
+rde+kre icfg/foliage_l30: R@1=47.12 mINP=0.84
+rde+kre icfg/foliage_l40: R@1=44.38 mINP=0.74
+rde+kre icfg/foliage_l50: R@1=42.66 mINP=0.55
+rde+kre icfg/torso_l10: R@1=65.79 mINP=7.80
+rde+kre icfg/torso_l20: R@1=63.59 mINP=6.80
+rde+kre icfg/torso_l30: R@1=60.64 mINP=5.85
+rde+kre icfg/torso_l40: R@1=56.82 mINP=4.34
+rde+kre icfg/torso_l50: R@1=50.74 mINP=2.61
+rde+kre rstp/clean: R@1=65.40 mINP=28.62
+rde+kre rstp/cutout_l10: R@1=63.85 mINP=25.72
+rde+kre rstp/cutout_l20: R@1=59.50 mINP=22.97
+rde+kre rstp/cutout_l30: R@1=57.60 mINP=20.04
+rde+kre rstp/cutout_l40: R@1=53.10 mINP=16.33
+rde+kre rstp/cutout_l50: R@1=50.15 mINP=13.48
+rde+kre rstp/foliage_l10: R@1=49.60 mINP=15.68
+rde+kre rstp/foliage_l20: R@1=48.90 mINP=12.96
+rde+kre rstp/foliage_l30: R@1=46.95 mINP=10.94
+rde+kre rstp/foliage_l40: R@1=45.45 mINP=9.89
+rde+kre rstp/foliage_l50: R@1=42.50 mINP=7.76
+rde+kre rstp/torso_l10: R@1=62.85 mINP=27.57
+rde+kre rstp/torso_l20: R@1=61.95 mINP=25.93
+rde+kre rstp/torso_l30: R@1=59.05 mINP=24.22
+rde+kre rstp/torso_l40: R@1=55.50 mINP=21.40
+rde+kre rstp/torso_l50: R@1=50.90 mINP=17.76
+------------------------------------------------------------------------------
+# end     : 2026-12-09 16:53:31 +0900  (0h13m38s)
+# status  : ok (exit 0)

@@ -1,0 +1,19 @@
+# command : python tools/run_v2.py gates
+# cwd     : /home/tiendoit/Project/PersonIdentity/orp-benchmark
+# start   : 2026-12-09 14:38:17 +0900
+# host    : etriml-X299-WU8 | Linux-5.15.0-139-generic-x86_64-with-glibc2.31 | python 3.11.14 (/home/tiendoit/miniconda3/envs/kkk/bin/python)
+# git     : planb@64a4e014c5
+# CUDA_VISIBLE_DEVICES = 1
+# log     : /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-09/143817_run_v2_gates.log
+------------------------------------------------------------------------------
+[log] logs/2026-12-09/143817_run_v2_gates.log
+D                        cuhk  R@1  67.53 (expected 67.53 +- 0.5) PASS
+D                        cuhk  R@1  67.87 (expected 67.53 +- 0.5) PASS
+irra_published           cuhk  R@1  73.16 (expected 73.16 +- 0.5) PASS
+irra_published           cuhk  R@1  73.44 (expected 73.16 +- 0.5) PASS
+rde                      cuhk  R@1  75.83 (expected 75.97 +- 1.0) PASS
+tbps_clip                cuhk  R@1  73.54 (expected 73.54 +- 1.0) PASS
+tbps_clip                cuhk  R@1  73.47 (expected 73.54 +- 1.0) PASS
+------------------------------------------------------------------------------
+# end     : 2026-12-09 14:38:18 +0900  (0h00m00s)
+# status  : ok (exit 0)

@@ -9,7 +9,10 @@ Bootstrap: paired identity-level, B = 2000, seed 0.
 | D | cuhk | in | 67.53 | 43.77 | 24.44 [23.20, 25.67] | 55.84 | 55.61 |
 | D | icfg | cross | 37.14 | 1.89 | 0.73 [0.65, 0.83] | 38.78 | 11.65 |
 | D | rstp | cross | 49.00 | 15.21 | 8.61 [7.26, 10.18] | 56.62 | 35.40 |
+| D+aqe | cuhk | in | 67.12 | 53.63 | 30.66 [29.20, 32.15] | 57.16 | 58.41 |
+| D+dba | cuhk | in | 66.16 | 56.22 | 31.51 [30.07, 33.00] | 56.05 | 58.75 |
 | D+flip | cuhk | in | 67.87 | 44.23 | 24.93 [23.66, 26.18] | 56.37 | 56.12 |
+| D+kre | cuhk | in | 67.54 | 46.04 | 25.39 [24.08, 26.67] | 55.15 | 56.03 |
 | IRRA_C1A_s0 | cuhk | in | 70.65 | 53.52 | 36.35 [34.86, 37.87] | 67.92 | 67.29 |
 | IRRA_C1A_s1 | cuhk | in | 70.99 | 53.46 | 36.25 [34.72, 37.80] | 67.80 | 67.22 |
 | IRRA_C1A_s2 | cuhk | in | 70.06 | 53.38 | 35.88 [34.43, 37.39] | 67.21 | 67.03 |
@@ -25,24 +28,60 @@ Bootstrap: paired identity-level, B = 2000, seed 0.
 | irra_published | cuhk | in | 73.16 | 50.27 | 26.77 [25.51, 28.04] | 53.24 | 58.22 |
 | irra_published | icfg | in | 63.45 | 7.91 | 3.02 [2.70, 3.38] | 38.15 | 24.71 |
 | irra_published | rstp | in | 60.15 | 25.32 | 15.90 [13.61, 18.32] | 62.79 | 47.44 |
+| irra_published+aqe | cuhk | in | 72.74 | 59.78 | 33.36 [31.88, 34.83] | 55.80 | 61.40 |
+| irra_published+aqe | icfg | in | 64.91 | 12.74 | 4.66 [4.14, 5.21] | 36.61 | 29.76 |
+| irra_published+aqe | rstp | in | 60.35 | 34.23 | 21.51 [18.57, 24.51] | 62.85 | 51.07 |
+| irra_published+dba | cuhk | in | 71.44 | 62.82 | 33.67 [32.23, 35.09] | 53.60 | 60.79 |
+| irra_published+dba | icfg | in | 62.92 | 14.78 | 5.19 [4.64, 5.82] | 35.15 | 29.75 |
+| irra_published+dba | rstp | in | 57.90 | 34.96 | 20.96 [18.01, 23.85] | 59.95 | 50.13 |
 | irra_published+flip | cuhk | in | 73.44 | 50.83 | 27.34 [26.08, 28.64] | 53.78 | 58.80 |
 | irra_published+flip | icfg | in | 63.67 | 8.13 | 3.14 [2.81, 3.51] | 38.59 | 25.13 |
 | irra_published+flip | rstp | in | 59.40 | 26.16 | 16.26 [13.94, 18.69] | 62.18 | 48.01 |
+| irra_published+kre | cuhk | in | 72.97 | 53.00 | 28.28 [26.94, 29.66] | 53.36 | 58.98 |
+| irra_published+kre | icfg | in | 64.83 | 10.65 | 3.80 [3.35, 4.29] | 35.66 | 27.57 |
+| irra_published+kre | rstp | in | 59.75 | 26.42 | 16.39 [14.05, 18.86] | 62.05 | 47.71 |
 | rde | cuhk | in | 75.83 | 51.42 | 28.68 [27.36, 30.03] | 55.79 | 60.50 |
 | rde | icfg | in | 67.69 | 7.85 | 3.02 [2.69, 3.39] | 38.55 | 26.57 |
 | rde | rstp | in | 65.00 | 28.06 | 17.89 [15.30, 20.66] | 63.74 | 50.61 |
+| rde+aqe | icfg | in | 68.29 | 13.01 | 4.83 [4.30, 5.42] | 37.17 | 31.79 |
+| rde+aqe | rstp | in | 64.90 | 36.83 | 23.84 [20.60, 27.18] | 64.75 | 54.33 |
+| rde+dba | icfg | in | 66.81 | 14.11 | 5.00 [4.44, 5.60] | 35.42 | 31.13 |
+| rde+dba | rstp | in | 64.85 | 37.48 | 23.36 [20.11, 26.72] | 62.32 | 53.71 |
+| rde+flip | cuhk | in | 75.81 | 51.88 | 29.27 [27.91, 30.64] | 56.41 | 61.12 |
+| rde+flip | icfg | in | 67.62 | 8.03 | 3.16 [2.81, 3.53] | 39.28 | 26.96 |
+| rde+flip | rstp | in | 65.45 | 28.40 | 18.27 [15.66, 21.12] | 64.33 | 51.00 |
+| rde+kre | icfg | in | 67.92 | 9.07 | 3.33 [2.94, 3.74] | 36.68 | 27.75 |
+| rde+kre | rstp | in | 65.40 | 28.62 | 18.22 [15.58, 21.00] | 63.67 | 50.73 |
 | tbps_clip | cuhk | in | 73.54 | 49.25 | 26.11 [24.81, 27.40] | 53.01 | 56.36 |
 | tbps_clip | icfg | in | 65.05 | 7.84 | 3.06 [2.68, 3.46] | 39.02 | 26.36 |
 | tbps_clip | rstp | in | 59.65 | 25.87 | 15.60 [13.22, 18.09] | 60.32 | 46.57 |
+| tbps_clip+aqe | cuhk | in | 70.45 | 57.10 | 31.62 [30.15, 33.08] | 55.38 | 58.85 |
+| tbps_clip+aqe | icfg | in | 65.47 | 12.46 | 5.15 [4.53, 5.79] | 41.34 | 32.04 |
+| tbps_clip+aqe | rstp | in | 58.90 | 34.69 | 21.23 [18.29, 24.19] | 61.19 | 49.78 |
+| tbps_clip+dba | cuhk | in | 66.24 | 59.51 | 31.46 [30.07, 32.84] | 52.85 | 56.77 |
+| tbps_clip+dba | icfg | in | 63.85 | 16.16 | 5.68 [5.07, 6.35] | 35.15 | 31.37 |
+| tbps_clip+dba | rstp | in | 55.90 | 36.31 | 20.57 [17.51, 23.57] | 56.66 | 46.74 |
 | tbps_clip+flip | cuhk | in | 73.47 | 49.82 | 26.76 [25.43, 28.08] | 53.72 | 57.10 |
 | tbps_clip+flip | icfg | in | 65.37 | 8.07 | 3.19 [2.80, 3.60] | 39.54 | 26.81 |
 | tbps_clip+flip | rstp | in | 60.10 | 26.23 | 15.91 [13.55, 18.34] | 60.66 | 46.95 |
+| tbps_clip+kre | cuhk | in | 58.50 | 48.04 | 26.51 [25.27, 27.79] | 55.20 | 53.46 |
+| tbps_clip+kre | icfg | in | 62.25 | 15.60 | 5.93 [5.25, 6.69] | 38.02 | 32.41 |
+| tbps_clip+kre | rstp | in | 49.45 | 33.15 | 20.05 [17.24, 22.75] | 60.48 | 45.82 |
 | tbps_clip_simplified | cuhk | in | 72.66 | 48.81 | 25.29 [24.06, 26.55] | 51.82 | 55.54 |
 | tbps_clip_simplified | icfg | in | 64.52 | 8.20 | 3.04 [2.67, 3.43] | 37.13 | 25.79 |
 | tbps_clip_simplified | rstp | in | 62.10 | 25.86 | 15.38 [13.03, 17.85] | 59.46 | 46.45 |
+| tbps_clip_simplified+aqe | cuhk | in | 70.61 | 56.83 | 30.45 [29.08, 31.84] | 53.58 | 57.67 |
+| tbps_clip_simplified+aqe | icfg | in | 65.34 | 14.52 | 5.48 [4.87, 6.10] | 37.72 | 31.29 |
+| tbps_clip_simplified+aqe | rstp | in | 59.75 | 35.72 | 21.19 [18.31, 24.12] | 59.33 | 49.65 |
+| tbps_clip_simplified+dba | cuhk | in | 64.88 | 58.58 | 30.09 [28.74, 31.44] | 51.36 | 54.93 |
+| tbps_clip_simplified+dba | icfg | in | 64.34 | 16.08 | 5.45 [4.83, 6.11] | 33.93 | 30.46 |
+| tbps_clip_simplified+dba | rstp | in | 57.85 | 38.57 | 20.93 [17.98, 23.99] | 54.27 | 47.73 |
 | tbps_clip_simplified+flip | cuhk | in | 72.76 | 49.24 | 26.06 [24.81, 27.35] | 52.93 | 56.25 |
 | tbps_clip_simplified+flip | icfg | in | 65.00 | 8.46 | 3.19 [2.80, 3.58] | 37.68 | 26.30 |
 | tbps_clip_simplified+flip | rstp | in | 61.70 | 26.32 | 15.74 [13.35, 18.25] | 59.78 | 46.87 |
+| tbps_clip_simplified+kre | cuhk | in | 57.67 | 47.21 | 25.28 [24.10, 26.51] | 53.55 | 51.78 |
+| tbps_clip_simplified+kre | icfg | in | 62.36 | 17.77 | 6.20 [5.50, 6.94] | 34.89 | 31.61 |
+| tbps_clip_simplified+kre | rstp | in | 50.40 | 33.61 | 19.76 [17.09, 22.33] | 58.79 | 45.96 |
 
 ## G1 (excess over deg_max, CI > 0, on >= 4 in-domain models per benchmark)
 
@@ -339,3 +378,52 @@ Bootstrap: paired identity-level, B = 2000, seed 0.
 | IRRA_PKA_s0 | IRRA_C1A_s0 | cuhk | 0.15 [0.09, 0.21] | -0.31 [-0.61, -0.03] | True |
 | IRRA_PKA_s1 | IRRA_C1A_s1 | cuhk | 0.19 [0.13, 0.26] | 0.06 [-0.25, 0.36] | True |
 | IRRA_PKA_s2 | IRRA_C1A_s2 | cuhk | 0.17 [0.10, 0.25] | -0.32 [-0.70, 0.05] | True |
+| D | D+flip | cuhk | 0.49 [0.41, 0.57] | 0.34 [-0.10, 0.79] | True |
+| D | D+dba | cuhk | 7.07 [6.66, 7.47] | -1.36 [-2.18, -0.58] | False |
+| D | D+aqe | cuhk | 6.22 [5.82, 6.61] | -0.41 [-1.19, 0.34] | True |
+| D | D+kre | cuhk | 0.95 [0.80, 1.12] | 0.02 [-0.54, 0.58] | True |
+| irra_published | irra_published+flip | cuhk | 0.57 [0.48, 0.66] | 0.28 [-0.16, 0.73] | True |
+| irra_published | irra_published+flip | icfg | 0.12 [0.10, 0.15] | 0.22 [-0.05, 0.51] | True |
+| irra_published | irra_published+flip | rstp | 0.36 [0.21, 0.54] | -0.75 [-2.00, 0.45] | True |
+| irra_published | irra_published+dba | cuhk | 6.90 [6.51, 7.29] | -1.72 [-2.55, -0.92] | False |
+| irra_published | irra_published+dba | icfg | 2.18 [1.93, 2.45] | -0.53 [-1.03, -0.03] | True |
+| irra_published | irra_published+dba | rstp | 5.06 [4.17, 5.91] | -2.25 [-3.95, -0.60] | False |
+| irra_published | irra_published+aqe | cuhk | 6.59 [6.22, 6.97] | -0.42 [-1.17, 0.24] | True |
+| irra_published | irra_published+aqe | icfg | 1.65 [1.43, 1.88] | 1.46 [1.04, 1.89] | True |
+| irra_published | irra_published+aqe | rstp | 5.61 [4.67, 6.52] | 0.20 [-1.45, 1.80] | True |
+| irra_published | irra_published+kre | cuhk | 1.52 [1.33, 1.72] | -0.19 [-0.76, 0.36] | True |
+| irra_published | irra_published+kre | icfg | 0.78 [0.65, 0.93] | 1.38 [0.93, 1.84] | True |
+| irra_published | irra_published+kre | rstp | 0.49 [0.30, 0.70] | -0.40 [-1.25, 0.45] | True |
+| rde | rde+flip | cuhk | 0.58 [0.49, 0.68] | -0.02 [-0.43, 0.40] | True |
+| rde | rde+flip | icfg | 0.13 [0.10, 0.16] | -0.07 [-0.33, 0.20] | True |
+| rde | rde+flip | rstp | 0.38 [0.23, 0.56] | 0.45 [-0.45, 1.30] | True |
+| rde | rde+dba | icfg | 1.97 [1.72, 2.24] | -0.88 [-1.34, -0.44] | True |
+| rde | rde+dba | rstp | 5.47 [4.60, 6.33] | -0.15 [-1.60, 1.35] | True |
+| rde | rde+aqe | icfg | 1.81 [1.58, 2.07] | 0.60 [0.24, 0.95] | True |
+| rde | rde+aqe | rstp | 5.96 [5.12, 6.82] | -0.10 [-1.35, 1.20] | True |
+| rde | rde+kre | icfg | 0.30 [0.25, 0.36] | 0.22 [-0.14, 0.58] | True |
+| rde | rde+kre | rstp | 0.33 [0.18, 0.50] | 0.40 [-0.50, 1.30] | True |
+| tbps_clip | tbps_clip+flip | cuhk | 0.65 [0.56, 0.76] | -0.06 [-0.50, 0.38] | True |
+| tbps_clip | tbps_clip+flip | icfg | 0.13 [0.10, 0.16] | 0.32 [0.04, 0.61] | True |
+| tbps_clip | tbps_clip+flip | rstp | 0.31 [0.15, 0.49] | 0.45 [-0.40, 1.40] | True |
+| tbps_clip | tbps_clip+dba | cuhk | 5.35 [4.87, 5.82] | -7.29 [-8.43, -6.12] | False |
+| tbps_clip | tbps_clip+dba | icfg | 2.62 [2.32, 2.95] | -1.20 [-1.74, -0.69] | False |
+| tbps_clip | tbps_clip+dba | rstp | 4.96 [3.86, 6.08] | -3.75 [-6.40, -1.00] | False |
+| tbps_clip | tbps_clip+aqe | cuhk | 5.51 [5.16, 5.89] | -3.09 [-3.93, -2.26] | False |
+| tbps_clip | tbps_clip+aqe | icfg | 2.09 [1.80, 2.40] | 0.42 [-0.02, 0.88] | True |
+| tbps_clip | tbps_clip+aqe | rstp | 5.62 [4.70, 6.56] | -0.75 [-2.75, 1.25] | True |
+| tbps_clip | tbps_clip+kre | cuhk | 0.41 [-0.21, 1.05] | -15.04 [-16.38, -13.66] | False |
+| tbps_clip | tbps_clip+kre | icfg | 2.87 [2.50, 3.29] | -2.80 [-3.45, -2.18] | False |
+| tbps_clip | tbps_clip+kre | rstp | 4.44 [3.41, 5.47] | -10.20 [-12.85, -7.35] | False |
+| tbps_clip_simplified | tbps_clip_simplified+flip | cuhk | 0.77 [0.66, 0.87] | 0.10 [-0.40, 0.58] | True |
+| tbps_clip_simplified | tbps_clip_simplified+flip | icfg | 0.14 [0.11, 0.18] | 0.48 [0.18, 0.78] | True |
+| tbps_clip_simplified | tbps_clip_simplified+flip | rstp | 0.36 [0.18, 0.57] | -0.40 [-1.45, 0.65] | True |
+| tbps_clip_simplified | tbps_clip_simplified+dba | cuhk | 4.79 [4.32, 5.29] | -7.78 [-8.93, -6.65] | False |
+| tbps_clip_simplified | tbps_clip_simplified+dba | icfg | 2.41 [2.12, 2.73] | -0.18 [-0.64, 0.29] | True |
+| tbps_clip_simplified | tbps_clip_simplified+dba | rstp | 5.55 [4.37, 6.69] | -4.25 [-6.75, -1.75] | False |
+| tbps_clip_simplified | tbps_clip_simplified+aqe | cuhk | 5.16 [4.83, 5.49] | -2.05 [-2.94, -1.18] | False |
+| tbps_clip_simplified | tbps_clip_simplified+aqe | icfg | 2.43 [2.16, 2.73] | 0.82 [0.37, 1.26] | True |
+| tbps_clip_simplified | tbps_clip_simplified+aqe | rstp | 5.81 [5.04, 6.61] | -2.35 [-4.40, -0.45] | False |
+| tbps_clip_simplified | tbps_clip_simplified+kre | cuhk | -0.01 [-0.60, 0.59] | -14.99 [-16.32, -13.71] | False |
+| tbps_clip_simplified | tbps_clip_simplified+kre | icfg | 3.15 [2.78, 3.57] | -2.15 [-2.75, -1.52] | False |
+| tbps_clip_simplified | tbps_clip_simplified+kre | rstp | 4.38 [3.36, 5.42] | -11.70 [-14.60, -9.05] | False |

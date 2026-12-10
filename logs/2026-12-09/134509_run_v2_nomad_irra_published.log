@@ -1,0 +1,31 @@
+# command : python tools/run_v2.py nomad --model irra_published --gpu 1
+# cwd     : /home/tiendoit/Project/PersonIdentity/orp-benchmark
+# start   : 2026-12-09 13:45:09 +0900
+# host    : etriml-X299-WU8 | Linux-5.15.0-139-generic-x86_64-with-glibc2.31 | python 3.11.14 (/home/tiendoit/miniconda3/envs/kkk/bin/python)
+# git     : planb@64a4e014c5
+# CUDA_VISIBLE_DEVICES = 1
+# log     : /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-09/134509_run_v2_nomad_irra_published.log
+------------------------------------------------------------------------------
+[log] logs/2026-12-09/134509_run_v2_nomad_irra_published.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.nomad_balance --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/evalsets/nomad_all.json --bins 10-40 50-60 70-80 90-100 --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/nomad_balance.py", line 129, in <module>
+    main()
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/orp2/nomad_balance.py", line 108, in main
+    es = EvalSet.load(a.manifest)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/Project/PersonIdentity/orp-benchmark/sar_person/eval_sets.py", line 128, in load
+    d = json.loads(Path(path).read_text(encoding="utf-8"))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/miniconda3/envs/kkk/lib/python3.11/pathlib.py", line 1058, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tiendoit/miniconda3/envs/kkk/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/evalsets/nomad_all.json'
+------------------------------------------------------------------------------
+# end     : 2026-12-09 13:45:10 +0900  (0h00m00s)
+# status  : failed (exit 1)

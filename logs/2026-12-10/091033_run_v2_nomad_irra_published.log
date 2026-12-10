@@ -1,0 +1,53 @@
+# command : python tools/run_v2.py nomad --model irra_published --gpu 1
+# cwd     : /home/tiendoit/Project/PersonIdentity/orp-benchmark
+# start   : 2026-12-10 09:10:33 +0900
+# host    : etriml-X299-WU8 | Linux-5.15.0-139-generic-x86_64-with-glibc2.31 | python 3.11.14 (/home/tiendoit/miniconda3/envs/kkk/bin/python)
+# git     : planb@64a4e014c5
+# CUDA_VISIBLE_DEVICES = 1
+# log     : /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-10/091033_run_v2_nomad_irra_published.log
+------------------------------------------------------------------------------
+[log] logs/2026-12-10/091033_run_v2_nomad_irra_published.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.nomad_balance --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/evalsets/nomad_all.json --bins 10-40 50-60 70-80 90-100 --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched
+{
+  "10-40": 1029,
+  "50-60": 1029,
+  "70-80": 1029,
+  "90-100": 1029
+}
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model irra_published --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis010_040.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published/nomad/nomad_vis010_040 --gpu 1
+09:10:39 [irra] configs.yaml missing from CUHK_PEDES; using IRRA defaults for: embed_dim
+Training Model with ['sdm', 'id', 'mlm'] tasks
+09:10:41 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+09:10:44 [irra] best.pth | img_size=(384, 128) stride=16 num_classes=11003 | cuda
+09:10:47 [encode] gallery (1029, 512), queries (100, 512) in 2.8s
+nomad_vis010_040 [irra_published] R@1=31.00 mAP=14.53 mINP=3.27 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published/nomad/nomad_vis010_040/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model irra_published --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis050_060.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published/nomad/nomad_vis050_060 --gpu 1
+09:10:50 [irra] configs.yaml missing from CUHK_PEDES; using IRRA defaults for: embed_dim
+Training Model with ['sdm', 'id', 'mlm'] tasks
+09:10:52 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+09:10:55 [irra] best.pth | img_size=(384, 128) stride=16 num_classes=11003 | cuda
+09:10:58 [encode] gallery (1029, 512), queries (100, 512) in 3.0s
+nomad_vis050_060 [irra_published] R@1=37.00 mAP=22.18 mINP=5.81 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published/nomad/nomad_vis050_060/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model irra_published --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis070_080.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published/nomad/nomad_vis070_080 --gpu 1
+09:11:01 [irra] configs.yaml missing from CUHK_PEDES; using IRRA defaults for: embed_dim
+Training Model with ['sdm', 'id', 'mlm'] tasks
+09:11:03 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+09:11:06 [irra] best.pth | img_size=(384, 128) stride=16 num_classes=11003 | cuda
+09:11:09 [encode] gallery (1029, 512), queries (100, 512) in 3.0s
+09:11:09 [metrics] 1/100 query/queries have no gallery match and were excluded
+nomad_vis070_080 [irra_published] R@1=57.58 mAP=35.61 mINP=9.35 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published/nomad/nomad_vis070_080/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model irra_published --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis090_100.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published/nomad/nomad_vis090_100 --gpu 1
+09:11:12 [irra] configs.yaml missing from CUHK_PEDES; using IRRA defaults for: embed_dim
+Training Model with ['sdm', 'id', 'mlm'] tasks
+09:11:15 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+09:11:17 [irra] best.pth | img_size=(384, 128) stride=16 num_classes=11003 | cuda
+09:11:20 [encode] gallery (1029, 512), queries (100, 512) in 3.1s
+09:11:20 [metrics] 4/100 query/queries have no gallery match and were excluded
+nomad_vis090_100 [irra_published] R@1=52.08 mAP=40.66 mINP=14.15 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published/nomad/nomad_vis090_100/metrics.json
+------------------------------------------------------------------------------
+# end     : 2026-12-10 09:11:21 +0900  (0h00m47s)
+# status  : ok (exit 0)

@@ -1,0 +1,153 @@
+[log] logs/2026-12-09/161813_run_v2_remedy_rde_dba.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.remedies --remedy dba --params '{"k": 5, "alpha": 3.0}' --model rde --root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2 --benchmarks cuhk icfg rstp
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/cuhk/clean/features.npz: no dual-encoder features
+rde+dba cuhk/cutout_l10: R@1=71.77 mINP=56.17
+rde+dba cuhk/cutout_l20: R@1=66.36 mINP=46.60
+rde+dba cuhk/cutout_l30: R@1=60.64 mINP=36.20
+rde+dba cuhk/cutout_l40: R@1=54.61 mINP=27.75
+rde+dba cuhk/cutout_l50: R@1=49.59 mINP=20.44
+rde+dba cuhk/foliage_l10: R@1=55.64 mINP=32.16
+rde+dba cuhk/foliage_l20: R@1=50.88 mINP=25.47
+rde+dba cuhk/foliage_l30: R@1=45.00 mINP=19.94
+rde+dba cuhk/foliage_l40: R@1=40.16 mINP=15.53
+rde+dba cuhk/foliage_l50: R@1=36.79 mINP=12.69
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/cuhk/torso_l10/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/cuhk/torso_l20/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/cuhk/torso_l30/features.npz: no dual-encoder features
+rde+dba cuhk/torso_l40: R@1=57.23 mINP=43.29
+rde+dba cuhk/torso_l50: R@1=44.40 mINP=30.65
+rde+dba icfg/clean: R@1=66.81 mINP=14.11
+rde+dba icfg/cutout_l10: R@1=63.90 mINP=10.71
+rde+dba icfg/cutout_l20: R@1=61.53 mINP=7.70
+rde+dba icfg/cutout_l30: R@1=58.33 mINP=4.79
+rde+dba icfg/cutout_l40: R@1=55.08 mINP=2.97
+rde+dba icfg/cutout_l50: R@1=52.46 mINP=1.88
+rde+dba icfg/foliage_l10: R@1=54.14 mINP=2.28
+rde+dba icfg/foliage_l20: R@1=50.64 mINP=1.46
+rde+dba icfg/foliage_l30: R@1=47.94 mINP=0.87
+rde+dba icfg/foliage_l40: R@1=44.46 mINP=0.82
+rde+dba icfg/foliage_l50: R@1=42.35 mINP=0.52
+rde+dba icfg/torso_l10: R@1=64.87 mINP=11.98
+rde+dba icfg/torso_l20: R@1=62.55 mINP=10.32
+rde+dba icfg/torso_l30: R@1=59.65 mINP=8.79
+rde+dba icfg/torso_l40: R@1=56.29 mINP=6.69
+rde+dba icfg/torso_l50: R@1=49.90 mINP=3.70
+rde+dba rstp/clean: R@1=64.85 mINP=37.48
+rde+dba rstp/cutout_l10: R@1=63.55 mINP=33.97
+rde+dba rstp/cutout_l20: R@1=60.90 mINP=30.51
+rde+dba rstp/cutout_l30: R@1=59.05 mINP=26.76
+rde+dba rstp/cutout_l40: R@1=54.45 mINP=22.46
+rde+dba rstp/cutout_l50: R@1=51.30 mINP=17.62
+rde+dba rstp/foliage_l10: R@1=48.85 mINP=18.20
+rde+dba rstp/foliage_l20: R@1=49.00 mINP=15.15
+rde+dba rstp/foliage_l30: R@1=47.20 mINP=12.38
+rde+dba rstp/foliage_l40: R@1=44.30 mINP=10.46
+rde+dba rstp/foliage_l50: R@1=41.25 mINP=8.42
+rde+dba rstp/torso_l10: R@1=63.30 mINP=35.71
+rde+dba rstp/torso_l20: R@1=62.60 mINP=34.01
+rde+dba rstp/torso_l30: R@1=58.85 mINP=31.99
+rde+dba rstp/torso_l40: R@1=56.25 mINP=28.11
+rde+dba rstp/torso_l50: R@1=51.35 mINP=22.96
+[log] saved: /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-09/161813_run_v2_remedy_rde_dba.log
+[log] logs/2026-12-09/162904_run_v2_remedy_rde_aqe.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.remedies --remedy aqe --params '{"k": 5, "alpha": 3.0, "weight": 1.0}' --model rde --root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2 --benchmarks cuhk icfg rstp
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/cuhk/clean/features.npz: no dual-encoder features
+rde+aqe cuhk/cutout_l10: R@1=71.22 mINP=53.61
+rde+aqe cuhk/cutout_l20: R@1=65.82 mINP=44.76
+rde+aqe cuhk/cutout_l30: R@1=60.33 mINP=35.82
+rde+aqe cuhk/cutout_l40: R@1=54.42 mINP=28.43
+rde+aqe cuhk/cutout_l50: R@1=49.74 mINP=21.71
+rde+aqe cuhk/foliage_l10: R@1=55.80 mINP=31.88
+rde+aqe cuhk/foliage_l20: R@1=51.77 mINP=25.89
+rde+aqe cuhk/foliage_l30: R@1=45.81 mINP=20.99
+rde+aqe cuhk/foliage_l40: R@1=41.99 mINP=16.45
+rde+aqe cuhk/foliage_l50: R@1=37.91 mINP=13.70
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/cuhk/torso_l10/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/cuhk/torso_l20/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/cuhk/torso_l30/features.npz: no dual-encoder features
+rde+aqe cuhk/torso_l40: R@1=57.36 mINP=41.67
+rde+aqe cuhk/torso_l50: R@1=45.50 mINP=29.78
+rde+aqe icfg/clean: R@1=68.29 mINP=13.01
+rde+aqe icfg/cutout_l10: R@1=65.25 mINP=9.84
+rde+aqe icfg/cutout_l20: R@1=62.55 mINP=7.25
+rde+aqe icfg/cutout_l30: R@1=59.06 mINP=4.62
+rde+aqe icfg/cutout_l40: R@1=55.36 mINP=3.14
+rde+aqe icfg/cutout_l50: R@1=52.23 mINP=2.18
+rde+aqe icfg/foliage_l10: R@1=54.27 mINP=2.64
+rde+aqe icfg/foliage_l20: R@1=50.32 mINP=1.71
+rde+aqe icfg/foliage_l30: R@1=47.64 mINP=1.15
+rde+aqe icfg/foliage_l40: R@1=44.47 mINP=0.95
+rde+aqe icfg/foliage_l50: R@1=42.57 mINP=0.70
+rde+aqe icfg/torso_l10: R@1=66.50 mINP=11.06
+rde+aqe icfg/torso_l20: R@1=64.05 mINP=9.71
+rde+aqe icfg/torso_l30: R@1=60.93 mINP=8.26
+rde+aqe icfg/torso_l40: R@1=57.33 mINP=6.18
+rde+aqe icfg/torso_l50: R@1=51.01 mINP=3.66
+rde+aqe rstp/clean: R@1=64.90 mINP=36.83
+rde+aqe rstp/cutout_l10: R@1=63.75 mINP=33.56
+rde+aqe rstp/cutout_l20: R@1=60.75 mINP=30.78
+rde+aqe rstp/cutout_l30: R@1=58.60 mINP=26.82
+rde+aqe rstp/cutout_l40: R@1=55.40 mINP=22.05
+rde+aqe rstp/cutout_l50: R@1=51.05 mINP=18.40
+rde+aqe rstp/foliage_l10: R@1=49.80 mINP=20.13
+rde+aqe rstp/foliage_l20: R@1=49.85 mINP=16.67
+rde+aqe rstp/foliage_l30: R@1=47.80 mINP=14.39
+rde+aqe rstp/foliage_l40: R@1=44.95 mINP=12.65
+rde+aqe rstp/foliage_l50: R@1=42.10 mINP=10.47
+rde+aqe rstp/torso_l10: R@1=63.00 mINP=35.01
+rde+aqe rstp/torso_l20: R@1=62.75 mINP=33.33
+rde+aqe rstp/torso_l30: R@1=60.15 mINP=31.43
+rde+aqe rstp/torso_l40: R@1=55.15 mINP=28.01
+rde+aqe rstp/torso_l50: R@1=51.45 mINP=22.40
+[log] saved: /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-09/162904_run_v2_remedy_rde_aqe.log
+[log] logs/2026-12-09/163953_run_v2_remedy_rde_kre.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.remedies --remedy kre --params '{"k1": 20, "lam": 0.3, "tau": 0.05}' --model rde --root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2 --benchmarks cuhk icfg rstp
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/cuhk/clean/features.npz: no dual-encoder features
+rde+kre cuhk/cutout_l10: R@1=71.60 mINP=45.20
+rde+kre cuhk/cutout_l20: R@1=66.18 mINP=36.90
+rde+kre cuhk/cutout_l30: R@1=60.28 mINP=29.05
+rde+kre cuhk/cutout_l40: R@1=54.42 mINP=22.77
+rde+kre cuhk/cutout_l50: R@1=49.29 mINP=17.23
+rde+kre cuhk/foliage_l10: R@1=55.75 mINP=26.29
+rde+kre cuhk/foliage_l20: R@1=51.07 mINP=21.29
+rde+kre cuhk/foliage_l30: R@1=45.99 mINP=17.40
+rde+kre cuhk/foliage_l40: R@1=42.14 mINP=13.87
+rde+kre cuhk/foliage_l50: R@1=37.88 mINP=11.80
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/cuhk/torso_l10/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/cuhk/torso_l20/features.npz: no dual-encoder features
+[skip] /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/cuhk/torso_l30/features.npz: no dual-encoder features
+rde+kre cuhk/torso_l40: R@1=57.02 mINP=34.89
+rde+kre cuhk/torso_l50: R@1=45.06 mINP=24.45
+rde+kre icfg/clean: R@1=67.92 mINP=9.07
+rde+kre icfg/cutout_l10: R@1=64.70 mINP=6.51
+rde+kre icfg/cutout_l20: R@1=61.94 mINP=4.74
+rde+kre icfg/cutout_l30: R@1=58.45 mINP=3.04
+rde+kre icfg/cutout_l40: R@1=54.69 mINP=2.06
+rde+kre icfg/cutout_l50: R@1=51.80 mINP=1.48
+rde+kre icfg/foliage_l10: R@1=53.62 mINP=1.73
+rde+kre icfg/foliage_l20: R@1=49.85 mINP=1.19
+rde+kre icfg/foliage_l30: R@1=47.12 mINP=0.84
+rde+kre icfg/foliage_l40: R@1=44.38 mINP=0.74
+rde+kre icfg/foliage_l50: R@1=42.66 mINP=0.55
+rde+kre icfg/torso_l10: R@1=65.79 mINP=7.80
+rde+kre icfg/torso_l20: R@1=63.59 mINP=6.80
+rde+kre icfg/torso_l30: R@1=60.64 mINP=5.85
+rde+kre icfg/torso_l40: R@1=56.82 mINP=4.34
+rde+kre icfg/torso_l50: R@1=50.74 mINP=2.61
+rde+kre rstp/clean: R@1=65.40 mINP=28.62
+rde+kre rstp/cutout_l10: R@1=63.85 mINP=25.72
+rde+kre rstp/cutout_l20: R@1=59.50 mINP=22.97
+rde+kre rstp/cutout_l30: R@1=57.60 mINP=20.04
+rde+kre rstp/cutout_l40: R@1=53.10 mINP=16.33
+rde+kre rstp/cutout_l50: R@1=50.15 mINP=13.48
+rde+kre rstp/foliage_l10: R@1=49.60 mINP=15.68
+rde+kre rstp/foliage_l20: R@1=48.90 mINP=12.96
+rde+kre rstp/foliage_l30: R@1=46.95 mINP=10.94
+rde+kre rstp/foliage_l40: R@1=45.45 mINP=9.89
+rde+kre rstp/foliage_l50: R@1=42.50 mINP=7.76
+rde+kre rstp/torso_l10: R@1=62.85 mINP=27.57
+rde+kre rstp/torso_l20: R@1=61.95 mINP=25.93
+rde+kre rstp/torso_l30: R@1=59.05 mINP=24.22
+rde+kre rstp/torso_l40: R@1=55.50 mINP=21.40
+rde+kre rstp/torso_l50: R@1=50.90 mINP=17.76
+[log] saved: /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-09/163953_run_v2_remedy_rde_kre.log

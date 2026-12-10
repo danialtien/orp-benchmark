@@ -56,3 +56,27 @@ start	end	duration	status	log	command
 2026-12-09 11:39:48	2026-12-09 11:52:24	0h12m35s	ok (exit 0)	2026-12-09/113948_run_v2_remedy_tbps_clip_kre.log	python tools/run_v2.py remedy --model tbps_clip --remedy kre
 2026-12-09 11:52:24	2026-12-09 12:04:51	0h12m26s	ok (exit 0)	2026-12-09/115224_run_v2_remedy_tbps_clip_simplified_kre.log	python tools/run_v2.py remedy --model tbps_clip_simplified --remedy kre
 2026-12-09 12:04:51	2026-12-09 12:05:41	0h00m50s	ok (exit 0)	2026-12-09/120451_run_v2_remedy_D_kre.log	python tools/run_v2.py remedy --model D --remedy kre --benchmarks cuhk
+2026-12-09 13:43:38	2026-12-09 13:43:44	0h00m06s	ok (exit 0)	2026-12-09/134338_prepare_nomad.log	python scripts/prepare_nomad.py --nomad-root ../Dataset/NOMAD --out ../Dataset/NOMAD/crop_all --min-visibility 10
+2026-12-09 13:43:48	2026-12-09 13:43:48	0h00m00s	failed (exit 1)	2026-12-09/134348_run_v2_nomad_irra_published.log	python tools/run_v2.py nomad --model irra_published --gpu 1
+2026-12-09 13:43:48	2026-12-09 13:43:48	0h00m00s	failed (exit 1)	2026-12-09/134348_run_v2_nomad_rde.log	python tools/run_v2.py nomad --model rde --gpu 1
+2026-12-09 13:43:48	2026-12-09 13:43:48	0h00m00s	failed (exit 1)	2026-12-09/134348_run_v2_nomad_tbps_clip.log	python tools/run_v2.py nomad --model tbps_clip --gpu 1
+2026-12-09 13:43:48	2026-12-09 13:43:49	0h00m00s	failed (exit 1)	2026-12-09/134348_run_v2_nomad_tbps_clip_simplified.log	python tools/run_v2.py nomad --model tbps_clip_simplified --gpu 1
+2026-12-09 13:43:49	2026-12-09 13:43:49	0h00m00s	failed (exit 1)	2026-12-09/134349_run_v2_nomad_D.log	python tools/run_v2.py nomad --model D --gpu 1
+2026-12-09 13:45:09	2026-12-09 13:45:10	0h00m00s	failed (exit 1)	2026-12-09/134509_run_v2_nomad_irra_published.log	python tools/run_v2.py nomad --model irra_published --gpu 1
+2026-12-09 13:45:10	2026-12-09 13:45:10	0h00m00s	failed (exit 1)	2026-12-09/134510_run_v2_nomad_rde.log	python tools/run_v2.py nomad --model rde --gpu 1
+2026-12-09 13:45:10	2026-12-09 13:45:10	0h00m00s	failed (exit 1)	2026-12-09/134510_run_v2_nomad_tbps_clip.log	python tools/run_v2.py nomad --model tbps_clip --gpu 1
+2026-12-09 13:45:10	2026-12-09 13:45:11	0h00m00s	failed (exit 1)	2026-12-09/134510_run_v2_nomad_tbps_clip_simplified.log	python tools/run_v2.py nomad --model tbps_clip_simplified --gpu 1
+2026-12-09 13:45:11	2026-12-09 13:45:11	0h00m00s	failed (exit 1)	2026-12-09/134511_run_v2_nomad_D.log	python tools/run_v2.py nomad --model D --gpu 1
+2026-12-09 13:43:23	2026-12-09 14:38:17	0h54m54s	ok (exit 0)	2026-12-09/134323_run_v2_score_rde.log	python tools/run_v2.py score --model rde --cells clean orp --force --gpu 0
+2026-12-09 14:38:17	2026-12-09 14:38:18	0h00m00s	ok (exit 0)	2026-12-09/143817_run_v2_gates.log	python tools/run_v2.py gates
+2026-12-09 14:38:18	2026-12-09 16:18:13	1h39m55s	ok (exit 0)	2026-12-09/143818_run_v2_score_rde.log	python tools/run_v2.py score --model rde --cells clean orp --tta flip --gpu 0
+2026-12-09 16:18:13	2026-12-09 16:29:04	0h10m50s	ok (exit 0)	2026-12-09/161813_run_v2_remedy_rde_dba.log	python tools/run_v2.py remedy --model rde --remedy dba
+2026-12-09 16:29:04	2026-12-09 16:39:53	0h10m48s	ok (exit 0)	2026-12-09/162904_run_v2_remedy_rde_aqe.log	python tools/run_v2.py remedy --model rde --remedy aqe
+2026-12-09 16:39:53	2026-12-09 16:53:31	0h13m38s	ok (exit 0)	2026-12-09/163953_run_v2_remedy_rde_kre.log	python tools/run_v2.py remedy --model rde --remedy kre
+2026-12-09 16:53:31	2026-12-09 17:20:51	0h27m19s	ok (exit 0)	2026-12-09/165331_run_v2_analyze.log	python tools/run_v2.py analyze
+2026-12-09 17:05:13	2026-12-09 17:58:07	0h52m54s	ok (exit 0)	2026-12-09/170513_prepare_nomad.log	python scripts/prepare_nomad.py --nomad-root ../Dataset/NOMAD --out ../Dataset/NOMAD/crop_all --altitudes a10 a30 --min-visibility 10 --workers 8
+2026-12-10 09:10:33	2026-12-10 09:11:21	0h00m47s	ok (exit 0)	2026-12-10/091033_run_v2_nomad_irra_published.log	python tools/run_v2.py nomad --model irra_published --gpu 1
+2026-12-10 09:11:21	2026-12-10 09:12:19	0h00m57s	ok (exit 0)	2026-12-10/091121_run_v2_nomad_rde.log	python tools/run_v2.py nomad --model rde --gpu 1
+2026-12-10 09:12:19	2026-12-10 09:13:24	0h01m05s	ok (exit 0)	2026-12-10/091219_run_v2_nomad_tbps_clip.log	python tools/run_v2.py nomad --model tbps_clip --gpu 1
+2026-12-10 09:13:24	2026-12-10 09:14:29	0h01m05s	ok (exit 0)	2026-12-10/091324_run_v2_nomad_tbps_clip_simplified.log	python tools/run_v2.py nomad --model tbps_clip_simplified --gpu 1
+2026-12-10 09:14:29	2026-12-10 09:15:18	0h00m48s	ok (exit 0)	2026-12-10/091429_run_v2_nomad_D.log	python tools/run_v2.py nomad --model D --gpu 1

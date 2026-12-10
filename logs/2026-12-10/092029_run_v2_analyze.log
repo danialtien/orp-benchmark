@@ -1,0 +1,13 @@
+# command : python tools/run_v2.py analyze
+# cwd     : /home/tiendoit/Project/PersonIdentity/orp-benchmark
+# start   : 2026-12-10 09:20:29 +0900
+# host    : etriml-X299-WU8 | Linux-5.15.0-139-generic-x86_64-with-glibc2.31 | python 3.11.14 (/home/tiendoit/miniconda3/envs/kkk/bin/python)
+# git     : planb@64a4e014c5
+# CUDA_VISIBLE_DEVICES = 1
+# log     : /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-10/092029_run_v2_analyze.log
+------------------------------------------------------------------------------
+[log] logs/2026-12-10/092029_run_v2_analyze.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.analyze --root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2 --config /home/tiendoit/Project/PersonIdentity/orp-benchmark/configs/v2/orp_v2.yaml --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/results_v2
+[skip] rde+aqe/cuhk: incomplete grid
+[skip] rde+dba/cuhk: incomplete grid
+[skip] rde+kre/cuhk: incomplete grid

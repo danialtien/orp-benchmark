@@ -1,0 +1,265 @@
+# command : python scripts/prepare_nomad.py --nomad-root ../Dataset/NOMAD --out ../Dataset/NOMAD/crop_all --min-visibility 10
+# cwd     : /home/tiendoit/Project/PersonIdentity/orp-benchmark
+# start   : 2026-12-09 13:43:38 +0900
+# host    : etriml-X299-WU8 | Linux-5.15.0-139-generic-x86_64-with-glibc2.31 | python 3.11.14 (/home/tiendoit/miniconda3/envs/kkk/bin/python)
+# git     : planb@278a9c3493
+# CUDA_VISIBLE_DEVICES = 1
+# log     : /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-09/134338_prepare_nomad.log
+------------------------------------------------------------------------------
+[log] logs/2026-12-09/134338_prepare_nomad.log
+INFO prepare_nomad: [meta] 100 actor(s) described in metadata.json
+WARNING sar_person.prompting.templates: templated query for Actor001 exceeds 77 CLIP tokens; dropped lower-priority attributes: gender, age
+WARNING sar_person.prompting.templates: templated query for Actor003 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor003 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor006 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor006 exceeds 77 CLIP tokens; dropped lower-priority attributes: gender, age
+WARNING sar_person.prompting.templates: templated query for Actor009 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor010 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor011 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor012 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor013 exceeds 77 CLIP tokens; dropped lower-priority attributes: gender, age
+WARNING sar_person.prompting.templates: templated query for Actor014 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor015 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor017 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor019 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor020 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor020 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor022 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor023 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor023 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor024 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor024 exceeds 77 CLIP tokens; dropped lower-priority attributes: height, age
+WARNING sar_person.prompting.templates: templated query for Actor025 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor025 exceeds 77 CLIP tokens; dropped lower-priority attributes: gender, age
+WARNING sar_person.prompting.templates: templated query for Actor026 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor027 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor027 exceeds 77 CLIP tokens; dropped lower-priority attributes: height, age
+WARNING sar_person.prompting.templates: templated query for Actor030 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor030 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor033 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor036 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor036 exceeds 77 CLIP tokens; dropped lower-priority attributes: height, age
+WARNING sar_person.prompting.templates: templated query for Actor041 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor042 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor045 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor046 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor047 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor047 exceeds 77 CLIP tokens; dropped lower-priority attributes: gender, age
+WARNING sar_person.prompting.templates: templated query for Actor048 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor048 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor049 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor051 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor053 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor053 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor054 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor055 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor057 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor057 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor059 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor060 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor060 exceeds 77 CLIP tokens; dropped lower-priority attributes: gender, age
+WARNING sar_person.prompting.templates: templated query for Actor061 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor061 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor062 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor068 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor069 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor069 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor070 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor071 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor071 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor072 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor073 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor074 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor074 exceeds 77 CLIP tokens; dropped lower-priority attributes: gender, age
+WARNING sar_person.prompting.templates: templated query for Actor075 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor075 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor076 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor076 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor078 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor078 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor081 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor081 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor082 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor082 exceeds 77 CLIP tokens; dropped lower-priority attributes: gender, age
+WARNING sar_person.prompting.templates: templated query for Actor086 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor087 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor088 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor090 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor091 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor092 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor093 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor094 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor095 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor096 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor097 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor097 exceeds 77 CLIP tokens; dropped lower-priority attributes: gender, age
+WARNING sar_person.prompting.templates: templated query for Actor099 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+WARNING sar_person.prompting.templates: templated query for Actor100 exceeds 77 CLIP tokens; dropped lower-priority attributes: age
+INFO prepare_nomad: [split] 80 train actor(s) / 20 val actor(s) (seed=0)
+INFO prepare_nomad: [plan] 17127 frame(s) to decode -> 17128 crop(s); {'frames_total': 42825, 'frames_kept': 17127, 'boxes_kept': 17128, 'skip_altitude': 25695, 'skip_degenerate': 2, 'skip_no_box': 1}
+INFO prepare_nomad: [resume] 0 crop(s) already journalled
+INFO prepare_nomad: [work] 17127 frame(s) need decoding
+INFO prepare_nomad: [crop] 200/17127 frame(s), 0s elapsed
+INFO prepare_nomad: [crop] 400/17127 frame(s), 0s elapsed
+INFO prepare_nomad: [crop] 600/17127 frame(s), 0s elapsed
+INFO prepare_nomad: [crop] 800/17127 frame(s), 0s elapsed
+INFO prepare_nomad: [crop] 1000/17127 frame(s), 0s elapsed
+INFO prepare_nomad: [crop] 1200/17127 frame(s), 0s elapsed
+INFO prepare_nomad: [crop] 1400/17127 frame(s), 0s elapsed
+INFO prepare_nomad: [crop] 1600/17127 frame(s), 1s elapsed
+INFO prepare_nomad: [crop] 1800/17127 frame(s), 1s elapsed
+INFO prepare_nomad: [crop] 2000/17127 frame(s), 1s elapsed
+INFO prepare_nomad: [crop] 2200/17127 frame(s), 1s elapsed
+INFO prepare_nomad: [crop] 2400/17127 frame(s), 1s elapsed
+INFO prepare_nomad: [crop] 2600/17127 frame(s), 1s elapsed
+INFO prepare_nomad: [crop] 2800/17127 frame(s), 1s elapsed
+INFO prepare_nomad: [crop] 3000/17127 frame(s), 1s elapsed
+INFO prepare_nomad: [crop] 3200/17127 frame(s), 1s elapsed
+INFO prepare_nomad: [crop] 3400/17127 frame(s), 1s elapsed
+INFO prepare_nomad: [crop] 3600/17127 frame(s), 1s elapsed
+INFO prepare_nomad: [crop] 3800/17127 frame(s), 1s elapsed
+INFO prepare_nomad: [crop] 4000/17127 frame(s), 1s elapsed
+INFO prepare_nomad: [crop] 4200/17127 frame(s), 1s elapsed
+INFO prepare_nomad: [crop] 4400/17127 frame(s), 1s elapsed
+INFO prepare_nomad: [crop] 4600/17127 frame(s), 1s elapsed
+INFO prepare_nomad: [crop] 4800/17127 frame(s), 1s elapsed
+INFO prepare_nomad: [crop] 5000/17127 frame(s), 1s elapsed
+INFO prepare_nomad: [crop] 5200/17127 frame(s), 2s elapsed
+INFO prepare_nomad: [crop] 5400/17127 frame(s), 2s elapsed
+INFO prepare_nomad: [crop] 5600/17127 frame(s), 2s elapsed
+INFO prepare_nomad: [crop] 5800/17127 frame(s), 2s elapsed
+INFO prepare_nomad: [crop] 6000/17127 frame(s), 2s elapsed
+INFO prepare_nomad: [crop] 6200/17127 frame(s), 2s elapsed
+INFO prepare_nomad: [crop] 6400/17127 frame(s), 2s elapsed
+INFO prepare_nomad: [crop] 6600/17127 frame(s), 2s elapsed
+INFO prepare_nomad: [crop] 6800/17127 frame(s), 2s elapsed
+INFO prepare_nomad: [crop] 7000/17127 frame(s), 2s elapsed
+INFO prepare_nomad: [crop] 7200/17127 frame(s), 2s elapsed
+INFO prepare_nomad: [crop] 7400/17127 frame(s), 2s elapsed
+INFO prepare_nomad: [crop] 7600/17127 frame(s), 2s elapsed
+INFO prepare_nomad: [crop] 7800/17127 frame(s), 2s elapsed
+INFO prepare_nomad: [crop] 8000/17127 frame(s), 2s elapsed
+INFO prepare_nomad: [crop] 8200/17127 frame(s), 2s elapsed
+INFO prepare_nomad: [crop] 8400/17127 frame(s), 2s elapsed
+INFO prepare_nomad: [crop] 8600/17127 frame(s), 2s elapsed
+INFO prepare_nomad: [crop] 8800/17127 frame(s), 3s elapsed
+INFO prepare_nomad: [crop] 9000/17127 frame(s), 3s elapsed
+INFO prepare_nomad: [crop] 9200/17127 frame(s), 3s elapsed
+INFO prepare_nomad: [crop] 9400/17127 frame(s), 3s elapsed
+INFO prepare_nomad: [crop] 9600/17127 frame(s), 3s elapsed
+INFO prepare_nomad: [crop] 9800/17127 frame(s), 3s elapsed
+INFO prepare_nomad: [crop] 10000/17127 frame(s), 3s elapsed
+INFO prepare_nomad: [crop] 10200/17127 frame(s), 3s elapsed
+INFO prepare_nomad: [crop] 10400/17127 frame(s), 3s elapsed
+INFO prepare_nomad: [crop] 10600/17127 frame(s), 3s elapsed
+INFO prepare_nomad: [crop] 10800/17127 frame(s), 3s elapsed
+INFO prepare_nomad: [crop] 11000/17127 frame(s), 3s elapsed
+INFO prepare_nomad: [crop] 11200/17127 frame(s), 3s elapsed
+INFO prepare_nomad: [crop] 11400/17127 frame(s), 3s elapsed
+INFO prepare_nomad: [crop] 11600/17127 frame(s), 3s elapsed
+INFO prepare_nomad: [crop] 11800/17127 frame(s), 3s elapsed
+INFO prepare_nomad: [crop] 12000/17127 frame(s), 3s elapsed
+INFO prepare_nomad: [crop] 12200/17127 frame(s), 4s elapsed
+INFO prepare_nomad: [crop] 12400/17127 frame(s), 4s elapsed
+INFO prepare_nomad: [crop] 12600/17127 frame(s), 4s elapsed
+INFO prepare_nomad: [crop] 12800/17127 frame(s), 4s elapsed
+INFO prepare_nomad: [crop] 13000/17127 frame(s), 4s elapsed
+INFO prepare_nomad: [crop] 13200/17127 frame(s), 4s elapsed
+INFO prepare_nomad: [crop] 13400/17127 frame(s), 4s elapsed
+INFO prepare_nomad: [crop] 13600/17127 frame(s), 4s elapsed
+INFO prepare_nomad: [crop] 13800/17127 frame(s), 4s elapsed
+INFO prepare_nomad: [crop] 14000/17127 frame(s), 4s elapsed
+INFO prepare_nomad: [crop] 14200/17127 frame(s), 4s elapsed
+INFO prepare_nomad: [crop] 14400/17127 frame(s), 4s elapsed
+INFO prepare_nomad: [crop] 14600/17127 frame(s), 4s elapsed
+INFO prepare_nomad: [crop] 14800/17127 frame(s), 4s elapsed
+INFO prepare_nomad: [crop] 15000/17127 frame(s), 4s elapsed
+INFO prepare_nomad: [crop] 15200/17127 frame(s), 5s elapsed
+INFO prepare_nomad: [crop] 15400/17127 frame(s), 5s elapsed
+INFO prepare_nomad: [crop] 15600/17127 frame(s), 5s elapsed
+INFO prepare_nomad: [crop] 15800/17127 frame(s), 5s elapsed
+INFO prepare_nomad: [crop] 16000/17127 frame(s), 5s elapsed
+INFO prepare_nomad: [crop] 16200/17127 frame(s), 5s elapsed
+INFO prepare_nomad: [crop] 16400/17127 frame(s), 5s elapsed
+INFO prepare_nomad: [crop] 16600/17127 frame(s), 5s elapsed
+INFO prepare_nomad: [crop] 16800/17127 frame(s), 5s elapsed
+INFO prepare_nomad: [crop] 17000/17127 frame(s), 5s elapsed
+INFO prepare_nomad: [crop] 17127 frame(s) decoded in 5s (3312.7 frames/s), 0 left, 17127 error(s)
+WARNING prepare_nomad: [crop] first errors: ["Actor004_a10_f0001.jpg: [Errno 2] No such file or directory: '../Dataset/NOMAD/images/Actor004/Actor004_a10/Actor004_a10_f0001.jpg'", "Actor019_a10_f0001.jpg: [Errno 2] No such file or directory: '../Dataset/NOMAD/images/Actor019/Actor019_a10/Actor019_a10_f0001.jpg'", "Actor020_a10_f0001.jpg: [Errno 2] No such file or directory: '../Dataset/NOMAD/images/Actor020/Actor020_a10/Actor020_a10_f0001.jpg'", "Actor012_a10_f0001.jpg: [Errno 2] No such file or directory: '../Dataset/NOMAD/images/Actor012/Actor012_a10/Actor012_a10_f0001.jpg'", "Actor022_a10_f0001.jpg: [Errno 2] No such file or directory: '../Dataset/NOMAD/images/Actor022/Actor022_a10/Actor022_a10_f0001.jpg'"]
+INFO prepare_nomad: [finalize] 0 crop(s) indexed (17128 planned, 0 recovered from disk, 17128 missing, 0 below --min-side) -> ../Dataset/NOMAD/crop_all
+{
+  "source": "../Dataset/NOMAD",
+  "filters": {
+    "altitudes": [
+      "a10",
+      "a30"
+    ],
+    "min_visibility": 10,
+    "pad": 0.12,
+    "min_side": 24,
+    "max_frames_per_group": 0,
+    "jpeg_quality": 95
+  },
+  "prompt": {
+    "style_in_captions": "default",
+    "skin_tone": "none",
+    "upper_layer": "last"
+  },
+  "split": {
+    "val_frac": 0.2,
+    "seed": 0,
+    "train_actors": 80,
+    "val_actors": 20,
+    "val_actor_ids": [
+      "Actor002",
+      "Actor003",
+      "Actor008",
+      "Actor009",
+      "Actor012",
+      "Actor014",
+      "Actor017",
+      "Actor024",
+      "Actor042",
+      "Actor048",
+      "Actor049",
+      "Actor053",
+      "Actor055",
+      "Actor064",
+      "Actor067",
+      "Actor079",
+      "Actor081",
+      "Actor088",
+      "Actor092",
+      "Actor095"
+    ],
+    "crops_per_split": {}
+  },
+  "plan_counters": {
+    "frames_total": 42825,
+    "frames_kept": 17127,
+    "boxes_kept": 17128,
+    "skip_altitude": 25695,
+    "skip_degenerate": 2,
+    "skip_no_box": 1
+  },
+  "crops_indexed": 0,
+  "crops_planned": 17128,
+  "crops_skipped_min_side": 0,
+  "crops_still_missing": 17128,
+  "crops_recovered_from_disk": 0,
+  "complete": false,
+  "crops_per_altitude_m": {},
+  "crops_per_activity": {},
+  "crops_per_actor": {
+    "actors": 0,
+    "min": 0,
+    "max": 0
+  },
+  "crop_width_px": {},
+  "crop_height_px": {},
+  "unique_captions": 0
+}
+WARNING prepare_nomad: [finalize] INCOMPLETE: 17128 planned crop(s) are not on disk. Re-run without --finalize to continue; the build is resumable and costs nothing for work already done.
+------------------------------------------------------------------------------
+# end     : 2026-12-09 13:43:44 +0900  (0h00m06s)
+# status  : ok (exit 0)
