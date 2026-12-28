@@ -6,6 +6,8 @@
                                    [--cells clean orp deg oof] [--benchmarks cuhk icfg rstp]
     python tools/run_v2.py remedy  --model rde --remedy dba
     python tools/run_v2.py nomad   --model rde --gpu 0          # build matched bins once, then score
+    python tools/run_v2.py nomad   --model rde --gpu 0 --save-features   # + features for remedies
+    python tools/run_v2.py remedy  --model rde --remedy dba --benchmarks nomad
     python tools/run_v2.py analyze
     python tools/run_v2.py gates                                 # G2: clean-R@1 gate of every scored model
 
@@ -117,11 +119,13 @@ def cmd_nomad(a, cfg):
         rc |= run([sys.executable, "-m", "orp2.nomad_balance", "--manifest", str(REPO / nm["source_manifest"]),
                    "--bins", *nm["bins"], "--out", str(mdir)], a.dry_run)
     for f in sorted((mdir / "manifests").glob("nomad_vis*.json")) if not a.dry_run else []:
-        out = REPO / "runs_v2" / a.model / "nomad" / f.stem
-        if (out / "metrics.json").exists() and not a.force:
+        out = REPO / "runs_v2" / (a.model + (f"+{a.tta}" if a.tta != "none" else "")) / "nomad" / f.stem
+        if (out / "metrics.json").exists() and not a.force and (not a.save_features or (out / "features.npz").exists()):
             continue
         cmd = [sys.executable, "-m", "orp2.cli.score", "--model", a.model, "--manifest", str(f),
-               "--data-root", a.data_root, "--out", str(out)]
+               "--data-root", a.data_root, "--out", str(out), "--tta", a.tta, "--force"]
+        if a.save_features:               # needed by `remedy --benchmarks nomad`
+            cmd += ["--save-features"]
         if a.gpu is not None:
             cmd += ["--gpu", a.gpu]
         rc |= run(cmd, a.dry_run)
@@ -166,6 +170,9 @@ def main():
             p.add_argument("--save-deg-features", action="store_true")
         if n == "remedy":
             p.add_argument("--remedy", required=True, choices=["dba", "aqe", "kre"])
+        if n == "nomad":
+            p.add_argument("--tta", default="none", choices=["none", "flip"])
+            p.add_argument("--save-features", action="store_true")
     a = ap.parse_args()
     cfg = yaml.safe_load(CFG.read_text(encoding="utf-8"))
     sys.exit({"degrade": cmd_degrade, "score": cmd_score, "remedy": cmd_remedy,

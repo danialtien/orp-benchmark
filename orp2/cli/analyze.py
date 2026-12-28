@@ -16,6 +16,8 @@ Writes to ``--out``:
     comparisons.csv      configured pairs (C1 vs its control, remedy vs base):
                          d AUC_abs(mINP) [CI], d clean R@1 [CI], G3 verdict
     g4.csv               G4: d mINP of every C1 comparison on the OOF cells
+    nomad.csv            R@1 / mINP [95% CI] of every model on every matched NOMAD bin
+    remedy_transfer.csv  d mINP of every remedy (flip/dba/aqe/kre) on OOF + matched NOMAD (exploratory)
                          (in-domain benchmarks) and the matched NOMAD bins
     tau.json             H3: Kendall tau between metric rankings on ORP and
                          the matched NOMAD low-visibility bucket
@@ -231,6 +233,7 @@ def main(argv=None):
     # Single cells, so the statistic is d mINP (points) of the cell itself,
     # paired over identities (ORP benchmarks) or over NOMAD actors (one query each).
     g4rows = []
+    rtrows = []                      # remedy transfer (exploratory, added 28/12, after the freeze)
     g4cfg = cfg["gates"].get("G4", {})
     bound = float(g4cfg.get("oof_bound", 0.34))
     nm_bench = (cfg.get("nomad_matched") or {}).get("benchmark", "nomad")
@@ -251,8 +254,7 @@ def main(argv=None):
 
     for pair in cfg.get("comparisons", []):
         base, new = pair["base"], pair["new"]
-        if "+" in new:                                   # remedies are not part of G4
-            continue
+        is_remedy = "+" in new       # remedies: exploratory transfer table, not part of G4
         for b in [*cfg["benchmarks"], nm_bench]:
             base_dir = Path(a.root) / base / b
             if not base_dir.is_dir():
@@ -271,6 +273,12 @@ def main(argv=None):
                     continue
                 d, m_a, m_b = res
                 kind = "nomad" if b == nm_bench else "oof"
+                if is_remedy:
+                    rtrows.append({"base": base, "new": new, "remedy": new.split("+", 1)[1], "benchmark": b,
+                                   "cell": cell, "kind": kind, "mINP_base": round(m_a, 2),
+                                   "mINP_new": round(m_b, 2), "d_mINP": round(d["est"], 3),
+                                   "lo": round(d["lo"], 3), "hi": round(d["hi"], 3)})
+                    continue
                 row = {"base": base, "new": new, "benchmark": b, "cell": cell, "kind": kind,
                        "mINP_base": round(m_a, 2), "mINP_new": round(m_b, 2),
                        "d_mINP": round(d["est"], 3), "lo": round(d["lo"], 3), "hi": round(d["hi"], 3)}
@@ -287,12 +295,42 @@ def main(argv=None):
             wr.writeheader()
             wr.writerows(g4rows)
 
+    with open(out / "remedy_transfer.csv", "w", newline="", encoding="utf-8") as f:
+        if rtrows:
+            wr = csv.DictWriter(f, fieldnames=list(rtrows[0]))
+            wr.writeheader()
+            wr.writerows(rtrows)
+
     # ---- H3: ranking agreement with real occlusion ------------------------
     tau = {}
     nm = cfg.get("nomad_matched")
     if nm:
         real = {}
+        nomad_rows = []
+        nm_root = Path(a.root)
+        for model in sorted(d.name for d in nm_root.iterdir() if (d / nm["benchmark"]).is_dir()):
+            mdir = nm_root / model / nm["benchmark"]
+            cells = sorted(c.name for c in mdir.iterdir() if c.name.startswith("nomad_vis"))
+            try:
+                rn = load_run(nm_root, model, nm["benchmark"], cells=cells)
+            except (FileNotFoundError, ValueError):
+                continue
+            wn = BS.unit_weights(len(rn.query_pids), B=B, seed=seed)
+            for c in cells:
+                row = {"model": model, "cell": c, "n_queries": len(rn.query_pids)}
+                for k, col in (("hit1", "R1"), ("inp", "mINP")):
+                    sm = BS.summarize(100 * wn.mean(rn.cells[c].data[k]))
+                    row.update({col: round(sm["est"], 2), f"{col}_lo": round(sm["lo"], 2),
+                                f"{col}_hi": round(sm["hi"], 2)})
+                nomad_rows.append(row)
+        with open(out / "nomad.csv", "w", newline="", encoding="utf-8") as f:
+            if nomad_rows:
+                wr = csv.DictWriter(f, fieldnames=list(nomad_rows[0]))
+                wr.writeheader()
+                wr.writerows(nomad_rows)
         for model in {m for (m, _) in runs}:
+            if "+" in model:         # H3 was pre-registered on trained models only; remedies stay out
+                continue
             try:
                 rn = load_run(Path(a.root), model, nm["benchmark"], cells=[nm["low_bin_cell"]])
             except (FileNotFoundError, ValueError):
@@ -377,6 +415,12 @@ def main(argv=None):
             L.append(f"| {g['base']} | {g['new']} | {g['benchmark']} | {g['cell']} | {g['mINP_base']:.2f} | "
                      f"{g['mINP_new']:.2f} | {g['d_mINP']:+.2f} [{g['lo']:+.2f}, {g['hi']:+.2f}] | "
                      f"{g['pass_point']} | {g['pass_ci']} |")
+    if rtrows:
+        L += ["", "## Remedy transfer (exploratory, not pre-registered): d mINP on OOF / matched NOMAD", "",
+              "| base | new | bench | cell | mINP base | mINP new | d mINP [95% CI] |", "|---|---|---|---|---|---|---|"]
+        for g in rtrows:
+            L.append(f"| {g['base']} | {g['new']} | {g['benchmark']} | {g['cell']} | {g['mINP_base']:.2f} | "
+                     f"{g['mINP_new']:.2f} | {g['d_mINP']:+.2f} [{g['lo']:+.2f}, {g['hi']:+.2f}] |")
     if tau:
         L += ["", "## H3: Kendall tau vs matched NOMAD", "", "| bench/metric | tau [95% CI] | models |",
               "|---|---|---|"]
