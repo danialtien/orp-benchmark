@@ -311,12 +311,13 @@ def main(argv=None):
         for model in sorted(d.name for d in nm_root.iterdir() if (d / nm["benchmark"]).is_dir()):
             mdir = nm_root / model / nm["benchmark"]
             cells = sorted(c.name for c in mdir.iterdir() if c.name.startswith("nomad_vis"))
-            try:
-                rn = load_run(nm_root, model, nm["benchmark"], cells=cells)
-            except (FileNotFoundError, ValueError):
-                continue
-            wn = BS.unit_weights(len(rn.query_pids), B=B, seed=seed)
-            for c in cells:
+            for c in cells:          # one bin at a time: the bins need not share one query set
+                try:
+                    rn = load_run(nm_root, model, nm["benchmark"], cells=[c])
+                except (FileNotFoundError, ValueError) as e:
+                    print(f"[nomad] {model}/{c}: {e}")
+                    continue
+                wn = BS.unit_weights(len(rn.query_pids), B=B, seed=seed)
                 row = {"model": model, "cell": c, "n_queries": len(rn.query_pids)}
                 for k, col in (("hit1", "R1"), ("inp", "mINP")):
                     sm = BS.summarize(100 * wn.mean(rn.cells[c].data[k]))
