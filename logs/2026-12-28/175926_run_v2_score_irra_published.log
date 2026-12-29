@@ -1,0 +1,60 @@
+# command : python tools/run_v2.py score --model irra_published --gpu 0 --tta flip --cells oof
+# cwd     : /home/tiendoit/Project/PersonIdentity/orp-benchmark
+# start   : 2026-12-28 17:59:26 +0900
+# host    : etriml-X299-WU8 | Linux-5.15.0-139-generic-x86_64-with-glibc2.31 | python 3.11.14 (/home/tiendoit/miniconda3/envs/kkk/bin/python)
+# git     : planb@9f9f155c69
+# CUDA_VISIBLE_DEVICES = 1
+# log     : /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/175926_run_v2_score_irra_published.log
+------------------------------------------------------------------------------
+[log] logs/2026-12-28/175926_run_v2_score_irra_published.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model irra_published --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/cuhk_ogor_l00_one_per_id.json --bench-key cuhk --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published+flip/cuhk/oof_ogor_l00_one_per_id --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/irra_published --gpu 0 --save-features
+17:59:28 [irra] configs.yaml missing from CUHK_PEDES; using IRRA defaults for: embed_dim
+Training Model with ['sdm', 'id', 'mlm'] tasks
+17:59:30 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+17:59:33 [irra] best.pth | img_size=(384, 128) stride=16 num_classes=11003 | cuda
+17:59:51 [encode] gallery (3074, 512), queries (6156, 512) in 18.3s
+cuhk_ogor_l00_one_per_id [irra_published+flip] R@1=70.58 mAP=61.08 mINP=40.96 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published+flip/cuhk/oof_ogor_l00_one_per_id/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model irra_published --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/icfg_ogor_l00_one_per_id.json --bench-key icfg --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published+flip/icfg/oof_ogor_l00_one_per_id --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/irra_published --gpu 0 --save-features
+17:59:56 [irra] configs.yaml missing from ICFG-PEDES; using IRRA defaults for: embed_dim
+Training Model with ['sdm', 'id', 'mlm'] tasks
+17:59:58 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+18:00:00 [irra] best.pth | img_size=(384, 128) stride=16 num_classes=3102 | cuda
+18:02:22 [encode] gallery (19848, 512), queries (19848, 512) in 142.1s
+icfg_ogor_l00_one_per_id [irra_published@icfg+flip] R@1=63.33 mAP=37.79 mINP=7.17 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published+flip/icfg/oof_ogor_l00_one_per_id/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model irra_published --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/rstp_ogor_l00_one_per_id.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published+flip/rstp/oof_ogor_l00_one_per_id --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/irra_published --gpu 0 --save-features
+18:02:56 [irra] configs.yaml missing from RSTPReid; using IRRA defaults for: embed_dim
+Training Model with ['sdm', 'id', 'mlm'] tasks
+18:02:58 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+18:03:00 [irra] best.pth | img_size=(384, 128) stride=16 num_classes=3701 | cuda
+18:03:10 [encode] gallery (1000, 512), queries (2000, 512) in 10.0s
+rstp_ogor_l00_one_per_id [irra_published@rstp+flip] R@1=56.90 mAP=45.35 mINP=23.52 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published+flip/rstp/oof_ogor_l00_one_per_id/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model irra_published --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/rstp_ogor_l25.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published+flip/rstp/oof_ogor_l25 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/irra_published --gpu 0 --save-features
+18:03:14 [irra] configs.yaml missing from RSTPReid; using IRRA defaults for: embed_dim
+Training Model with ['sdm', 'id', 'mlm'] tasks
+18:03:16 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+18:03:18 [irra] best.pth | img_size=(384, 128) stride=16 num_classes=3701 | cuda
+18:03:28 [encode] gallery (1000, 512), queries (2000, 512) in 9.7s
+rstp_ogor_l25 [irra_published@rstp+flip] R@1=51.15 mAP=39.68 mINP=18.62 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published+flip/rstp/oof_ogor_l25/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model irra_published --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/rstp_ogor_l50.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published+flip/rstp/oof_ogor_l50 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/irra_published --gpu 0 --save-features
+18:03:32 [irra] configs.yaml missing from RSTPReid; using IRRA defaults for: embed_dim
+Training Model with ['sdm', 'id', 'mlm'] tasks
+18:03:33 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+18:03:36 [irra] best.pth | img_size=(384, 128) stride=16 num_classes=3701 | cuda
+18:03:45 [encode] gallery (1000, 512), queries (2000, 512) in 9.8s
+rstp_ogor_l50 [irra_published@rstp+flip] R@1=43.80 mAP=32.90 mINP=12.23 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published+flip/rstp/oof_ogor_l50/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model irra_published --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/rstp_ogor_l70.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published+flip/rstp/oof_ogor_l70 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/irra_published --gpu 0 --save-features
+18:03:49 [irra] configs.yaml missing from RSTPReid; using IRRA defaults for: embed_dim
+Training Model with ['sdm', 'id', 'mlm'] tasks
+18:03:51 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+18:03:53 [irra] best.pth | img_size=(384, 128) stride=16 num_classes=3701 | cuda
+18:04:03 [encode] gallery (1000, 512), queries (2000, 512) in 9.8s
+rstp_ogor_l70 [irra_published@rstp+flip] R@1=42.60 mAP=29.06 mINP=8.26 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published+flip/rstp/oof_ogor_l70/metrics.json
+------------------------------------------------------------------------------
+# end     : 2026-12-28 18:04:04 +0900  (0h04m38s)
+# status  : ok (exit 0)

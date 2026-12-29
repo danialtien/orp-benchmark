@@ -1,0 +1,568 @@
+[log] logs/2026-12-28/174318_run_v2_nomad_D.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model D --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis010_040.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/D/nomad/nomad_vis010_040 --tta none --force --save-features --gpu 0
+17:43:22 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+17:43:24 [eval] 0928_lora_ckpt.pt is a FULL fine-tuned backbone (no LoRA); loading all parameters
+[clip] full fine-tune | ALL 149,617,664 params trainable (149.62 M) | ⚠  use lr ≤ 5e-5 to avoid forgetting
+[clip] loading FULL fine-tuned backbone (301 tensor(s)) -- LoRA not injected
+[clip] resumed 301 tensor(s) from /home/tiendoit/Project/PersonIdentity/orp-benchmark/../Dataset/Result/260915/isatmp_D_cuhk_author_sdm/0928_lora_ckpt.pt
+17:43:31 [encode] gallery (1029, 512), queries (100, 512) in 5.9s
+nomad_vis010_040 [D] R@1=24.00 mAP=13.65 mINP=3.40 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/D/nomad/nomad_vis010_040/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model D --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis050_060.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/D/nomad/nomad_vis050_060 --tta none --force --save-features --gpu 0
+17:43:35 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+17:43:37 [eval] 0928_lora_ckpt.pt is a FULL fine-tuned backbone (no LoRA); loading all parameters
+[clip] full fine-tune | ALL 149,617,664 params trainable (149.62 M) | ⚠  use lr ≤ 5e-5 to avoid forgetting
+[clip] loading FULL fine-tuned backbone (301 tensor(s)) -- LoRA not injected
+[clip] resumed 301 tensor(s) from /home/tiendoit/Project/PersonIdentity/orp-benchmark/../Dataset/Result/260915/isatmp_D_cuhk_author_sdm/0928_lora_ckpt.pt
+17:43:43 [encode] gallery (1029, 512), queries (100, 512) in 5.9s
+nomad_vis050_060 [D] R@1=39.00 mAP=22.23 mINP=5.72 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/D/nomad/nomad_vis050_060/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model D --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis070_080.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/D/nomad/nomad_vis070_080 --tta none --force --save-features --gpu 0
+17:43:46 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+17:43:48 [eval] 0928_lora_ckpt.pt is a FULL fine-tuned backbone (no LoRA); loading all parameters
+[clip] full fine-tune | ALL 149,617,664 params trainable (149.62 M) | ⚠  use lr ≤ 5e-5 to avoid forgetting
+[clip] loading FULL fine-tuned backbone (301 tensor(s)) -- LoRA not injected
+[clip] resumed 301 tensor(s) from /home/tiendoit/Project/PersonIdentity/orp-benchmark/../Dataset/Result/260915/isatmp_D_cuhk_author_sdm/0928_lora_ckpt.pt
+17:43:54 [encode] gallery (1029, 512), queries (100, 512) in 5.9s
+17:43:54 [metrics] 1/100 query/queries have no gallery match and were excluded
+nomad_vis070_080 [D] R@1=54.55 mAP=33.75 mINP=8.42 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/D/nomad/nomad_vis070_080/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model D --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis090_100.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/D/nomad/nomad_vis090_100 --tta none --force --save-features --gpu 0
+17:43:58 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+17:44:00 [eval] 0928_lora_ckpt.pt is a FULL fine-tuned backbone (no LoRA); loading all parameters
+[clip] full fine-tune | ALL 149,617,664 params trainable (149.62 M) | ⚠  use lr ≤ 5e-5 to avoid forgetting
+[clip] loading FULL fine-tuned backbone (301 tensor(s)) -- LoRA not injected
+[clip] resumed 301 tensor(s) from /home/tiendoit/Project/PersonIdentity/orp-benchmark/../Dataset/Result/260915/isatmp_D_cuhk_author_sdm/0928_lora_ckpt.pt
+17:44:06 [encode] gallery (1029, 512), queries (100, 512) in 6.0s
+17:44:06 [metrics] 4/100 query/queries have no gallery match and were excluded
+nomad_vis090_100 [D] R@1=47.92 mAP=35.89 mINP=14.30 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/D/nomad/nomad_vis090_100/metrics.json
+[log] saved: /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/174318_run_v2_nomad_D.log
+[log] logs/2026-12-28/174407_run_v2_nomad_D.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model D --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis010_040.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/D+flip/nomad/nomad_vis010_040 --tta flip --force --gpu 0
+17:44:09 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+17:44:11 [eval] 0928_lora_ckpt.pt is a FULL fine-tuned backbone (no LoRA); loading all parameters
+[clip] full fine-tune | ALL 149,617,664 params trainable (149.62 M) | ⚠  use lr ≤ 5e-5 to avoid forgetting
+[clip] loading FULL fine-tuned backbone (301 tensor(s)) -- LoRA not injected
+[clip] resumed 301 tensor(s) from /home/tiendoit/Project/PersonIdentity/orp-benchmark/../Dataset/Result/260915/isatmp_D_cuhk_author_sdm/0928_lora_ckpt.pt
+17:44:28 [encode] gallery (1029, 512), queries (100, 512) in 16.7s
+nomad_vis010_040 [D+flip] R@1=27.00 mAP=14.29 mINP=3.45 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/D+flip/nomad/nomad_vis010_040/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model D --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis050_060.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/D+flip/nomad/nomad_vis050_060 --tta flip --force --gpu 0
+17:44:32 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+17:44:33 [eval] 0928_lora_ckpt.pt is a FULL fine-tuned backbone (no LoRA); loading all parameters
+[clip] full fine-tune | ALL 149,617,664 params trainable (149.62 M) | ⚠  use lr ≤ 5e-5 to avoid forgetting
+[clip] loading FULL fine-tuned backbone (301 tensor(s)) -- LoRA not injected
+[clip] resumed 301 tensor(s) from /home/tiendoit/Project/PersonIdentity/orp-benchmark/../Dataset/Result/260915/isatmp_D_cuhk_author_sdm/0928_lora_ckpt.pt
+17:44:53 [encode] gallery (1029, 512), queries (100, 512) in 19.4s
+nomad_vis050_060 [D+flip] R@1=42.00 mAP=22.71 mINP=5.69 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/D+flip/nomad/nomad_vis050_060/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model D --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis070_080.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/D+flip/nomad/nomad_vis070_080 --tta flip --force --gpu 0
+17:44:56 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+17:44:58 [eval] 0928_lora_ckpt.pt is a FULL fine-tuned backbone (no LoRA); loading all parameters
+[clip] full fine-tune | ALL 149,617,664 params trainable (149.62 M) | ⚠  use lr ≤ 5e-5 to avoid forgetting
+[clip] loading FULL fine-tuned backbone (301 tensor(s)) -- LoRA not injected
+[clip] resumed 301 tensor(s) from /home/tiendoit/Project/PersonIdentity/orp-benchmark/../Dataset/Result/260915/isatmp_D_cuhk_author_sdm/0928_lora_ckpt.pt
+17:45:20 [encode] gallery (1029, 512), queries (100, 512) in 21.7s
+17:45:20 [metrics] 1/100 query/queries have no gallery match and were excluded
+nomad_vis070_080 [D+flip] R@1=52.53 mAP=34.04 mINP=8.34 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/D+flip/nomad/nomad_vis070_080/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model D --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis090_100.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/D+flip/nomad/nomad_vis090_100 --tta flip --force --gpu 0
+17:45:24 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+17:45:25 [eval] 0928_lora_ckpt.pt is a FULL fine-tuned backbone (no LoRA); loading all parameters
+[clip] full fine-tune | ALL 149,617,664 params trainable (149.62 M) | ⚠  use lr ≤ 5e-5 to avoid forgetting
+[clip] loading FULL fine-tuned backbone (301 tensor(s)) -- LoRA not injected
+[clip] resumed 301 tensor(s) from /home/tiendoit/Project/PersonIdentity/orp-benchmark/../Dataset/Result/260915/isatmp_D_cuhk_author_sdm/0928_lora_ckpt.pt
+17:45:49 [encode] gallery (1029, 512), queries (100, 512) in 23.1s
+17:45:49 [metrics] 4/100 query/queries have no gallery match and were excluded
+nomad_vis090_100 [D+flip] R@1=48.96 mAP=36.40 mINP=14.21 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/D+flip/nomad/nomad_vis090_100/metrics.json
+[log] saved: /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/174407_run_v2_nomad_D.log
+[log] logs/2026-12-28/174550_run_v2_score_D.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model D --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/cuhk_ogor_l00_one_per_id.json --bench-key cuhk --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/D+flip/cuhk/oof_ogor_l00_one_per_id --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/D --gpu 0 --save-features
+17:45:52 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+17:45:54 [eval] 0928_lora_ckpt.pt is a FULL fine-tuned backbone (no LoRA); loading all parameters
+[clip] full fine-tune | ALL 149,617,664 params trainable (149.62 M) | ⚠  use lr ≤ 5e-5 to avoid forgetting
+[clip] loading FULL fine-tuned backbone (301 tensor(s)) -- LoRA not injected
+[clip] resumed 301 tensor(s) from /home/tiendoit/Project/PersonIdentity/orp-benchmark/../Dataset/Result/260915/isatmp_D_cuhk_author_sdm/0928_lora_ckpt.pt
+17:46:49 [encode] gallery (3074, 512), queries (6156, 512) in 54.2s
+cuhk_ogor_l00_one_per_id [D+flip] R@1=64.91 mAP=55.39 mINP=35.03 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/D+flip/cuhk/oof_ogor_l00_one_per_id/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model D --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/icfg_ogor_l00_one_per_id.json --bench-key icfg --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/D+flip/icfg/oof_ogor_l00_one_per_id --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/D --gpu 0 --save-features
+17:46:54 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+17:46:56 [eval] 0928_lora_ckpt.pt is a FULL fine-tuned backbone (no LoRA); loading all parameters
+[clip] full fine-tune | ALL 149,617,664 params trainable (149.62 M) | ⚠  use lr ≤ 5e-5 to avoid forgetting
+[clip] loading FULL fine-tuned backbone (301 tensor(s)) -- LoRA not injected
+[clip] resumed 301 tensor(s) from /home/tiendoit/Project/PersonIdentity/orp-benchmark/../Dataset/Result/260915/isatmp_D_cuhk_author_sdm/0928_lora_ckpt.pt
+17:53:54 [encode] gallery (19848, 512), queries (19848, 512) in 417.9s
+icfg_ogor_l00_one_per_id [D+flip] R@1=37.10 mAP=19.06 mINP=1.64 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/D+flip/icfg/oof_ogor_l00_one_per_id/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model D --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/rstp_ogor_l00_one_per_id.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/D+flip/rstp/oof_ogor_l00_one_per_id --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/D --gpu 0 --save-features
+17:54:28 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+17:54:30 [eval] 0928_lora_ckpt.pt is a FULL fine-tuned backbone (no LoRA); loading all parameters
+[clip] full fine-tune | ALL 149,617,664 params trainable (149.62 M) | ⚠  use lr ≤ 5e-5 to avoid forgetting
+[clip] loading FULL fine-tuned backbone (301 tensor(s)) -- LoRA not injected
+[clip] resumed 301 tensor(s) from /home/tiendoit/Project/PersonIdentity/orp-benchmark/../Dataset/Result/260915/isatmp_D_cuhk_author_sdm/0928_lora_ckpt.pt
+17:55:01 [encode] gallery (1000, 512), queries (2000, 512) in 31.0s
+rstp_ogor_l00_one_per_id [D+flip] R@1=45.65 mAP=33.61 mINP=13.15 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/D+flip/rstp/oof_ogor_l00_one_per_id/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model D --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/rstp_ogor_l25.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/D+flip/rstp/oof_ogor_l25 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/D --gpu 0 --save-features
+17:55:05 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+17:55:06 [eval] 0928_lora_ckpt.pt is a FULL fine-tuned backbone (no LoRA); loading all parameters
+[clip] full fine-tune | ALL 149,617,664 params trainable (149.62 M) | ⚠  use lr ≤ 5e-5 to avoid forgetting
+[clip] loading FULL fine-tuned backbone (301 tensor(s)) -- LoRA not injected
+[clip] resumed 301 tensor(s) from /home/tiendoit/Project/PersonIdentity/orp-benchmark/../Dataset/Result/260915/isatmp_D_cuhk_author_sdm/0928_lora_ckpt.pt
+17:55:58 [encode] gallery (1000, 512), queries (2000, 512) in 51.2s
+rstp_ogor_l25 [D+flip] R@1=39.55 mAP=28.41 mINP=9.24 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/D+flip/rstp/oof_ogor_l25/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model D --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/rstp_ogor_l50.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/D+flip/rstp/oof_ogor_l50 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/D --gpu 0 --save-features
+17:56:02 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+17:56:03 [eval] 0928_lora_ckpt.pt is a FULL fine-tuned backbone (no LoRA); loading all parameters
+[clip] full fine-tune | ALL 149,617,664 params trainable (149.62 M) | ⚠  use lr ≤ 5e-5 to avoid forgetting
+[clip] loading FULL fine-tuned backbone (301 tensor(s)) -- LoRA not injected
+[clip] resumed 301 tensor(s) from /home/tiendoit/Project/PersonIdentity/orp-benchmark/../Dataset/Result/260915/isatmp_D_cuhk_author_sdm/0928_lora_ckpt.pt
+17:56:54 [encode] gallery (1000, 512), queries (2000, 512) in 50.5s
+rstp_ogor_l50 [D+flip] R@1=33.00 mAP=22.59 mINP=5.78 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/D+flip/rstp/oof_ogor_l50/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model D --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/rstp_ogor_l70.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/D+flip/rstp/oof_ogor_l70 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/D --gpu 0 --save-features
+17:56:58 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+17:57:00 [eval] 0928_lora_ckpt.pt is a FULL fine-tuned backbone (no LoRA); loading all parameters
+[clip] full fine-tune | ALL 149,617,664 params trainable (149.62 M) | ⚠  use lr ≤ 5e-5 to avoid forgetting
+[clip] loading FULL fine-tuned backbone (301 tensor(s)) -- LoRA not injected
+[clip] resumed 301 tensor(s) from /home/tiendoit/Project/PersonIdentity/orp-benchmark/../Dataset/Result/260915/isatmp_D_cuhk_author_sdm/0928_lora_ckpt.pt
+17:57:50 [encode] gallery (1000, 512), queries (2000, 512) in 49.6s
+rstp_ogor_l70 [D+flip] R@1=30.10 mAP=19.89 mINP=4.06 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/D+flip/rstp/oof_ogor_l70/metrics.json
+[log] saved: /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/174550_run_v2_score_D.log
+[log] logs/2026-12-28/175751_run_v2_nomad_irra_published.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model irra_published --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis010_040.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published/nomad/nomad_vis010_040 --tta none --force --save-features --gpu 0
+17:57:54 [irra] configs.yaml missing from CUHK_PEDES; using IRRA defaults for: embed_dim
+Training Model with ['sdm', 'id', 'mlm'] tasks
+17:57:56 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+17:57:58 [irra] best.pth | img_size=(384, 128) stride=16 num_classes=11003 | cuda
+17:58:01 [encode] gallery (1029, 512), queries (100, 512) in 2.7s
+nomad_vis010_040 [irra_published] R@1=31.00 mAP=14.53 mINP=3.27 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published/nomad/nomad_vis010_040/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model irra_published --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis050_060.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published/nomad/nomad_vis050_060 --tta none --force --save-features --gpu 0
+17:58:05 [irra] configs.yaml missing from CUHK_PEDES; using IRRA defaults for: embed_dim
+Training Model with ['sdm', 'id', 'mlm'] tasks
+17:58:07 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+17:58:09 [irra] best.pth | img_size=(384, 128) stride=16 num_classes=11003 | cuda
+17:58:11 [encode] gallery (1029, 512), queries (100, 512) in 2.7s
+nomad_vis050_060 [irra_published] R@1=37.00 mAP=22.18 mINP=5.81 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published/nomad/nomad_vis050_060/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model irra_published --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis070_080.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published/nomad/nomad_vis070_080 --tta none --force --save-features --gpu 0
+17:58:15 [irra] configs.yaml missing from CUHK_PEDES; using IRRA defaults for: embed_dim
+Training Model with ['sdm', 'id', 'mlm'] tasks
+17:58:17 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+17:58:19 [irra] best.pth | img_size=(384, 128) stride=16 num_classes=11003 | cuda
+17:58:22 [encode] gallery (1029, 512), queries (100, 512) in 2.7s
+17:58:22 [metrics] 1/100 query/queries have no gallery match and were excluded
+nomad_vis070_080 [irra_published] R@1=57.58 mAP=35.61 mINP=9.35 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published/nomad/nomad_vis070_080/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model irra_published --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis090_100.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published/nomad/nomad_vis090_100 --tta none --force --save-features --gpu 0
+17:58:25 [irra] configs.yaml missing from CUHK_PEDES; using IRRA defaults for: embed_dim
+Training Model with ['sdm', 'id', 'mlm'] tasks
+17:58:27 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+17:58:29 [irra] best.pth | img_size=(384, 128) stride=16 num_classes=11003 | cuda
+17:58:32 [encode] gallery (1029, 512), queries (100, 512) in 2.7s
+17:58:32 [metrics] 4/100 query/queries have no gallery match and were excluded
+nomad_vis090_100 [irra_published] R@1=52.08 mAP=40.66 mINP=14.15 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published/nomad/nomad_vis090_100/metrics.json
+[log] saved: /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/175751_run_v2_nomad_irra_published.log
+[log] logs/2026-12-28/175833_run_v2_nomad_irra_published.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model irra_published --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis010_040.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published+flip/nomad/nomad_vis010_040 --tta flip --force --gpu 0
+17:58:35 [irra] configs.yaml missing from CUHK_PEDES; using IRRA defaults for: embed_dim
+Training Model with ['sdm', 'id', 'mlm'] tasks
+17:58:37 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+17:58:39 [irra] best.pth | img_size=(384, 128) stride=16 num_classes=11003 | cuda
+17:58:45 [encode] gallery (1029, 512), queries (100, 512) in 5.5s
+nomad_vis010_040 [irra_published+flip] R@1=30.00 mAP=14.80 mINP=3.41 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published+flip/nomad/nomad_vis010_040/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model irra_published --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis050_060.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published+flip/nomad/nomad_vis050_060 --tta flip --force --gpu 0
+17:58:48 [irra] configs.yaml missing from CUHK_PEDES; using IRRA defaults for: embed_dim
+Training Model with ['sdm', 'id', 'mlm'] tasks
+17:58:50 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+17:58:52 [irra] best.pth | img_size=(384, 128) stride=16 num_classes=11003 | cuda
+17:58:58 [encode] gallery (1029, 512), queries (100, 512) in 5.9s
+nomad_vis050_060 [irra_published+flip] R@1=40.00 mAP=22.65 mINP=5.59 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published+flip/nomad/nomad_vis050_060/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model irra_published --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis070_080.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published+flip/nomad/nomad_vis070_080 --tta flip --force --gpu 0
+17:59:01 [irra] configs.yaml missing from CUHK_PEDES; using IRRA defaults for: embed_dim
+Training Model with ['sdm', 'id', 'mlm'] tasks
+17:59:03 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+17:59:05 [irra] best.pth | img_size=(384, 128) stride=16 num_classes=11003 | cuda
+17:59:11 [encode] gallery (1029, 512), queries (100, 512) in 6.1s
+17:59:11 [metrics] 1/100 query/queries have no gallery match and were excluded
+nomad_vis070_080 [irra_published+flip] R@1=56.57 mAP=36.74 mINP=9.87 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published+flip/nomad/nomad_vis070_080/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model irra_published --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis090_100.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published+flip/nomad/nomad_vis090_100 --tta flip --force --gpu 0
+17:59:15 [irra] configs.yaml missing from CUHK_PEDES; using IRRA defaults for: embed_dim
+Training Model with ['sdm', 'id', 'mlm'] tasks
+17:59:17 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+17:59:19 [irra] best.pth | img_size=(384, 128) stride=16 num_classes=11003 | cuda
+17:59:25 [encode] gallery (1029, 512), queries (100, 512) in 6.4s
+17:59:25 [metrics] 4/100 query/queries have no gallery match and were excluded
+nomad_vis090_100 [irra_published+flip] R@1=51.04 mAP=40.63 mINP=14.34 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published+flip/nomad/nomad_vis090_100/metrics.json
+[log] saved: /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/175833_run_v2_nomad_irra_published.log
+[log] logs/2026-12-28/175926_run_v2_score_irra_published.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model irra_published --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/cuhk_ogor_l00_one_per_id.json --bench-key cuhk --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published+flip/cuhk/oof_ogor_l00_one_per_id --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/irra_published --gpu 0 --save-features
+17:59:28 [irra] configs.yaml missing from CUHK_PEDES; using IRRA defaults for: embed_dim
+Training Model with ['sdm', 'id', 'mlm'] tasks
+17:59:30 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+17:59:33 [irra] best.pth | img_size=(384, 128) stride=16 num_classes=11003 | cuda
+17:59:51 [encode] gallery (3074, 512), queries (6156, 512) in 18.3s
+cuhk_ogor_l00_one_per_id [irra_published+flip] R@1=70.58 mAP=61.08 mINP=40.96 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published+flip/cuhk/oof_ogor_l00_one_per_id/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model irra_published --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/icfg_ogor_l00_one_per_id.json --bench-key icfg --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published+flip/icfg/oof_ogor_l00_one_per_id --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/irra_published --gpu 0 --save-features
+17:59:56 [irra] configs.yaml missing from ICFG-PEDES; using IRRA defaults for: embed_dim
+Training Model with ['sdm', 'id', 'mlm'] tasks
+17:59:58 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+18:00:00 [irra] best.pth | img_size=(384, 128) stride=16 num_classes=3102 | cuda
+18:02:22 [encode] gallery (19848, 512), queries (19848, 512) in 142.1s
+icfg_ogor_l00_one_per_id [irra_published@icfg+flip] R@1=63.33 mAP=37.79 mINP=7.17 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published+flip/icfg/oof_ogor_l00_one_per_id/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model irra_published --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/rstp_ogor_l00_one_per_id.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published+flip/rstp/oof_ogor_l00_one_per_id --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/irra_published --gpu 0 --save-features
+18:02:56 [irra] configs.yaml missing from RSTPReid; using IRRA defaults for: embed_dim
+Training Model with ['sdm', 'id', 'mlm'] tasks
+18:02:58 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+18:03:00 [irra] best.pth | img_size=(384, 128) stride=16 num_classes=3701 | cuda
+18:03:10 [encode] gallery (1000, 512), queries (2000, 512) in 10.0s
+rstp_ogor_l00_one_per_id [irra_published@rstp+flip] R@1=56.90 mAP=45.35 mINP=23.52 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published+flip/rstp/oof_ogor_l00_one_per_id/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model irra_published --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/rstp_ogor_l25.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published+flip/rstp/oof_ogor_l25 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/irra_published --gpu 0 --save-features
+18:03:14 [irra] configs.yaml missing from RSTPReid; using IRRA defaults for: embed_dim
+Training Model with ['sdm', 'id', 'mlm'] tasks
+18:03:16 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+18:03:18 [irra] best.pth | img_size=(384, 128) stride=16 num_classes=3701 | cuda
+18:03:28 [encode] gallery (1000, 512), queries (2000, 512) in 9.7s
+rstp_ogor_l25 [irra_published@rstp+flip] R@1=51.15 mAP=39.68 mINP=18.62 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published+flip/rstp/oof_ogor_l25/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model irra_published --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/rstp_ogor_l50.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published+flip/rstp/oof_ogor_l50 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/irra_published --gpu 0 --save-features
+18:03:32 [irra] configs.yaml missing from RSTPReid; using IRRA defaults for: embed_dim
+Training Model with ['sdm', 'id', 'mlm'] tasks
+18:03:33 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+18:03:36 [irra] best.pth | img_size=(384, 128) stride=16 num_classes=3701 | cuda
+18:03:45 [encode] gallery (1000, 512), queries (2000, 512) in 9.8s
+rstp_ogor_l50 [irra_published@rstp+flip] R@1=43.80 mAP=32.90 mINP=12.23 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published+flip/rstp/oof_ogor_l50/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model irra_published --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/rstp_ogor_l70.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published+flip/rstp/oof_ogor_l70 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/irra_published --gpu 0 --save-features
+18:03:49 [irra] configs.yaml missing from RSTPReid; using IRRA defaults for: embed_dim
+Training Model with ['sdm', 'id', 'mlm'] tasks
+18:03:51 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+18:03:53 [irra] best.pth | img_size=(384, 128) stride=16 num_classes=3701 | cuda
+18:04:03 [encode] gallery (1000, 512), queries (2000, 512) in 9.8s
+rstp_ogor_l70 [irra_published@rstp+flip] R@1=42.60 mAP=29.06 mINP=8.26 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published+flip/rstp/oof_ogor_l70/metrics.json
+[log] saved: /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/175926_run_v2_score_irra_published.log
+[log] logs/2026-12-28/180404_run_v2_nomad_rde.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis010_040.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/nomad/nomad_vis010_040 --tta none --force --save-features --gpu 0
+18:04:07 [irra] configs.yaml missing from 20240316_232359_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+18:04:16 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+18:04:17 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+18:04:23 [encode] gallery (1029, 1536), queries (100, 1536) in 4.1s
+nomad_vis010_040 [rde] R@1=32.00 mAP=14.77 mINP=3.05 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/nomad/nomad_vis010_040/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis050_060.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/nomad/nomad_vis050_060 --tta none --force --save-features --gpu 0
+18:04:27 [irra] configs.yaml missing from 20240316_232359_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+18:04:27 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+18:04:28 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+18:04:34 [encode] gallery (1029, 1536), queries (100, 1536) in 4.1s
+nomad_vis050_060 [rde] R@1=45.00 mAP=24.20 mINP=5.10 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/nomad/nomad_vis050_060/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis070_080.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/nomad/nomad_vis070_080 --tta none --force --save-features --gpu 0
+18:04:38 [irra] configs.yaml missing from 20240316_232359_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+18:04:39 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+18:04:40 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+18:04:46 [encode] gallery (1029, 1536), queries (100, 1536) in 4.1s
+18:04:46 [metrics] 1/100 query/queries have no gallery match and were excluded
+nomad_vis070_080 [rde] R@1=56.57 mAP=36.08 mINP=8.72 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/nomad/nomad_vis070_080/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis090_100.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/nomad/nomad_vis090_100 --tta none --force --save-features --gpu 0
+18:04:49 [irra] configs.yaml missing from 20240316_232359_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+18:04:50 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+18:04:51 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+18:04:57 [encode] gallery (1029, 1536), queries (100, 1536) in 4.2s
+18:04:57 [metrics] 4/100 query/queries have no gallery match and were excluded
+nomad_vis090_100 [rde] R@1=55.21 mAP=40.79 mINP=16.52 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde/nomad/nomad_vis090_100/metrics.json
+[log] saved: /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/180404_run_v2_nomad_rde.log
+[log] logs/2026-12-28/180459_run_v2_nomad_rde.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis010_040.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/nomad/nomad_vis010_040 --tta flip --force --gpu 0
+18:05:01 [irra] configs.yaml missing from 20240316_232359_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+18:05:02 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+18:05:03 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+18:05:13 [encode] gallery (1029, 1536), queries (100, 1536) in 8.1s
+nomad_vis010_040 [rde+flip] R@1=30.00 mAP=14.91 mINP=3.24 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/nomad/nomad_vis010_040/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis050_060.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/nomad/nomad_vis050_060 --tta flip --force --gpu 0
+18:05:16 [irra] configs.yaml missing from 20240316_232359_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+18:05:17 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+18:05:18 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+18:05:28 [encode] gallery (1029, 1536), queries (100, 1536) in 8.5s
+nomad_vis050_060 [rde+flip] R@1=45.00 mAP=24.41 mINP=5.07 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/nomad/nomad_vis050_060/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis070_080.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/nomad/nomad_vis070_080 --tta flip --force --gpu 0
+18:05:32 [irra] configs.yaml missing from 20240316_232359_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+18:05:32 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+18:05:34 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+18:05:44 [encode] gallery (1029, 1536), queries (100, 1536) in 8.7s
+18:05:44 [metrics] 1/100 query/queries have no gallery match and were excluded
+nomad_vis070_080 [rde+flip] R@1=58.59 mAP=36.61 mINP=8.96 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/nomad/nomad_vis070_080/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis090_100.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/nomad/nomad_vis090_100 --tta flip --force --gpu 0
+18:05:47 [irra] configs.yaml missing from 20240316_232359_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+18:05:48 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+18:05:49 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+18:06:00 [encode] gallery (1029, 1536), queries (100, 1536) in 8.9s
+18:06:00 [metrics] 4/100 query/queries have no gallery match and were excluded
+nomad_vis090_100 [rde+flip] R@1=56.25 mAP=41.68 mINP=17.45 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/nomad/nomad_vis090_100/metrics.json
+[log] saved: /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/180459_run_v2_nomad_rde.log
+[log] logs/2026-12-28/180601_run_v2_score_rde.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/cuhk_ogor_l00_one_per_id.json --bench-key cuhk --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/cuhk/oof_ogor_l00_one_per_id --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+18:06:03 [irra] configs.yaml missing from 20240316_232359_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+18:06:04 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+18:06:05 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+18:06:34 [encode] gallery (3074, 1536), queries (6156, 1536) in 27.5s
+cuhk_ogor_l00_one_per_id [rde+flip] R@1=73.44 mAP=62.90 mINP=42.65 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/cuhk/oof_ogor_l00_one_per_id/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/icfg_ogor_l00_one_per_id.json --bench-key icfg --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/icfg/oof_ogor_l00_one_per_id --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+18:06:41 [irra] configs.yaml missing from 20240318_203025_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+18:06:50 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+18:06:51 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+18:10:07 [encode] gallery (19848, 1536), queries (19848, 1536) in 194.3s
+icfg_ogor_l00_one_per_id [rde@icfg+flip] R@1=67.37 mAP=39.73 mINP=7.13 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/icfg/oof_ogor_l00_one_per_id/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/rstp_ogor_l00_one_per_id.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/oof_ogor_l00_one_per_id --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+18:10:47 [irra] configs.yaml missing from 20240316_232415_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+18:10:56 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+18:10:57 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+18:11:12 [encode] gallery (1000, 1536), queries (2000, 1536) in 12.6s
+rstp_ogor_l00_one_per_id [rde@rstp+flip] R@1=62.15 mAP=48.91 mINP=25.93 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/oof_ogor_l00_one_per_id/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/rstp_ogor_l25.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/oof_ogor_l25 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+18:11:16 [irra] configs.yaml missing from 20240316_232415_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+18:11:16 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+18:11:17 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+18:11:32 [encode] gallery (1000, 1536), queries (2000, 1536) in 12.7s
+rstp_ogor_l25 [rde@rstp+flip] R@1=58.20 mAP=44.26 mINP=21.11 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/oof_ogor_l25/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/rstp_ogor_l50.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/oof_ogor_l50 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+18:11:36 [irra] configs.yaml missing from 20240316_232415_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+18:11:37 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+18:11:38 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+18:11:52 [encode] gallery (1000, 1536), queries (2000, 1536) in 12.6s
+rstp_ogor_l50 [rde@rstp+flip] R@1=51.75 mAP=37.48 mINP=13.82 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/oof_ogor_l50/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/rstp_ogor_l70.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/oof_ogor_l70 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/rde --gpu 0 --save-features
+18:11:56 [irra] configs.yaml missing from 20240316_232415_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+18:11:57 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+18:11:58 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+18:12:12 [encode] gallery (1000, 1536), queries (2000, 1536) in 12.5s
+rstp_ogor_l70 [rde@rstp+flip] R@1=50.30 mAP=33.15 mINP=9.96 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/rstp/oof_ogor_l70/metrics.json
+[log] saved: /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/180601_run_v2_score_rde.log
+[log] logs/2026-12-28/181214_run_v2_nomad_tbps_clip.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model tbps_clip --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis010_040.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip/nomad/nomad_vis010_040 --tta none --force --save-features --gpu 0
+18:12:15 [tbps] nltk or its corpora unavailable; stubbed (EDA is training-only)
+18:12:31 [load] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/cuhk/full/ViT-B-16.pth needs a full unpickle (Weights only load failed. This file can still be loaded, to do so you have two options, [1mdo those steps only if you t); loading with weights_only=False
+18:12:33 [tbps] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/cuhk/full/ViT-B-16.pth, input [224, 224], 11003 classes
+18:12:37 [encode] gallery (1029, 512), queries (100, 512) in 4.5s
+nomad_vis010_040 [tbps_clip] R@1=23.00 mAP=12.14 mINP=3.14 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip/nomad/nomad_vis010_040/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model tbps_clip --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis050_060.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip/nomad/nomad_vis050_060 --tta none --force --save-features --gpu 0
+18:12:40 [tbps] nltk or its corpora unavailable; stubbed (EDA is training-only)
+18:12:43 [load] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/cuhk/full/ViT-B-16.pth needs a full unpickle (Weights only load failed. This file can still be loaded, to do so you have two options, [1mdo those steps only if you t); loading with weights_only=False
+18:12:45 [tbps] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/cuhk/full/ViT-B-16.pth, input [224, 224], 11003 classes
+18:12:49 [encode] gallery (1029, 512), queries (100, 512) in 4.5s
+nomad_vis050_060 [tbps_clip] R@1=36.00 mAP=19.45 mINP=3.58 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip/nomad/nomad_vis050_060/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model tbps_clip --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis070_080.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip/nomad/nomad_vis070_080 --tta none --force --save-features --gpu 0
+18:12:52 [tbps] nltk or its corpora unavailable; stubbed (EDA is training-only)
+18:12:55 [load] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/cuhk/full/ViT-B-16.pth needs a full unpickle (Weights only load failed. This file can still be loaded, to do so you have two options, [1mdo those steps only if you t); loading with weights_only=False
+18:12:57 [tbps] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/cuhk/full/ViT-B-16.pth, input [224, 224], 11003 classes
+18:13:02 [encode] gallery (1029, 512), queries (100, 512) in 4.6s
+18:13:02 [metrics] 1/100 query/queries have no gallery match and were excluded
+nomad_vis070_080 [tbps_clip] R@1=44.44 mAP=28.16 mINP=4.40 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip/nomad/nomad_vis070_080/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model tbps_clip --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis090_100.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip/nomad/nomad_vis090_100 --tta none --force --save-features --gpu 0
+18:13:04 [tbps] nltk or its corpora unavailable; stubbed (EDA is training-only)
+18:13:07 [load] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/cuhk/full/ViT-B-16.pth needs a full unpickle (Weights only load failed. This file can still be loaded, to do so you have two options, [1mdo those steps only if you t); loading with weights_only=False
+18:13:09 [tbps] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/cuhk/full/ViT-B-16.pth, input [224, 224], 11003 classes
+18:13:14 [encode] gallery (1029, 512), queries (100, 512) in 4.7s
+18:13:14 [metrics] 4/100 query/queries have no gallery match and were excluded
+nomad_vis090_100 [tbps_clip] R@1=48.96 mAP=31.58 mINP=9.05 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip/nomad/nomad_vis090_100/metrics.json
+[log] saved: /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/181214_run_v2_nomad_tbps_clip.log
+[log] logs/2026-12-28/181315_run_v2_nomad_tbps_clip.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model tbps_clip --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis010_040.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip+flip/nomad/nomad_vis010_040 --tta flip --force --gpu 0
+18:13:16 [tbps] nltk or its corpora unavailable; stubbed (EDA is training-only)
+18:13:19 [load] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/cuhk/full/ViT-B-16.pth needs a full unpickle (Weights only load failed. This file can still be loaded, to do so you have two options, [1mdo those steps only if you t); loading with weights_only=False
+18:13:21 [tbps] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/cuhk/full/ViT-B-16.pth, input [224, 224], 11003 classes
+18:13:31 [encode] gallery (1029, 512), queries (100, 512) in 9.3s
+nomad_vis010_040 [tbps_clip+flip] R@1=23.00 mAP=12.56 mINP=3.14 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip+flip/nomad/nomad_vis010_040/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model tbps_clip --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis050_060.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip+flip/nomad/nomad_vis050_060 --tta flip --force --gpu 0
+18:13:33 [tbps] nltk or its corpora unavailable; stubbed (EDA is training-only)
+18:13:36 [load] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/cuhk/full/ViT-B-16.pth needs a full unpickle (Weights only load failed. This file can still be loaded, to do so you have two options, [1mdo those steps only if you t); loading with weights_only=False
+18:13:38 [tbps] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/cuhk/full/ViT-B-16.pth, input [224, 224], 11003 classes
+18:13:48 [encode] gallery (1029, 512), queries (100, 512) in 9.7s
+nomad_vis050_060 [tbps_clip+flip] R@1=33.00 mAP=19.11 mINP=3.38 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip+flip/nomad/nomad_vis050_060/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model tbps_clip --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis070_080.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip+flip/nomad/nomad_vis070_080 --tta flip --force --gpu 0
+18:13:50 [tbps] nltk or its corpora unavailable; stubbed (EDA is training-only)
+18:13:53 [load] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/cuhk/full/ViT-B-16.pth needs a full unpickle (Weights only load failed. This file can still be loaded, to do so you have two options, [1mdo those steps only if you t); loading with weights_only=False
+18:13:55 [tbps] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/cuhk/full/ViT-B-16.pth, input [224, 224], 11003 classes
+18:14:05 [encode] gallery (1029, 512), queries (100, 512) in 9.9s
+18:14:05 [metrics] 1/100 query/queries have no gallery match and were excluded
+nomad_vis070_080 [tbps_clip+flip] R@1=48.48 mAP=28.30 mINP=4.55 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip+flip/nomad/nomad_vis070_080/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model tbps_clip --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis090_100.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip+flip/nomad/nomad_vis090_100 --tta flip --force --gpu 0
+18:14:08 [tbps] nltk or its corpora unavailable; stubbed (EDA is training-only)
+18:14:10 [load] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/cuhk/full/ViT-B-16.pth needs a full unpickle (Weights only load failed. This file can still be loaded, to do so you have two options, [1mdo those steps only if you t); loading with weights_only=False
+18:14:13 [tbps] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/cuhk/full/ViT-B-16.pth, input [224, 224], 11003 classes
+18:14:23 [encode] gallery (1029, 512), queries (100, 512) in 10.2s
+18:14:23 [metrics] 4/100 query/queries have no gallery match and were excluded
+nomad_vis090_100 [tbps_clip+flip] R@1=48.96 mAP=32.03 mINP=9.57 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip+flip/nomad/nomad_vis090_100/metrics.json
+[log] saved: /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/181315_run_v2_nomad_tbps_clip.log
+[log] logs/2026-12-28/181424_run_v2_score_tbps_clip.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model tbps_clip --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/cuhk_ogor_l00_one_per_id.json --bench-key cuhk --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip+flip/cuhk/oof_ogor_l00_one_per_id --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/tbps_clip --gpu 0 --save-features
+18:14:25 [tbps] nltk or its corpora unavailable; stubbed (EDA is training-only)
+18:14:28 [load] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/cuhk/full/ViT-B-16.pth needs a full unpickle (Weights only load failed. This file can still be loaded, to do so you have two options, [1mdo those steps only if you t); loading with weights_only=False
+18:14:30 [tbps] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/cuhk/full/ViT-B-16.pth, input [224, 224], 11003 classes
+18:15:02 [encode] gallery (3074, 512), queries (6156, 512) in 31.6s
+cuhk_ogor_l00_one_per_id [tbps_clip+flip] R@1=70.76 mAP=60.42 mINP=39.83 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip+flip/cuhk/oof_ogor_l00_one_per_id/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model tbps_clip --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/icfg_ogor_l00_one_per_id.json --bench-key icfg --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip+flip/icfg/oof_ogor_l00_one_per_id --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/tbps_clip --gpu 0 --save-features
+18:15:06 [tbps] nltk or its corpora unavailable; stubbed (EDA is training-only)
+18:15:22 [load] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/icfg/full/ViT-B-16.pth needs a full unpickle (Weights only load failed. This file can still be loaded, to do so you have two options, [1mdo those steps only if you t); loading with weights_only=False
+18:15:24 [tbps] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/icfg/full/ViT-B-16.pth, input [224, 224], 11003 classes
+18:19:17 [encode] gallery (19848, 512), queries (19848, 512) in 233.0s
+icfg_ogor_l00_one_per_id [tbps_clip@icfg+flip] R@1=64.93 mAP=39.58 mINP=7.03 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip+flip/icfg/oof_ogor_l00_one_per_id/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model tbps_clip --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/rstp_ogor_l00_one_per_id.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip+flip/rstp/oof_ogor_l00_one_per_id --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/tbps_clip --gpu 0 --save-features
+18:19:50 [tbps] nltk or its corpora unavailable; stubbed (EDA is training-only)
+18:20:07 [load] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/rstp/full/ViT-B-16.pth needs a full unpickle (Weights only load failed. This file can still be loaded, to do so you have two options, [1mdo those steps only if you t); loading with weights_only=False
+18:20:09 [tbps] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/rstp/full/ViT-B-16.pth, input [224, 224], 11003 classes
+18:20:24 [encode] gallery (1000, 512), queries (2000, 512) in 14.8s
+rstp_ogor_l00_one_per_id [tbps_clip@rstp+flip] R@1=58.45 mAP=45.52 mINP=22.74 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip+flip/rstp/oof_ogor_l00_one_per_id/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model tbps_clip --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/rstp_ogor_l25.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip+flip/rstp/oof_ogor_l25 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/tbps_clip --gpu 0 --save-features
+18:20:27 [tbps] nltk or its corpora unavailable; stubbed (EDA is training-only)
+18:20:30 [load] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/rstp/full/ViT-B-16.pth needs a full unpickle (Weights only load failed. This file can still be loaded, to do so you have two options, [1mdo those steps only if you t); loading with weights_only=False
+18:20:32 [tbps] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/rstp/full/ViT-B-16.pth, input [224, 224], 11003 classes
+18:20:47 [encode] gallery (1000, 512), queries (2000, 512) in 14.7s
+rstp_ogor_l25 [tbps_clip@rstp+flip] R@1=53.25 mAP=39.83 mINP=17.93 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip+flip/rstp/oof_ogor_l25/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model tbps_clip --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/rstp_ogor_l50.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip+flip/rstp/oof_ogor_l50 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/tbps_clip --gpu 0 --save-features
+18:20:49 [tbps] nltk or its corpora unavailable; stubbed (EDA is training-only)
+18:20:52 [load] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/rstp/full/ViT-B-16.pth needs a full unpickle (Weights only load failed. This file can still be loaded, to do so you have two options, [1mdo those steps only if you t); loading with weights_only=False
+18:20:54 [tbps] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/rstp/full/ViT-B-16.pth, input [224, 224], 11003 classes
+18:21:09 [encode] gallery (1000, 512), queries (2000, 512) in 14.7s
+rstp_ogor_l50 [tbps_clip@rstp+flip] R@1=46.90 mAP=32.14 mINP=10.43 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip+flip/rstp/oof_ogor_l50/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model tbps_clip --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/rstp_ogor_l70.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip+flip/rstp/oof_ogor_l70 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/tbps_clip --gpu 0 --save-features
+18:21:12 [tbps] nltk or its corpora unavailable; stubbed (EDA is training-only)
+18:21:14 [load] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/rstp/full/ViT-B-16.pth needs a full unpickle (Weights only load failed. This file can still be loaded, to do so you have two options, [1mdo those steps only if you t); loading with weights_only=False
+18:21:17 [tbps] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/rstp/full/ViT-B-16.pth, input [224, 224], 11003 classes
+18:21:32 [encode] gallery (1000, 512), queries (2000, 512) in 14.8s
+rstp_ogor_l70 [tbps_clip@rstp+flip] R@1=42.80 mAP=27.60 mINP=6.86 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip+flip/rstp/oof_ogor_l70/metrics.json
+[log] saved: /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/181424_run_v2_score_tbps_clip.log
+[log] logs/2026-12-28/182133_run_v2_nomad_tbps_clip_simplified.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model tbps_clip_simplified --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis010_040.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip_simplified/nomad/nomad_vis010_040 --tta none --force --save-features --gpu 0
+18:21:34 [tbps] nltk or its corpora unavailable; stubbed (EDA is training-only)
+18:21:49 [load] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/cuhk/simplified/simplified-ViT-B-16.pth needs a full unpickle (Weights only load failed. This file can still be loaded, to do so you have two options, [1mdo those steps only if you t); loading with weights_only=False
+18:21:52 [tbps] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/cuhk/simplified/simplified-ViT-B-16.pth, input [224, 224], 11003 classes
+18:21:56 [encode] gallery (1029, 512), queries (100, 512) in 4.5s
+nomad_vis010_040 [tbps_clip_simplified] R@1=26.00 mAP=13.03 mINP=2.95 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip_simplified/nomad/nomad_vis010_040/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model tbps_clip_simplified --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis050_060.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip_simplified/nomad/nomad_vis050_060 --tta none --force --save-features --gpu 0
+18:21:59 [tbps] nltk or its corpora unavailable; stubbed (EDA is training-only)
+18:22:02 [load] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/cuhk/simplified/simplified-ViT-B-16.pth needs a full unpickle (Weights only load failed. This file can still be loaded, to do so you have two options, [1mdo those steps only if you t); loading with weights_only=False
+18:22:04 [tbps] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/cuhk/simplified/simplified-ViT-B-16.pth, input [224, 224], 11003 classes
+18:22:08 [encode] gallery (1029, 512), queries (100, 512) in 4.5s
+nomad_vis050_060 [tbps_clip_simplified] R@1=31.00 mAP=20.16 mINP=4.50 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip_simplified/nomad/nomad_vis050_060/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model tbps_clip_simplified --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis070_080.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip_simplified/nomad/nomad_vis070_080 --tta none --force --save-features --gpu 0
+18:22:11 [tbps] nltk or its corpora unavailable; stubbed (EDA is training-only)
+18:22:14 [load] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/cuhk/simplified/simplified-ViT-B-16.pth needs a full unpickle (Weights only load failed. This file can still be loaded, to do so you have two options, [1mdo those steps only if you t); loading with weights_only=False
+18:22:16 [tbps] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/cuhk/simplified/simplified-ViT-B-16.pth, input [224, 224], 11003 classes
+18:22:21 [encode] gallery (1029, 512), queries (100, 512) in 4.7s
+18:22:21 [metrics] 1/100 query/queries have no gallery match and were excluded
+nomad_vis070_080 [tbps_clip_simplified] R@1=47.47 mAP=30.17 mINP=7.55 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip_simplified/nomad/nomad_vis070_080/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model tbps_clip_simplified --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis090_100.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip_simplified/nomad/nomad_vis090_100 --tta none --force --save-features --gpu 0
+18:22:23 [tbps] nltk or its corpora unavailable; stubbed (EDA is training-only)
+18:22:26 [load] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/cuhk/simplified/simplified-ViT-B-16.pth needs a full unpickle (Weights only load failed. This file can still be loaded, to do so you have two options, [1mdo those steps only if you t); loading with weights_only=False
+18:22:28 [tbps] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/cuhk/simplified/simplified-ViT-B-16.pth, input [224, 224], 11003 classes
+18:22:33 [encode] gallery (1029, 512), queries (100, 512) in 4.7s
+18:22:33 [metrics] 4/100 query/queries have no gallery match and were excluded
+nomad_vis090_100 [tbps_clip_simplified] R@1=43.75 mAP=35.33 mINP=14.19 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip_simplified/nomad/nomad_vis090_100/metrics.json
+[log] saved: /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/182133_run_v2_nomad_tbps_clip_simplified.log
+[log] logs/2026-12-28/182234_run_v2_nomad_tbps_clip_simplified.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model tbps_clip_simplified --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis010_040.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip_simplified+flip/nomad/nomad_vis010_040 --tta flip --force --gpu 0
+18:22:35 [tbps] nltk or its corpora unavailable; stubbed (EDA is training-only)
+18:22:38 [load] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/cuhk/simplified/simplified-ViT-B-16.pth needs a full unpickle (Weights only load failed. This file can still be loaded, to do so you have two options, [1mdo those steps only if you t); loading with weights_only=False
+18:22:40 [tbps] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/cuhk/simplified/simplified-ViT-B-16.pth, input [224, 224], 11003 classes
+18:22:50 [encode] gallery (1029, 512), queries (100, 512) in 9.2s
+nomad_vis010_040 [tbps_clip_simplified+flip] R@1=25.00 mAP=13.68 mINP=3.06 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip_simplified+flip/nomad/nomad_vis010_040/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model tbps_clip_simplified --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis050_060.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip_simplified+flip/nomad/nomad_vis050_060 --tta flip --force --gpu 0
+18:22:52 [tbps] nltk or its corpora unavailable; stubbed (EDA is training-only)
+18:22:55 [load] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/cuhk/simplified/simplified-ViT-B-16.pth needs a full unpickle (Weights only load failed. This file can still be loaded, to do so you have two options, [1mdo those steps only if you t); loading with weights_only=False
+18:22:57 [tbps] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/cuhk/simplified/simplified-ViT-B-16.pth, input [224, 224], 11003 classes
+18:23:06 [encode] gallery (1029, 512), queries (100, 512) in 9.6s
+nomad_vis050_060 [tbps_clip_simplified+flip] R@1=33.00 mAP=20.77 mINP=4.86 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip_simplified+flip/nomad/nomad_vis050_060/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model tbps_clip_simplified --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis070_080.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip_simplified+flip/nomad/nomad_vis070_080 --tta flip --force --gpu 0
+18:23:09 [tbps] nltk or its corpora unavailable; stubbed (EDA is training-only)
+18:23:11 [load] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/cuhk/simplified/simplified-ViT-B-16.pth needs a full unpickle (Weights only load failed. This file can still be loaded, to do so you have two options, [1mdo those steps only if you t); loading with weights_only=False
+18:23:14 [tbps] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/cuhk/simplified/simplified-ViT-B-16.pth, input [224, 224], 11003 classes
+18:23:24 [encode] gallery (1029, 512), queries (100, 512) in 9.9s
+18:23:24 [metrics] 1/100 query/queries have no gallery match and were excluded
+nomad_vis070_080 [tbps_clip_simplified+flip] R@1=49.49 mAP=31.30 mINP=8.82 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip_simplified+flip/nomad/nomad_vis070_080/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model tbps_clip_simplified --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis090_100.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip_simplified+flip/nomad/nomad_vis090_100 --tta flip --force --gpu 0
+18:23:26 [tbps] nltk or its corpora unavailable; stubbed (EDA is training-only)
+18:23:29 [load] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/cuhk/simplified/simplified-ViT-B-16.pth needs a full unpickle (Weights only load failed. This file can still be loaded, to do so you have two options, [1mdo those steps only if you t); loading with weights_only=False
+18:23:31 [tbps] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/cuhk/simplified/simplified-ViT-B-16.pth, input [224, 224], 11003 classes
+18:23:41 [encode] gallery (1029, 512), queries (100, 512) in 10.2s
+18:23:41 [metrics] 4/100 query/queries have no gallery match and were excluded
+nomad_vis090_100 [tbps_clip_simplified+flip] R@1=45.83 mAP=36.85 mINP=14.57 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip_simplified+flip/nomad/nomad_vis090_100/metrics.json
+[log] saved: /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/182234_run_v2_nomad_tbps_clip_simplified.log
+[log] logs/2026-12-28/182342_run_v2_score_tbps_clip_simplified.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model tbps_clip_simplified --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/cuhk_ogor_l00_one_per_id.json --bench-key cuhk --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip_simplified+flip/cuhk/oof_ogor_l00_one_per_id --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/tbps_clip_simplified --gpu 0 --save-features
+18:23:43 [tbps] nltk or its corpora unavailable; stubbed (EDA is training-only)
+18:23:46 [load] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/cuhk/simplified/simplified-ViT-B-16.pth needs a full unpickle (Weights only load failed. This file can still be loaded, to do so you have two options, [1mdo those steps only if you t); loading with weights_only=False
+18:23:48 [tbps] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/cuhk/simplified/simplified-ViT-B-16.pth, input [224, 224], 11003 classes
+18:24:20 [encode] gallery (3074, 512), queries (6156, 512) in 31.7s
+cuhk_ogor_l00_one_per_id [tbps_clip_simplified+flip] R@1=69.90 mAP=59.95 mINP=39.12 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip_simplified+flip/cuhk/oof_ogor_l00_one_per_id/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model tbps_clip_simplified --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/icfg_ogor_l00_one_per_id.json --bench-key icfg --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip_simplified+flip/icfg/oof_ogor_l00_one_per_id --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/tbps_clip_simplified --gpu 0 --save-features
+18:24:24 [tbps] nltk or its corpora unavailable; stubbed (EDA is training-only)
+18:24:40 [load] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/icfg/simplified/simplified-ViT-B-16.pth needs a full unpickle (Weights only load failed. This file can still be loaded, to do so you have two options, [1mdo those steps only if you t); loading with weights_only=False
+18:24:43 [tbps] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/icfg/simplified/simplified-ViT-B-16.pth, input [224, 224], 11003 classes
+18:28:35 [encode] gallery (19848, 512), queries (19848, 512) in 232.4s
+icfg_ogor_l00_one_per_id [tbps_clip_simplified@icfg+flip] R@1=64.77 mAP=39.33 mINP=7.36 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip_simplified+flip/icfg/oof_ogor_l00_one_per_id/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model tbps_clip_simplified --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/rstp_ogor_l00_one_per_id.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip_simplified+flip/rstp/oof_ogor_l00_one_per_id --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/tbps_clip_simplified --gpu 0 --save-features
+18:29:08 [tbps] nltk or its corpora unavailable; stubbed (EDA is training-only)
+18:29:23 [load] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/rstp/simplified/simplified-ViT-B-16.pth needs a full unpickle (Weights only load failed. This file can still be loaded, to do so you have two options, [1mdo those steps only if you t); loading with weights_only=False
+18:29:26 [tbps] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/rstp/simplified/simplified-ViT-B-16.pth, input [224, 224], 11003 classes
+18:29:40 [encode] gallery (1000, 512), queries (2000, 512) in 14.7s
+rstp_ogor_l00_one_per_id [tbps_clip_simplified@rstp+flip] R@1=59.65 mAP=45.74 mINP=22.89 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip_simplified+flip/rstp/oof_ogor_l00_one_per_id/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model tbps_clip_simplified --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/rstp_ogor_l25.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip_simplified+flip/rstp/oof_ogor_l25 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/tbps_clip_simplified --gpu 0 --save-features
+18:29:43 [tbps] nltk or its corpora unavailable; stubbed (EDA is training-only)
+18:29:46 [load] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/rstp/simplified/simplified-ViT-B-16.pth needs a full unpickle (Weights only load failed. This file can still be loaded, to do so you have two options, [1mdo those steps only if you t); loading with weights_only=False
+18:29:48 [tbps] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/rstp/simplified/simplified-ViT-B-16.pth, input [224, 224], 11003 classes
+18:30:03 [encode] gallery (1000, 512), queries (2000, 512) in 14.9s
+rstp_ogor_l25 [tbps_clip_simplified@rstp+flip] R@1=53.40 mAP=39.45 mINP=17.50 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip_simplified+flip/rstp/oof_ogor_l25/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model tbps_clip_simplified --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/rstp_ogor_l50.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip_simplified+flip/rstp/oof_ogor_l50 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/tbps_clip_simplified --gpu 0 --save-features
+18:30:05 [tbps] nltk or its corpora unavailable; stubbed (EDA is training-only)
+18:30:08 [load] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/rstp/simplified/simplified-ViT-B-16.pth needs a full unpickle (Weights only load failed. This file can still be loaded, to do so you have two options, [1mdo those steps only if you t); loading with weights_only=False
+18:30:10 [tbps] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/rstp/simplified/simplified-ViT-B-16.pth, input [224, 224], 11003 classes
+18:30:25 [encode] gallery (1000, 512), queries (2000, 512) in 14.7s
+rstp_ogor_l50 [tbps_clip_simplified@rstp+flip] R@1=47.95 mAP=32.34 mINP=10.70 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip_simplified+flip/rstp/oof_ogor_l50/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model tbps_clip_simplified --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/rstp_ogor_l70.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip_simplified+flip/rstp/oof_ogor_l70 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/tbps_clip_simplified --gpu 0 --save-features
+18:30:28 [tbps] nltk or its corpora unavailable; stubbed (EDA is training-only)
+18:30:30 [load] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/rstp/simplified/simplified-ViT-B-16.pth needs a full unpickle (Weights only load failed. This file can still be loaded, to do so you have two options, [1mdo those steps only if you t); loading with weights_only=False
+18:30:33 [tbps] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/rstp/simplified/simplified-ViT-B-16.pth, input [224, 224], 11003 classes
+18:30:48 [encode] gallery (1000, 512), queries (2000, 512) in 14.8s
+rstp_ogor_l70 [tbps_clip_simplified@rstp+flip] R@1=43.65 mAP=27.95 mINP=6.79 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip_simplified+flip/rstp/oof_ogor_l70/metrics.json
+[log] saved: /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/182342_run_v2_score_tbps_clip_simplified.log

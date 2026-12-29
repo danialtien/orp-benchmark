@@ -1,0 +1,48 @@
+# command : python tools/run_v2.py score --model tbps_clip --gpu 0 --tta flip --cells oof
+# cwd     : /home/tiendoit/Project/PersonIdentity/orp-benchmark
+# start   : 2026-12-28 18:14:24 +0900
+# host    : etriml-X299-WU8 | Linux-5.15.0-139-generic-x86_64-with-glibc2.31 | python 3.11.14 (/home/tiendoit/miniconda3/envs/kkk/bin/python)
+# git     : planb@9f9f155c69
+# CUDA_VISIBLE_DEVICES = 1
+# log     : /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/181424_run_v2_score_tbps_clip.log
+------------------------------------------------------------------------------
+[log] logs/2026-12-28/181424_run_v2_score_tbps_clip.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model tbps_clip --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/cuhk_ogor_l00_one_per_id.json --bench-key cuhk --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip+flip/cuhk/oof_ogor_l00_one_per_id --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/tbps_clip --gpu 0 --save-features
+18:14:25 [tbps] nltk or its corpora unavailable; stubbed (EDA is training-only)
+18:14:28 [load] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/cuhk/full/ViT-B-16.pth needs a full unpickle (Weights only load failed. This file can still be loaded, to do so you have two options, do those steps only if you t); loading with weights_only=False
+18:14:30 [tbps] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/cuhk/full/ViT-B-16.pth, input [224, 224], 11003 classes
+18:15:02 [encode] gallery (3074, 512), queries (6156, 512) in 31.6s
+cuhk_ogor_l00_one_per_id [tbps_clip+flip] R@1=70.76 mAP=60.42 mINP=39.83 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip+flip/cuhk/oof_ogor_l00_one_per_id/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model tbps_clip --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/icfg_ogor_l00_one_per_id.json --bench-key icfg --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip+flip/icfg/oof_ogor_l00_one_per_id --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/tbps_clip --gpu 0 --save-features
+18:15:06 [tbps] nltk or its corpora unavailable; stubbed (EDA is training-only)
+18:15:22 [load] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/icfg/full/ViT-B-16.pth needs a full unpickle (Weights only load failed. This file can still be loaded, to do so you have two options, do those steps only if you t); loading with weights_only=False
+18:15:24 [tbps] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/icfg/full/ViT-B-16.pth, input [224, 224], 11003 classes
+18:19:17 [encode] gallery (19848, 512), queries (19848, 512) in 233.0s
+icfg_ogor_l00_one_per_id [tbps_clip@icfg+flip] R@1=64.93 mAP=39.58 mINP=7.03 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip+flip/icfg/oof_ogor_l00_one_per_id/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model tbps_clip --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/rstp_ogor_l00_one_per_id.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip+flip/rstp/oof_ogor_l00_one_per_id --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/tbps_clip --gpu 0 --save-features
+18:19:50 [tbps] nltk or its corpora unavailable; stubbed (EDA is training-only)
+18:20:07 [load] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/rstp/full/ViT-B-16.pth needs a full unpickle (Weights only load failed. This file can still be loaded, to do so you have two options, do those steps only if you t); loading with weights_only=False
+18:20:09 [tbps] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/rstp/full/ViT-B-16.pth, input [224, 224], 11003 classes
+18:20:24 [encode] gallery (1000, 512), queries (2000, 512) in 14.8s
+rstp_ogor_l00_one_per_id [tbps_clip@rstp+flip] R@1=58.45 mAP=45.52 mINP=22.74 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip+flip/rstp/oof_ogor_l00_one_per_id/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model tbps_clip --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/rstp_ogor_l25.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip+flip/rstp/oof_ogor_l25 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/tbps_clip --gpu 0 --save-features
+18:20:27 [tbps] nltk or its corpora unavailable; stubbed (EDA is training-only)
+18:20:30 [load] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/rstp/full/ViT-B-16.pth needs a full unpickle (Weights only load failed. This file can still be loaded, to do so you have two options, do those steps only if you t); loading with weights_only=False
+18:20:32 [tbps] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/rstp/full/ViT-B-16.pth, input [224, 224], 11003 classes
+18:20:47 [encode] gallery (1000, 512), queries (2000, 512) in 14.7s
+rstp_ogor_l25 [tbps_clip@rstp+flip] R@1=53.25 mAP=39.83 mINP=17.93 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip+flip/rstp/oof_ogor_l25/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model tbps_clip --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/rstp_ogor_l50.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip+flip/rstp/oof_ogor_l50 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/tbps_clip --gpu 0 --save-features
+18:20:49 [tbps] nltk or its corpora unavailable; stubbed (EDA is training-only)
+18:20:52 [load] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/rstp/full/ViT-B-16.pth needs a full unpickle (Weights only load failed. This file can still be loaded, to do so you have two options, do those steps only if you t); loading with weights_only=False
+18:20:54 [tbps] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/rstp/full/ViT-B-16.pth, input [224, 224], 11003 classes
+18:21:09 [encode] gallery (1000, 512), queries (2000, 512) in 14.7s
+rstp_ogor_l50 [tbps_clip@rstp+flip] R@1=46.90 mAP=32.14 mINP=10.43 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip+flip/rstp/oof_ogor_l50/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model tbps_clip --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/occluded_oof/manifests/rstp_ogor_l70.json --bench-key rstp --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip+flip/rstp/oof_ogor_l70 --tta flip --feature-cache /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/_featcache/tbps_clip --gpu 0 --save-features
+18:21:12 [tbps] nltk or its corpora unavailable; stubbed (EDA is training-only)
+18:21:14 [load] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/rstp/full/ViT-B-16.pth needs a full unpickle (Weights only load failed. This file can still be loaded, to do so you have two options, do those steps only if you t); loading with weights_only=False
+18:21:17 [tbps] /home/tiendoit/Project/PersonIdentity/orp-benchmark/third_party/TBPS-CLIP/checkpoints/rstp/full/ViT-B-16.pth, input [224, 224], 11003 classes
+18:21:32 [encode] gallery (1000, 512), queries (2000, 512) in 14.8s
+rstp_ogor_l70 [tbps_clip@rstp+flip] R@1=42.80 mAP=27.60 mINP=6.86 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/tbps_clip+flip/rstp/oof_ogor_l70/metrics.json
+------------------------------------------------------------------------------
+# end     : 2026-12-28 18:21:33 +0900  (0h07m08s)
+# status  : ok (exit 0)

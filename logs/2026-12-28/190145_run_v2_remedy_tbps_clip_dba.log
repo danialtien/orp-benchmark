@@ -1,0 +1,19 @@
+# command : python tools/run_v2.py remedy --model tbps_clip --remedy dba
+# cwd     : /home/tiendoit/Project/PersonIdentity/orp-benchmark
+# start   : 2026-12-28 19:01:45 +0900
+# host    : etriml-X299-WU8 | Linux-5.15.0-139-generic-x86_64-with-glibc2.31 | python 3.11.14 (/home/tiendoit/miniconda3/envs/kkk/bin/python)
+# git     : planb@9f9f155c69
+# CUDA_VISIBLE_DEVICES = 1
+# log     : /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/190145_run_v2_remedy_tbps_clip_dba.log
+------------------------------------------------------------------------------
+[log] logs/2026-12-28/190145_run_v2_remedy_tbps_clip_dba.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.remedies --remedy dba --params '{"k": 5, "alpha": 3.0}' --model tbps_clip --root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2 --benchmarks cuhk icfg rstp
+tbps_clip+dba cuhk/oof_ogor_l00_one_per_id: R@1=63.45 mINP=47.22
+tbps_clip+dba icfg/oof_ogor_l00_one_per_id: R@1=63.60 mINP=14.09
+tbps_clip+dba rstp/oof_ogor_l00_one_per_id: R@1=56.20 mINP=31.41
+tbps_clip+dba rstp/oof_ogor_l25: R@1=48.65 mINP=22.74
+tbps_clip+dba rstp/oof_ogor_l50: R@1=41.40 mINP=10.73
+tbps_clip+dba rstp/oof_ogor_l70: R@1=37.10 mINP=6.84
+------------------------------------------------------------------------------
+# end     : 2026-12-28 19:02:18 +0900  (0h00m32s)
+# status  : ok (exit 0)

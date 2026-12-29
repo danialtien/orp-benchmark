@@ -1,0 +1,46 @@
+# command : python tools/run_v2.py remedy --model D --remedy aqe
+# cwd     : /home/tiendoit/Project/PersonIdentity/orp-benchmark
+# start   : 2026-12-28 18:39:06 +0900
+# host    : etriml-X299-WU8 | Linux-5.15.0-139-generic-x86_64-with-glibc2.31 | python 3.11.14 (/home/tiendoit/miniconda3/envs/kkk/bin/python)
+# git     : planb@9f9f155c69
+# CUDA_VISIBLE_DEVICES = 1
+# log     : /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/183906_run_v2_remedy_D_aqe.log
+------------------------------------------------------------------------------
+[log] logs/2026-12-28/183906_run_v2_remedy_D_aqe.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.remedies --remedy aqe --params '{"k": 5, "alpha": 3.0, "weight": 1.0}' --model D --root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2 --benchmarks cuhk icfg rstp
+D+aqe cuhk/oof_ogor_l00_one_per_id: R@1=63.74 mINP=42.50
+D+aqe icfg/clean: R@1=38.66 mINP=3.75
+D+aqe icfg/cutout_l10: R@1=36.31 mINP=2.52
+D+aqe icfg/cutout_l20: R@1=33.81 mINP=1.71
+D+aqe icfg/cutout_l30: R@1=30.84 mINP=1.04
+D+aqe icfg/cutout_l40: R@1=28.07 mINP=0.69
+D+aqe icfg/cutout_l50: R@1=25.88 mINP=0.49
+D+aqe icfg/foliage_l10: R@1=27.41 mINP=0.67
+D+aqe icfg/foliage_l20: R@1=24.76 mINP=0.51
+D+aqe icfg/foliage_l30: R@1=22.24 mINP=0.37
+D+aqe icfg/foliage_l40: R@1=20.56 mINP=0.30
+D+aqe icfg/foliage_l50: R@1=19.44 mINP=0.27
+D+aqe icfg/torso_l10: R@1=36.75 mINP=3.08
+D+aqe icfg/torso_l20: R@1=35.11 mINP=2.61
+D+aqe icfg/torso_l30: R@1=32.53 mINP=2.00
+D+aqe icfg/torso_l40: R@1=29.37 mINP=1.39
+D+aqe icfg/torso_l50: R@1=24.98 mINP=0.86
+D+aqe rstp/clean: R@1=49.40 mINP=19.75
+D+aqe rstp/cutout_l10: R@1=46.65 mINP=17.35
+D+aqe rstp/cutout_l20: R@1=42.85 mINP=14.43
+D+aqe rstp/cutout_l30: R@1=39.90 mINP=11.62
+D+aqe rstp/cutout_l40: R@1=35.05 mINP=9.22
+D+aqe rstp/cutout_l50: R@1=33.10 mINP=7.77
+D+aqe rstp/foliage_l10: R@1=35.25 mINP=8.15
+D+aqe rstp/foliage_l20: R@1=33.50 mINP=6.61
+D+aqe rstp/foliage_l30: R@1=28.05 mINP=5.98
+D+aqe rstp/foliage_l40: R@1=27.30 mINP=4.51
+D+aqe rstp/foliage_l50: R@1=26.80 mINP=3.62
+D+aqe rstp/torso_l10: R@1=47.00 mINP=18.02
+D+aqe rstp/torso_l20: R@1=44.70 mINP=16.53
+D+aqe rstp/torso_l30: R@1=42.65 mINP=14.85
+D+aqe rstp/torso_l40: R@1=37.95 mINP=12.68
+D+aqe rstp/torso_l50: R@1=34.10 mINP=9.53
+------------------------------------------------------------------------------
+# end     : 2026-12-28 18:47:33 +0900  (0h08m26s)
+# status  : ok (exit 0)

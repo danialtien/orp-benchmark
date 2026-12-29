@@ -10,9 +10,15 @@ Bootstrap: paired identity-level, B = 2000, seed 0.
 | D | icfg | cross | 37.14 | 1.89 | 0.73 [0.65, 0.83] | 38.78 | 11.65 |
 | D | rstp | cross | 49.00 | 15.21 | 8.61 [7.26, 10.18] | 56.62 | 35.40 |
 | D+aqe | cuhk | in | 67.12 | 53.63 | 30.66 [29.20, 32.15] | 57.16 | 58.41 |
+| D+aqe | icfg | cross | 38.66 | 3.75 | 1.21 [1.03, 1.42] | 32.39 | 14.63 |
+| D+aqe | rstp | cross | 49.40 | 19.75 | 10.72 [8.93, 12.67] | 54.28 | 36.41 |
 | D+dba | cuhk | in | 66.16 | 56.22 | 31.51 [30.07, 33.00] | 56.05 | 58.75 |
+| D+dba | icfg | cross | 37.89 | 4.72 | 1.47 [1.26, 1.72] | 31.23 | 14.94 |
+| D+dba | rstp | cross | 48.20 | 21.78 | 11.72 [9.79, 13.82] | 53.81 | 37.74 |
 | D+flip | cuhk | in | 67.87 | 44.23 | 24.93 [23.66, 26.18] | 56.37 | 56.12 |
 | D+kre | cuhk | in | 67.54 | 46.04 | 25.39 [24.08, 26.67] | 55.15 | 56.03 |
+| D+kre | icfg | cross | 38.33 | 2.76 | 0.89 [0.76, 1.04] | 32.14 | 13.05 |
+| D+kre | rstp | cross | 50.05 | 16.44 | 9.09 [7.60, 10.76] | 55.31 | 35.85 |
 | IRRA_C1A_s0 | cuhk | in | 70.65 | 53.52 | 36.35 [34.86, 37.87] | 67.92 | 67.29 |
 | IRRA_C1A_s1 | cuhk | in | 70.99 | 53.46 | 36.25 [34.72, 37.80] | 67.80 | 67.22 |
 | IRRA_C1A_s2 | cuhk | in | 70.06 | 53.38 | 35.88 [34.43, 37.39] | 67.21 | 67.03 |
@@ -386,8 +392,14 @@ Bootstrap: paired identity-level, B = 2000, seed 0.
 | IRRA_PK_s2 | IRRA_PKA_s2 | cuhk | 7.09 [6.60, 7.59] | 0.13 [-0.69, 0.94] | True |
 | D | D+flip | cuhk | 0.49 [0.41, 0.57] | 0.34 [-0.10, 0.79] | True |
 | D | D+dba | cuhk | 7.07 [6.66, 7.47] | -1.36 [-2.18, -0.58] | False |
+| D | D+dba | icfg | 0.74 [0.61, 0.91] | 0.76 [0.21, 1.30] | True |
+| D | D+dba | rstp | 3.11 [2.45, 3.82] | -0.80 [-2.85, 1.40] | True |
 | D | D+aqe | cuhk | 6.22 [5.82, 6.61] | -0.41 [-1.19, 0.34] | True |
+| D | D+aqe | icfg | 0.48 [0.37, 0.60] | 1.52 [1.09, 1.99] | True |
+| D | D+aqe | rstp | 2.11 [1.56, 2.69] | 0.40 [-1.55, 2.25] | True |
 | D | D+kre | cuhk | 0.95 [0.80, 1.12] | 0.02 [-0.54, 0.58] | True |
+| D | D+kre | icfg | 0.16 [0.11, 0.21] | 1.19 [0.65, 1.75] | True |
+| D | D+kre | rstp | 0.48 [0.30, 0.68] | 1.05 [-0.20, 2.30] | True |
 | irra_published | irra_published+flip | cuhk | 0.57 [0.48, 0.66] | 0.28 [-0.16, 0.73] | True |
 | irra_published | irra_published+flip | icfg | 0.12 [0.10, 0.15] | 0.22 [-0.05, 0.51] | True |
 | irra_published | irra_published+flip | rstp | 0.36 [0.21, 0.54] | -0.75 [-2.00, 0.45] | True |
@@ -486,6 +498,191 @@ Bootstrap: paired identity-level, B = 2000, seed 0.
 | IRRA_PK_s2 | IRRA_PKA_s2 | nomad | nomad_vis050_060 | 5.77 | 4.93 | -0.85 [-1.56, -0.20] | False | False |
 | IRRA_PK_s2 | IRRA_PKA_s2 | nomad | nomad_vis070_080 | 10.34 | 10.03 | -0.31 [-2.04, +1.60] | False | False |
 | IRRA_PK_s2 | IRRA_PKA_s2 | nomad | nomad_vis090_100 | 14.94 | 13.76 | -1.18 [-3.69, +1.13] | False | False |
+
+## Remedy transfer (exploratory, not pre-registered): d mINP on OOF / matched NOMAD
+
+| base | new | bench | cell | mINP base | mINP new | d mINP [95% CI] |
+|---|---|---|---|---|---|---|
+| D | D+flip | cuhk | oof_ogor_l00_one_per_id | 34.51 | 35.03 | +0.52 [+0.32, +0.74] |
+| D | D+flip | nomad | nomad_vis010_040 | 3.40 | 3.45 | +0.05 [-0.04, +0.15] |
+| D | D+flip | nomad | nomad_vis050_060 | 5.72 | 5.69 | -0.03 [-0.31, +0.25] |
+| D | D+flip | nomad | nomad_vis070_080 | 8.42 | 8.34 | -0.08 [-0.42, +0.24] |
+| D | D+flip | nomad | nomad_vis090_100 | 14.30 | 14.21 | -0.09 [-0.84, +0.63] |
+| D | D+dba | cuhk | oof_ogor_l00_one_per_id | 34.51 | 44.15 | +9.64 [+8.89, +10.37] |
+| D | D+dba | nomad | nomad_vis010_040 | 3.40 | 4.21 | +0.81 [+0.41, +1.25] |
+| D | D+dba | nomad | nomad_vis050_060 | 5.72 | 7.93 | +2.21 [+0.70, +3.94] |
+| D | D+dba | nomad | nomad_vis070_080 | 8.42 | 14.80 | +6.38 [+3.96, +9.24] |
+| D | D+dba | nomad | nomad_vis090_100 | 14.30 | 21.11 | +6.81 [+3.76, +10.37] |
+| D | D+aqe | cuhk | oof_ogor_l00_one_per_id | 34.51 | 42.50 | +7.99 [+7.38, +8.58] |
+| D | D+aqe | nomad | nomad_vis010_040 | 3.40 | 4.00 | +0.60 [+0.18, +1.10] |
+| D | D+aqe | nomad | nomad_vis050_060 | 5.72 | 8.62 | +2.91 [+1.01, +5.13] |
+| D | D+aqe | nomad | nomad_vis070_080 | 8.42 | 17.54 | +9.12 [+5.76, +12.76] |
+| D | D+aqe | nomad | nomad_vis090_100 | 14.30 | 23.78 | +9.48 [+6.28, +13.20] |
+| D | D+kre | cuhk | oof_ogor_l00_one_per_id | 34.51 | 35.08 | +0.57 [+0.34, +0.81] |
+| D | D+kre | nomad | nomad_vis010_040 | 3.40 | 3.43 | +0.03 [+0.00, +0.08] |
+| D | D+kre | nomad | nomad_vis050_060 | 5.72 | 5.60 | -0.12 [-0.63, +0.38] |
+| D | D+kre | nomad | nomad_vis070_080 | 8.42 | 9.55 | +1.13 [+0.21, +2.32] |
+| D | D+kre | nomad | nomad_vis090_100 | 14.30 | 15.55 | +1.25 [-0.48, +3.34] |
+| irra_published | irra_published+flip | cuhk | oof_ogor_l00_one_per_id | 40.40 | 40.96 | +0.57 [+0.37, +0.78] |
+| irra_published | irra_published+flip | icfg | oof_ogor_l00_one_per_id | 7.02 | 7.17 | +0.16 [+0.10, +0.22] |
+| irra_published | irra_published+flip | rstp | oof_ogor_l00_one_per_id | 22.73 | 23.52 | +0.78 [+0.34, +1.24] |
+| irra_published | irra_published+flip | rstp | oof_ogor_l25 | 18.04 | 18.62 | +0.58 [+0.23, +0.96] |
+| irra_published | irra_published+flip | rstp | oof_ogor_l50 | 11.84 | 12.23 | +0.39 [+0.10, +0.69] |
+| irra_published | irra_published+flip | rstp | oof_ogor_l70 | 7.93 | 8.26 | +0.33 [+0.01, +0.67] |
+| irra_published | irra_published+flip | nomad | nomad_vis010_040 | 3.27 | 3.41 | +0.14 [-0.03, +0.36] |
+| irra_published | irra_published+flip | nomad | nomad_vis050_060 | 5.81 | 5.59 | -0.23 [-1.07, +0.38] |
+| irra_published | irra_published+flip | nomad | nomad_vis070_080 | 9.35 | 9.87 | +0.52 [+0.04, +1.11] |
+| irra_published | irra_published+flip | nomad | nomad_vis090_100 | 14.15 | 14.34 | +0.18 [-0.82, +1.10] |
+| irra_published | irra_published+dba | cuhk | oof_ogor_l00_one_per_id | 40.40 | 51.10 | +10.70 [+9.93, +11.51] |
+| irra_published | irra_published+dba | icfg | oof_ogor_l00_one_per_id | 7.02 | 13.09 | +6.07 [+5.44, +6.71] |
+| irra_published | irra_published+dba | rstp | oof_ogor_l00_one_per_id | 22.73 | 30.83 | +8.10 [+6.70, +9.59] |
+| irra_published | irra_published+dba | rstp | oof_ogor_l25 | 18.04 | 23.84 | +5.80 [+4.46, +7.21] |
+| irra_published | irra_published+dba | rstp | oof_ogor_l50 | 11.84 | 13.85 | +2.01 [+1.09, +2.92] |
+| irra_published | irra_published+dba | rstp | oof_ogor_l70 | 7.93 | 7.90 | -0.03 [-0.63, +0.60] |
+| irra_published | irra_published+dba | nomad | nomad_vis010_040 | 3.27 | 4.51 | +1.24 [+0.25, +2.48] |
+| irra_published | irra_published+dba | nomad | nomad_vis050_060 | 5.81 | 8.24 | +2.43 [+1.18, +3.94] |
+| irra_published | irra_published+dba | nomad | nomad_vis070_080 | 9.35 | 15.79 | +6.45 [+4.30, +8.77] |
+| irra_published | irra_published+dba | nomad | nomad_vis090_100 | 14.15 | 20.64 | +6.49 [+3.00, +10.20] |
+| irra_published | irra_published+aqe | cuhk | oof_ogor_l00_one_per_id | 40.40 | 48.70 | +8.30 [+7.73, +8.88] |
+| irra_published | irra_published+aqe | icfg | oof_ogor_l00_one_per_id | 7.02 | 11.19 | +4.17 [+3.72, +4.67] |
+| irra_published | irra_published+aqe | rstp | oof_ogor_l00_one_per_id | 22.73 | 30.17 | +7.44 [+6.11, +8.69] |
+| irra_published | irra_published+aqe | rstp | oof_ogor_l25 | 18.04 | 24.55 | +6.51 [+5.33, +7.74] |
+| irra_published | irra_published+aqe | rstp | oof_ogor_l50 | 11.84 | 15.32 | +3.48 [+2.54, +4.53] |
+| irra_published | irra_published+aqe | rstp | oof_ogor_l70 | 7.93 | 10.11 | +2.18 [+1.45, +3.00] |
+| irra_published | irra_published+aqe | nomad | nomad_vis010_040 | 3.27 | 4.93 | +1.66 [+0.53, +3.10] |
+| irra_published | irra_published+aqe | nomad | nomad_vis050_060 | 5.81 | 8.18 | +2.36 [+1.34, +3.56] |
+| irra_published | irra_published+aqe | nomad | nomad_vis070_080 | 9.35 | 17.63 | +8.29 [+5.39, +11.43] |
+| irra_published | irra_published+aqe | nomad | nomad_vis090_100 | 14.15 | 20.44 | +6.29 [+2.98, +9.77] |
+| irra_published | irra_published+kre | cuhk | oof_ogor_l00_one_per_id | 40.40 | 41.37 | +0.97 [+0.66, +1.27] |
+| irra_published | irra_published+kre | icfg | oof_ogor_l00_one_per_id | 7.02 | 9.23 | +2.21 [+1.90, +2.56] |
+| irra_published | irra_published+kre | rstp | oof_ogor_l00_one_per_id | 22.73 | 23.38 | +0.65 [+0.30, +0.99] |
+| irra_published | irra_published+kre | rstp | oof_ogor_l25 | 18.04 | 18.34 | +0.30 [+0.08, +0.56] |
+| irra_published | irra_published+kre | rstp | oof_ogor_l50 | 11.84 | 11.98 | +0.14 [+0.04, +0.27] |
+| irra_published | irra_published+kre | rstp | oof_ogor_l70 | 7.93 | 7.93 | -0.00 [-0.10, +0.09] |
+| irra_published | irra_published+kre | nomad | nomad_vis010_040 | 3.27 | 3.64 | +0.38 [-0.03, +1.09] |
+| irra_published | irra_published+kre | nomad | nomad_vis050_060 | 5.81 | 6.26 | +0.44 [+0.07, +0.96] |
+| irra_published | irra_published+kre | nomad | nomad_vis070_080 | 9.35 | 10.27 | +0.92 [+0.21, +1.84] |
+| irra_published | irra_published+kre | nomad | nomad_vis090_100 | 14.15 | 14.90 | +0.75 [-2.18, +3.31] |
+| rde | rde+flip | cuhk | oof_ogor_l00_one_per_id | 42.21 | 42.65 | +0.44 [+0.24, +0.65] |
+| rde | rde+flip | icfg | oof_ogor_l00_one_per_id | 6.99 | 7.13 | +0.14 [+0.09, +0.19] |
+| rde | rde+flip | rstp | oof_ogor_l00_one_per_id | 25.74 | 25.93 | +0.19 [-0.11, +0.47] |
+| rde | rde+flip | rstp | oof_ogor_l25 | 20.74 | 21.11 | +0.36 [+0.04, +0.74] |
+| rde | rde+flip | rstp | oof_ogor_l50 | 13.77 | 13.82 | +0.05 [-0.28, +0.39] |
+| rde | rde+flip | rstp | oof_ogor_l70 | 9.89 | 9.96 | +0.07 [-0.17, +0.35] |
+| rde | rde+flip | nomad | nomad_vis010_040 | 3.05 | 3.24 | +0.19 [+0.00, +0.46] |
+| rde | rde+flip | nomad | nomad_vis050_060 | 5.10 | 5.07 | -0.03 [-0.24, +0.17] |
+| rde | rde+flip | nomad | nomad_vis070_080 | 8.72 | 8.96 | +0.24 [-0.20, +0.69] |
+| rde | rde+flip | nomad | nomad_vis090_100 | 16.52 | 17.45 | +0.94 [-0.09, +2.05] |
+| rde | rde+dba | cuhk | oof_ogor_l00_one_per_id | 42.21 | 52.58 | +10.37 [+9.67, +11.11] |
+| rde | rde+dba | icfg | oof_ogor_l00_one_per_id | 6.99 | 12.56 | +5.57 [+5.00, +6.16] |
+| rde | rde+dba | rstp | oof_ogor_l00_one_per_id | 25.74 | 33.42 | +7.68 [+6.36, +8.99] |
+| rde | rde+dba | rstp | oof_ogor_l25 | 20.74 | 26.03 | +5.29 [+4.06, +6.60] |
+| rde | rde+dba | rstp | oof_ogor_l50 | 13.77 | 16.43 | +2.66 [+1.53, +3.87] |
+| rde | rde+dba | rstp | oof_ogor_l70 | 9.89 | 10.95 | +1.05 [+0.38, +1.77] |
+| rde | rde+dba | nomad | nomad_vis010_040 | 3.05 | 3.27 | +0.22 [-0.02, +0.52] |
+| rde | rde+dba | nomad | nomad_vis050_060 | 5.10 | 6.39 | +1.30 [+0.37, +2.36] |
+| rde | rde+dba | nomad | nomad_vis070_080 | 8.72 | 15.47 | +6.75 [+4.48, +9.40] |
+| rde | rde+dba | nomad | nomad_vis090_100 | 16.52 | 23.17 | +6.65 [+4.05, +9.69] |
+| rde | rde+aqe | cuhk | oof_ogor_l00_one_per_id | 42.21 | 50.73 | +8.52 [+7.96, +9.05] |
+| rde | rde+aqe | icfg | oof_ogor_l00_one_per_id | 6.99 | 11.59 | +4.60 [+4.10, +5.11] |
+| rde | rde+aqe | rstp | oof_ogor_l00_one_per_id | 25.74 | 33.43 | +7.69 [+6.47, +8.87] |
+| rde | rde+aqe | rstp | oof_ogor_l25 | 20.74 | 27.91 | +7.17 [+5.98, +8.39] |
+| rde | rde+aqe | rstp | oof_ogor_l50 | 13.77 | 18.08 | +4.31 [+3.30, +5.39] |
+| rde | rde+aqe | rstp | oof_ogor_l70 | 9.89 | 12.51 | +2.61 [+1.84, +3.44] |
+| rde | rde+aqe | nomad | nomad_vis010_040 | 3.05 | 3.90 | +0.85 [+0.32, +1.55] |
+| rde | rde+aqe | nomad | nomad_vis050_060 | 5.10 | 7.51 | +2.42 [+1.26, +3.77] |
+| rde | rde+aqe | nomad | nomad_vis070_080 | 8.72 | 17.94 | +9.22 [+6.19, +12.54] |
+| rde | rde+aqe | nomad | nomad_vis090_100 | 16.52 | 24.22 | +7.70 [+3.99, +11.62] |
+| rde | rde+kre | cuhk | oof_ogor_l00_one_per_id | 42.21 | 42.62 | +0.41 [+0.21, +0.62] |
+| rde | rde+kre | icfg | oof_ogor_l00_one_per_id | 6.99 | 7.97 | +0.98 [+0.82, +1.15] |
+| rde | rde+kre | rstp | oof_ogor_l00_one_per_id | 25.74 | 26.06 | +0.32 [-0.09, +0.69] |
+| rde | rde+kre | rstp | oof_ogor_l25 | 20.74 | 20.80 | +0.06 [-0.12, +0.22] |
+| rde | rde+kre | rstp | oof_ogor_l50 | 13.77 | 13.85 | +0.08 [-0.02, +0.21] |
+| rde | rde+kre | rstp | oof_ogor_l70 | 9.89 | 9.89 | -0.01 [-0.11, +0.11] |
+| rde | rde+kre | nomad | nomad_vis010_040 | 3.05 | 3.09 | +0.04 [-0.03, +0.18] |
+| rde | rde+kre | nomad | nomad_vis050_060 | 5.10 | 5.32 | +0.23 [-0.07, +0.60] |
+| rde | rde+kre | nomad | nomad_vis070_080 | 8.72 | 9.60 | +0.88 [+0.35, +1.56] |
+| rde | rde+kre | nomad | nomad_vis090_100 | 16.52 | 17.86 | +1.34 [-0.02, +3.01] |
+| tbps_clip | tbps_clip+flip | cuhk | oof_ogor_l00_one_per_id | 39.26 | 39.83 | +0.57 [+0.30, +0.83] |
+| tbps_clip | tbps_clip+flip | icfg | oof_ogor_l00_one_per_id | 6.82 | 7.03 | +0.21 [+0.14, +0.28] |
+| tbps_clip | tbps_clip+flip | rstp | oof_ogor_l00_one_per_id | 22.29 | 22.74 | +0.45 [+0.16, +0.77] |
+| tbps_clip | tbps_clip+flip | rstp | oof_ogor_l25 | 17.53 | 17.93 | +0.40 [+0.04, +0.78] |
+| tbps_clip | tbps_clip+flip | rstp | oof_ogor_l50 | 10.22 | 10.43 | +0.20 [-0.05, +0.47] |
+| tbps_clip | tbps_clip+flip | rstp | oof_ogor_l70 | 6.72 | 6.86 | +0.15 [-0.02, +0.33] |
+| tbps_clip | tbps_clip+flip | nomad | nomad_vis010_040 | 3.14 | 3.14 | +0.00 [-0.15, +0.19] |
+| tbps_clip | tbps_clip+flip | nomad | nomad_vis050_060 | 3.58 | 3.38 | -0.20 [-0.98, +0.30] |
+| tbps_clip | tbps_clip+flip | nomad | nomad_vis070_080 | 4.40 | 4.55 | +0.15 [-0.15, +0.59] |
+| tbps_clip | tbps_clip+flip | nomad | nomad_vis090_100 | 9.05 | 9.57 | +0.52 [+0.10, +1.06] |
+| tbps_clip | tbps_clip+dba | cuhk | oof_ogor_l00_one_per_id | 39.26 | 47.22 | +7.96 [+6.75, +9.22] |
+| tbps_clip | tbps_clip+dba | icfg | oof_ogor_l00_one_per_id | 6.82 | 14.09 | +7.27 [+6.52, +8.09] |
+| tbps_clip | tbps_clip+dba | rstp | oof_ogor_l00_one_per_id | 22.29 | 31.41 | +9.13 [+7.19, +11.06] |
+| tbps_clip | tbps_clip+dba | rstp | oof_ogor_l25 | 17.53 | 22.74 | +5.21 [+3.52, +6.96] |
+| tbps_clip | tbps_clip+dba | rstp | oof_ogor_l50 | 10.22 | 10.73 | +0.50 [-0.76, +1.82] |
+| tbps_clip | tbps_clip+dba | rstp | oof_ogor_l70 | 6.72 | 6.84 | +0.12 [-0.70, +1.04] |
+| tbps_clip | tbps_clip+dba | nomad | nomad_vis010_040 | 3.14 | 4.64 | +1.50 [+0.28, +3.39] |
+| tbps_clip | tbps_clip+dba | nomad | nomad_vis050_060 | 3.58 | 4.75 | +1.18 [-0.77, +3.76] |
+| tbps_clip | tbps_clip+dba | nomad | nomad_vis070_080 | 4.40 | 5.16 | +0.76 [-0.31, +2.20] |
+| tbps_clip | tbps_clip+dba | nomad | nomad_vis090_100 | 9.05 | 14.87 | +5.82 [+1.87, +9.84] |
+| tbps_clip | tbps_clip+aqe | cuhk | oof_ogor_l00_one_per_id | 39.26 | 46.48 | +7.22 [+6.62, +7.83] |
+| tbps_clip | tbps_clip+aqe | icfg | oof_ogor_l00_one_per_id | 6.82 | 10.79 | +3.97 [+3.42, +4.57] |
+| tbps_clip | tbps_clip+aqe | rstp | oof_ogor_l00_one_per_id | 22.29 | 30.53 | +8.25 [+6.88, +9.65] |
+| tbps_clip | tbps_clip+aqe | rstp | oof_ogor_l25 | 17.53 | 24.52 | +7.00 [+5.70, +8.34] |
+| tbps_clip | tbps_clip+aqe | rstp | oof_ogor_l50 | 10.22 | 13.44 | +3.22 [+1.78, +4.51] |
+| tbps_clip | tbps_clip+aqe | rstp | oof_ogor_l70 | 6.72 | 8.22 | +1.50 [+0.66, +2.41] |
+| tbps_clip | tbps_clip+aqe | nomad | nomad_vis010_040 | 3.14 | 4.98 | +1.84 [+0.07, +4.28] |
+| tbps_clip | tbps_clip+aqe | nomad | nomad_vis050_060 | 3.58 | 4.24 | +0.66 [-0.55, +2.32] |
+| tbps_clip | tbps_clip+aqe | nomad | nomad_vis070_080 | 4.40 | 5.35 | +0.95 [-0.88, +3.31] |
+| tbps_clip | tbps_clip+aqe | nomad | nomad_vis090_100 | 9.05 | 11.48 | +2.43 [+0.07, +5.46] |
+| tbps_clip | tbps_clip+kre | cuhk | oof_ogor_l00_one_per_id | 39.26 | 38.75 | -0.51 [-1.62, +0.64] |
+| tbps_clip | tbps_clip+kre | icfg | oof_ogor_l00_one_per_id | 6.82 | 13.34 | +6.53 [+5.78, +7.39] |
+| tbps_clip | tbps_clip+kre | rstp | oof_ogor_l00_one_per_id | 22.29 | 29.03 | +6.74 [+5.08, +8.40] |
+| tbps_clip | tbps_clip+kre | rstp | oof_ogor_l25 | 17.53 | 23.49 | +5.97 [+4.47, +7.59] |
+| tbps_clip | tbps_clip+kre | rstp | oof_ogor_l50 | 10.22 | 11.83 | +1.61 [+0.22, +3.02] |
+| tbps_clip | tbps_clip+kre | rstp | oof_ogor_l70 | 6.72 | 7.44 | +0.73 [-0.07, +1.62] |
+| tbps_clip | tbps_clip+kre | nomad | nomad_vis010_040 | 3.14 | 4.10 | +0.97 [-1.78, +3.63] |
+| tbps_clip | tbps_clip+kre | nomad | nomad_vis050_060 | 3.58 | 4.54 | +0.96 [-0.57, +2.92] |
+| tbps_clip | tbps_clip+kre | nomad | nomad_vis070_080 | 4.40 | 4.39 | -0.01 [-3.10, +2.98] |
+| tbps_clip | tbps_clip+kre | nomad | nomad_vis090_100 | 9.05 | 12.09 | +3.04 [-0.42, +6.58] |
+| tbps_clip_simplified | tbps_clip_simplified+flip | cuhk | oof_ogor_l00_one_per_id | 38.65 | 39.12 | +0.47 [+0.21, +0.72] |
+| tbps_clip_simplified | tbps_clip_simplified+flip | icfg | oof_ogor_l00_one_per_id | 7.17 | 7.36 | +0.19 [+0.11, +0.27] |
+| tbps_clip_simplified | tbps_clip_simplified+flip | rstp | oof_ogor_l00_one_per_id | 22.40 | 22.89 | +0.48 [+0.12, +0.88] |
+| tbps_clip_simplified | tbps_clip_simplified+flip | rstp | oof_ogor_l25 | 17.03 | 17.50 | +0.48 [+0.06, +0.91] |
+| tbps_clip_simplified | tbps_clip_simplified+flip | rstp | oof_ogor_l50 | 10.37 | 10.70 | +0.33 [+0.05, +0.62] |
+| tbps_clip_simplified | tbps_clip_simplified+flip | rstp | oof_ogor_l70 | 6.58 | 6.79 | +0.21 [-0.03, +0.43] |
+| tbps_clip_simplified | tbps_clip_simplified+flip | nomad | nomad_vis010_040 | 2.95 | 3.06 | +0.11 [-0.08, +0.40] |
+| tbps_clip_simplified | tbps_clip_simplified+flip | nomad | nomad_vis050_060 | 4.50 | 4.86 | +0.36 [-0.09, +0.94] |
+| tbps_clip_simplified | tbps_clip_simplified+flip | nomad | nomad_vis070_080 | 7.55 | 8.82 | +1.27 [+0.33, +2.62] |
+| tbps_clip_simplified | tbps_clip_simplified+flip | nomad | nomad_vis090_100 | 14.19 | 14.57 | +0.38 [-0.47, +1.23] |
+| tbps_clip_simplified | tbps_clip_simplified+dba | cuhk | oof_ogor_l00_one_per_id | 38.65 | 46.90 | +8.26 [+7.12, +9.40] |
+| tbps_clip_simplified | tbps_clip_simplified+dba | icfg | oof_ogor_l00_one_per_id | 7.17 | 13.95 | +6.78 [+6.05, +7.56] |
+| tbps_clip_simplified | tbps_clip_simplified+dba | rstp | oof_ogor_l00_one_per_id | 22.40 | 32.19 | +9.79 [+7.75, +11.81] |
+| tbps_clip_simplified | tbps_clip_simplified+dba | rstp | oof_ogor_l25 | 17.03 | 23.25 | +6.22 [+4.16, +8.33] |
+| tbps_clip_simplified | tbps_clip_simplified+dba | rstp | oof_ogor_l50 | 10.37 | 10.57 | +0.20 [-1.09, +1.57] |
+| tbps_clip_simplified | tbps_clip_simplified+dba | rstp | oof_ogor_l70 | 6.58 | 5.67 | -0.91 [-1.97, +0.11] |
+| tbps_clip_simplified | tbps_clip_simplified+dba | nomad | nomad_vis010_040 | 2.95 | 3.21 | +0.27 [-1.13, +1.59] |
+| tbps_clip_simplified | tbps_clip_simplified+dba | nomad | nomad_vis050_060 | 4.50 | 8.15 | +3.65 [+1.52, +6.19] |
+| tbps_clip_simplified | tbps_clip_simplified+dba | nomad | nomad_vis070_080 | 7.55 | 19.45 | +11.90 [+8.05, +16.19] |
+| tbps_clip_simplified | tbps_clip_simplified+dba | nomad | nomad_vis090_100 | 14.19 | 25.02 | +10.83 [+5.99, +15.92] |
+| tbps_clip_simplified | tbps_clip_simplified+aqe | cuhk | oof_ogor_l00_one_per_id | 38.65 | 45.82 | +7.17 [+6.58, +7.75] |
+| tbps_clip_simplified | tbps_clip_simplified+aqe | icfg | oof_ogor_l00_one_per_id | 7.17 | 12.52 | +5.35 [+4.77, +5.95] |
+| tbps_clip_simplified | tbps_clip_simplified+aqe | rstp | oof_ogor_l00_one_per_id | 22.40 | 30.89 | +8.49 [+7.13, +9.86] |
+| tbps_clip_simplified | tbps_clip_simplified+aqe | rstp | oof_ogor_l25 | 17.03 | 23.64 | +6.61 [+5.41, +7.83] |
+| tbps_clip_simplified | tbps_clip_simplified+aqe | rstp | oof_ogor_l50 | 10.37 | 13.66 | +3.29 [+2.37, +4.36] |
+| tbps_clip_simplified | tbps_clip_simplified+aqe | rstp | oof_ogor_l70 | 6.58 | 8.49 | +1.91 [+1.19, +2.71] |
+| tbps_clip_simplified | tbps_clip_simplified+aqe | nomad | nomad_vis010_040 | 2.95 | 3.88 | +0.94 [-0.57, +2.42] |
+| tbps_clip_simplified | tbps_clip_simplified+aqe | nomad | nomad_vis050_060 | 4.50 | 8.41 | +3.90 [+2.00, +6.26] |
+| tbps_clip_simplified | tbps_clip_simplified+aqe | nomad | nomad_vis070_080 | 7.55 | 17.36 | +9.80 [+6.53, +13.39] |
+| tbps_clip_simplified | tbps_clip_simplified+aqe | nomad | nomad_vis090_100 | 14.19 | 26.33 | +12.14 [+7.11, +17.58] |
+| tbps_clip_simplified | tbps_clip_simplified+kre | cuhk | oof_ogor_l00_one_per_id | 38.65 | 38.00 | -0.65 [-1.69, +0.38] |
+| tbps_clip_simplified | tbps_clip_simplified+kre | icfg | oof_ogor_l00_one_per_id | 7.17 | 15.19 | +8.02 [+7.11, +8.96] |
+| tbps_clip_simplified | tbps_clip_simplified+kre | rstp | oof_ogor_l00_one_per_id | 22.40 | 29.09 | +6.69 [+4.82, +8.47] |
+| tbps_clip_simplified | tbps_clip_simplified+kre | rstp | oof_ogor_l25 | 17.03 | 22.90 | +5.87 [+4.22, +7.69] |
+| tbps_clip_simplified | tbps_clip_simplified+kre | rstp | oof_ogor_l50 | 10.37 | 12.11 | +1.75 [+0.41, +3.19] |
+| tbps_clip_simplified | tbps_clip_simplified+kre | rstp | oof_ogor_l70 | 6.58 | 6.56 | -0.01 [-0.97, +0.91] |
+| tbps_clip_simplified | tbps_clip_simplified+kre | nomad | nomad_vis010_040 | 2.95 | 2.77 | -0.18 [-2.52, +1.49] |
+| tbps_clip_simplified | tbps_clip_simplified+kre | nomad | nomad_vis050_060 | 4.50 | 8.24 | +3.74 [+1.26, +6.87] |
+| tbps_clip_simplified | tbps_clip_simplified+kre | nomad | nomad_vis070_080 | 7.55 | 20.61 | +13.05 [+8.69, +17.93] |
+| tbps_clip_simplified | tbps_clip_simplified+kre | nomad | nomad_vis090_100 | 14.19 | 25.95 | +11.76 [+5.76, +18.12] |
 
 ## H3: Kendall tau vs matched NOMAD
 

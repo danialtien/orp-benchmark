@@ -1,0 +1,46 @@
+# command : python tools/run_v2.py remedy --model D --remedy kre
+# cwd     : /home/tiendoit/Project/PersonIdentity/orp-benchmark
+# start   : 2026-12-28 18:47:34 +0900
+# host    : etriml-X299-WU8 | Linux-5.15.0-139-generic-x86_64-with-glibc2.31 | python 3.11.14 (/home/tiendoit/miniconda3/envs/kkk/bin/python)
+# git     : planb@9f9f155c69
+# CUDA_VISIBLE_DEVICES = 1
+# log     : /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/184734_run_v2_remedy_D_kre.log
+------------------------------------------------------------------------------
+[log] logs/2026-12-28/184734_run_v2_remedy_D_kre.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.remedies --remedy kre --params '{"k1": 20, "lam": 0.3, "tau": 0.05}' --model D --root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2 --benchmarks cuhk icfg rstp
+D+kre cuhk/oof_ogor_l00_one_per_id: R@1=64.64 mINP=35.08
+D+kre icfg/clean: R@1=38.33 mINP=2.76
+D+kre icfg/cutout_l10: R@1=36.10 mINP=1.74
+D+kre icfg/cutout_l20: R@1=33.56 mINP=1.18
+D+kre icfg/cutout_l30: R@1=30.45 mINP=0.78
+D+kre icfg/cutout_l40: R@1=27.79 mINP=0.56
+D+kre icfg/cutout_l50: R@1=25.76 mINP=0.41
+D+kre icfg/foliage_l10: R@1=27.45 mINP=0.51
+D+kre icfg/foliage_l20: R@1=24.98 mINP=0.40
+D+kre icfg/foliage_l30: R@1=22.32 mINP=0.33
+D+kre icfg/foliage_l40: R@1=20.85 mINP=0.26
+D+kre icfg/foliage_l50: R@1=19.65 mINP=0.24
+D+kre icfg/torso_l10: R@1=36.43 mINP=2.23
+D+kre icfg/torso_l20: R@1=34.84 mINP=1.87
+D+kre icfg/torso_l30: R@1=32.40 mINP=1.41
+D+kre icfg/torso_l40: R@1=28.97 mINP=1.00
+D+kre icfg/torso_l50: R@1=25.04 mINP=0.61
+D+kre rstp/clean: R@1=50.05 mINP=16.44
+D+kre rstp/cutout_l10: R@1=47.20 mINP=13.94
+D+kre rstp/cutout_l20: R@1=43.15 mINP=11.85
+D+kre rstp/cutout_l30: R@1=38.95 mINP=9.92
+D+kre rstp/cutout_l40: R@1=35.50 mINP=7.94
+D+kre rstp/cutout_l50: R@1=32.45 mINP=6.71
+D+kre rstp/foliage_l10: R@1=35.60 mINP=6.75
+D+kre rstp/foliage_l20: R@1=34.05 mINP=6.16
+D+kre rstp/foliage_l30: R@1=30.40 mINP=5.45
+D+kre rstp/foliage_l40: R@1=28.50 mINP=4.23
+D+kre rstp/foliage_l50: R@1=27.70 mINP=3.55
+D+kre rstp/torso_l10: R@1=46.10 mINP=15.02
+D+kre rstp/torso_l20: R@1=44.85 mINP=13.82
+D+kre rstp/torso_l30: R@1=42.45 mINP=12.19
+D+kre rstp/torso_l40: R@1=38.00 mINP=10.56
+D+kre rstp/torso_l50: R@1=33.95 mINP=7.97
+------------------------------------------------------------------------------
+# end     : 2026-12-28 18:57:52 +0900  (0h10m18s)
+# status  : ok (exit 0)

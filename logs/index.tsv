@@ -123,3 +123,49 @@ start	end	duration	status	log	command
 2026-12-10 14:22:36	2026-12-10 14:23:04	0h00m28s	ok (exit 0)	2026-12-10/142236_run_v2_score_IRRA_C1A_s2.log	python tools/run_v2.py score --model IRRA_C1A_s2 --cells oof --benchmarks cuhk --gpu 0
 2026-12-10 15:30:03	2026-12-10 15:54:27	0h24m24s	ok (exit 0)	2026-12-10/153003_run_v2_analyze.log	python tools/run_v2.py analyze
 2026-12-10 16:33:11	2026-12-10 16:58:03	0h24m51s	ok (exit 0)	2026-12-10/163311_run_v2_analyze.log	python tools/run_v2.py analyze
+2026-12-28 17:43:18	2026-12-28 17:44:07	0h00m48s	ok (exit 0)	2026-12-28/174318_run_v2_nomad_D.log	python tools/run_v2.py nomad --model D --gpu 0 --save-features
+2026-12-28 17:44:07	2026-12-28 17:45:49	0h01m42s	ok (exit 0)	2026-12-28/174407_run_v2_nomad_D.log	python tools/run_v2.py nomad --model D --gpu 0 --tta flip
+2026-12-28 17:45:50	2026-12-28 17:57:51	0h12m01s	ok (exit 0)	2026-12-28/174550_run_v2_score_D.log	python tools/run_v2.py score --model D --gpu 0 --tta flip --cells oof
+2026-12-28 17:57:51	2026-12-28 17:58:33	0h00m41s	ok (exit 0)	2026-12-28/175751_run_v2_nomad_irra_published.log	python tools/run_v2.py nomad --model irra_published --gpu 0 --save-features
+2026-12-28 17:58:33	2026-12-28 17:59:26	0h00m53s	ok (exit 0)	2026-12-28/175833_run_v2_nomad_irra_published.log	python tools/run_v2.py nomad --model irra_published --gpu 0 --tta flip
+2026-12-28 17:59:26	2026-12-28 18:04:04	0h04m38s	ok (exit 0)	2026-12-28/175926_run_v2_score_irra_published.log	python tools/run_v2.py score --model irra_published --gpu 0 --tta flip --cells oof
+2026-12-28 18:04:04	2026-12-28 18:04:59	0h00m54s	ok (exit 0)	2026-12-28/180404_run_v2_nomad_rde.log	python tools/run_v2.py nomad --model rde --gpu 0 --save-features
+2026-12-28 18:04:59	2026-12-28 18:06:01	0h01m02s	ok (exit 0)	2026-12-28/180459_run_v2_nomad_rde.log	python tools/run_v2.py nomad --model rde --gpu 0 --tta flip
+2026-12-28 18:06:01	2026-12-28 18:12:14	0h06m12s	ok (exit 0)	2026-12-28/180601_run_v2_score_rde.log	python tools/run_v2.py score --model rde --gpu 0 --tta flip --cells oof
+2026-12-28 18:12:14	2026-12-28 18:13:15	0h01m01s	ok (exit 0)	2026-12-28/181214_run_v2_nomad_tbps_clip.log	python tools/run_v2.py nomad --model tbps_clip --gpu 0 --save-features
+2026-12-28 18:13:15	2026-12-28 18:14:24	0h01m08s	ok (exit 0)	2026-12-28/181315_run_v2_nomad_tbps_clip.log	python tools/run_v2.py nomad --model tbps_clip --gpu 0 --tta flip
+2026-12-28 18:14:24	2026-12-28 18:21:33	0h07m08s	ok (exit 0)	2026-12-28/181424_run_v2_score_tbps_clip.log	python tools/run_v2.py score --model tbps_clip --gpu 0 --tta flip --cells oof
+2026-12-28 18:21:33	2026-12-28 18:22:34	0h01m01s	ok (exit 0)	2026-12-28/182133_run_v2_nomad_tbps_clip_simplified.log	python tools/run_v2.py nomad --model tbps_clip_simplified --gpu 0 --save-features
+2026-12-28 18:22:34	2026-12-28 18:23:42	0h01m08s	ok (exit 0)	2026-12-28/182234_run_v2_nomad_tbps_clip_simplified.log	python tools/run_v2.py nomad --model tbps_clip_simplified --gpu 0 --tta flip
+2026-12-28 18:23:42	2026-12-28 18:30:49	0h07m06s	ok (exit 0)	2026-12-28/182342_run_v2_score_tbps_clip_simplified.log	python tools/run_v2.py score --model tbps_clip_simplified --gpu 0 --tta flip --cells oof
+2026-12-28 18:30:49	2026-12-28 18:39:06	0h08m16s	ok (exit 0)	2026-12-28/183049_run_v2_remedy_D_dba.log	python tools/run_v2.py remedy --model D --remedy dba
+2026-12-28 18:39:06	2026-12-28 18:39:06	0h00m00s	ok (exit 0)	2026-12-28/183906_run_v2_remedy_D_dba.log	python tools/run_v2.py remedy --model D --remedy dba --benchmarks nomad
+2026-12-28 18:39:06	2026-12-28 18:47:33	0h08m26s	ok (exit 0)	2026-12-28/183906_run_v2_remedy_D_aqe.log	python tools/run_v2.py remedy --model D --remedy aqe
+2026-12-28 18:47:33	2026-12-28 18:47:33	0h00m00s	ok (exit 0)	2026-12-28/184733_run_v2_remedy_D_aqe.log	python tools/run_v2.py remedy --model D --remedy aqe --benchmarks nomad
+2026-12-28 18:47:34	2026-12-28 18:57:52	0h10m18s	ok (exit 0)	2026-12-28/184734_run_v2_remedy_D_kre.log	python tools/run_v2.py remedy --model D --remedy kre
+2026-12-28 18:57:52	2026-12-28 18:57:52	0h00m00s	ok (exit 0)	2026-12-28/185752_run_v2_remedy_D_kre.log	python tools/run_v2.py remedy --model D --remedy kre --benchmarks nomad
+2026-12-28 18:57:52	2026-12-28 18:58:25	0h00m32s	ok (exit 0)	2026-12-28/185752_run_v2_remedy_irra_published_dba.log	python tools/run_v2.py remedy --model irra_published --remedy dba
+2026-12-28 18:58:25	2026-12-28 18:58:26	0h00m00s	ok (exit 0)	2026-12-28/185825_run_v2_remedy_irra_published_dba.log	python tools/run_v2.py remedy --model irra_published --remedy dba --benchmarks nomad
+2026-12-28 18:58:26	2026-12-28 18:59:00	0h00m33s	ok (exit 0)	2026-12-28/185826_run_v2_remedy_irra_published_aqe.log	python tools/run_v2.py remedy --model irra_published --remedy aqe
+2026-12-28 18:59:00	2026-12-28 18:59:00	0h00m00s	ok (exit 0)	2026-12-28/185900_run_v2_remedy_irra_published_aqe.log	python tools/run_v2.py remedy --model irra_published --remedy aqe --benchmarks nomad
+2026-12-28 18:59:00	2026-12-28 18:59:42	0h00m41s	ok (exit 0)	2026-12-28/185900_run_v2_remedy_irra_published_kre.log	python tools/run_v2.py remedy --model irra_published --remedy kre
+2026-12-28 18:59:42	2026-12-28 18:59:43	0h00m00s	ok (exit 0)	2026-12-28/185942_run_v2_remedy_irra_published_kre.log	python tools/run_v2.py remedy --model irra_published --remedy kre --benchmarks nomad
+2026-12-28 18:59:43	2026-12-28 19:00:19	0h00m36s	ok (exit 0)	2026-12-28/185943_run_v2_remedy_rde_dba.log	python tools/run_v2.py remedy --model rde --remedy dba
+2026-12-28 19:00:19	2026-12-28 19:00:20	0h00m00s	ok (exit 0)	2026-12-28/190019_run_v2_remedy_rde_dba.log	python tools/run_v2.py remedy --model rde --remedy dba --benchmarks nomad
+2026-12-28 19:00:20	2026-12-28 19:00:57	0h00m36s	ok (exit 0)	2026-12-28/190020_run_v2_remedy_rde_aqe.log	python tools/run_v2.py remedy --model rde --remedy aqe
+2026-12-28 19:00:57	2026-12-28 19:00:58	0h00m00s	ok (exit 0)	2026-12-28/190057_run_v2_remedy_rde_aqe.log	python tools/run_v2.py remedy --model rde --remedy aqe --benchmarks nomad
+2026-12-28 19:00:58	2026-12-28 19:01:44	0h00m45s	ok (exit 0)	2026-12-28/190058_run_v2_remedy_rde_kre.log	python tools/run_v2.py remedy --model rde --remedy kre
+2026-12-28 19:01:44	2026-12-28 19:01:45	0h00m01s	ok (exit 0)	2026-12-28/190144_run_v2_remedy_rde_kre.log	python tools/run_v2.py remedy --model rde --remedy kre --benchmarks nomad
+2026-12-28 19:01:45	2026-12-28 19:02:18	0h00m32s	ok (exit 0)	2026-12-28/190145_run_v2_remedy_tbps_clip_dba.log	python tools/run_v2.py remedy --model tbps_clip --remedy dba
+2026-12-28 19:02:18	2026-12-28 19:02:18	0h00m00s	ok (exit 0)	2026-12-28/190218_run_v2_remedy_tbps_clip_dba.log	python tools/run_v2.py remedy --model tbps_clip --remedy dba --benchmarks nomad
+2026-12-28 19:02:18	2026-12-28 19:02:52	0h00m33s	ok (exit 0)	2026-12-28/190218_run_v2_remedy_tbps_clip_aqe.log	python tools/run_v2.py remedy --model tbps_clip --remedy aqe
+2026-12-28 19:02:52	2026-12-28 19:02:53	0h00m00s	ok (exit 0)	2026-12-28/190252_run_v2_remedy_tbps_clip_aqe.log	python tools/run_v2.py remedy --model tbps_clip --remedy aqe --benchmarks nomad
+2026-12-28 19:02:53	2026-12-28 19:03:35	0h00m41s	ok (exit 0)	2026-12-28/190253_run_v2_remedy_tbps_clip_kre.log	python tools/run_v2.py remedy --model tbps_clip --remedy kre
+2026-12-28 19:03:35	2026-12-28 19:03:35	0h00m00s	ok (exit 0)	2026-12-28/190335_run_v2_remedy_tbps_clip_kre.log	python tools/run_v2.py remedy --model tbps_clip --remedy kre --benchmarks nomad
+2026-12-28 19:03:36	2026-12-28 19:04:09	0h00m33s	ok (exit 0)	2026-12-28/190336_run_v2_remedy_tbps_clip_simplified_dba.log	python tools/run_v2.py remedy --model tbps_clip_simplified --remedy dba
+2026-12-28 19:04:09	2026-12-28 19:04:09	0h00m00s	ok (exit 0)	2026-12-28/190409_run_v2_remedy_tbps_clip_simplified_dba.log	python tools/run_v2.py remedy --model tbps_clip_simplified --remedy dba --benchmarks nomad
+2026-12-28 19:04:09	2026-12-28 19:04:44	0h00m34s	ok (exit 0)	2026-12-28/190409_run_v2_remedy_tbps_clip_simplified_aqe.log	python tools/run_v2.py remedy --model tbps_clip_simplified --remedy aqe
+2026-12-28 19:04:44	2026-12-28 19:04:44	0h00m00s	ok (exit 0)	2026-12-28/190444_run_v2_remedy_tbps_clip_simplified_aqe.log	python tools/run_v2.py remedy --model tbps_clip_simplified --remedy aqe --benchmarks nomad
+2026-12-28 19:04:44	2026-12-28 19:05:26	0h00m42s	ok (exit 0)	2026-12-28/190444_run_v2_remedy_tbps_clip_simplified_kre.log	python tools/run_v2.py remedy --model tbps_clip_simplified --remedy kre
+2026-12-28 19:05:26	2026-12-28 19:05:27	0h00m00s	ok (exit 0)	2026-12-28/190526_run_v2_remedy_tbps_clip_simplified_kre.log	python tools/run_v2.py remedy --model tbps_clip_simplified --remedy kre --benchmarks nomad
+2026-12-28 19:05:27	2026-12-28 19:28:11	0h22m43s	ok (exit 0)	2026-12-28/190527_run_v2_analyze.log	python tools/run_v2.py analyze

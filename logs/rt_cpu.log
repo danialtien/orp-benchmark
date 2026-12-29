@@ -1,0 +1,351 @@
+[log] logs/2026-12-28/183049_run_v2_remedy_D_dba.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.remedies --remedy dba --params '{"k": 5, "alpha": 3.0}' --model D --root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2 --benchmarks cuhk icfg rstp
+D+dba cuhk/oof_ogor_l00_one_per_id: R@1=64.21 mINP=44.15
+D+dba icfg/clean: R@1=37.89 mINP=4.72
+D+dba icfg/cutout_l10: R@1=35.55 mINP=3.16
+D+dba icfg/cutout_l20: R@1=33.08 mINP=2.10
+D+dba icfg/cutout_l30: R@1=30.63 mINP=1.24
+D+dba icfg/cutout_l40: R@1=27.77 mINP=0.79
+D+dba icfg/cutout_l50: R@1=25.94 mINP=0.48
+D+dba icfg/foliage_l10: R@1=28.20 mINP=0.73
+D+dba icfg/foliage_l20: R@1=25.76 mINP=0.50
+D+dba icfg/foliage_l30: R@1=23.37 mINP=0.35
+D+dba icfg/foliage_l40: R@1=21.48 mINP=0.29
+D+dba icfg/foliage_l50: R@1=19.62 mINP=0.24
+D+dba icfg/torso_l10: R@1=36.10 mINP=3.92
+D+dba icfg/torso_l20: R@1=34.55 mINP=3.29
+D+dba icfg/torso_l30: R@1=32.34 mINP=2.56
+D+dba icfg/torso_l40: R@1=28.94 mINP=1.80
+D+dba icfg/torso_l50: R@1=25.08 mINP=1.01
+D+dba rstp/clean: R@1=48.20 mINP=21.78
+D+dba rstp/cutout_l10: R@1=46.05 mINP=18.86
+D+dba rstp/cutout_l20: R@1=43.20 mINP=15.23
+D+dba rstp/cutout_l30: R@1=39.00 mINP=12.71
+D+dba rstp/cutout_l40: R@1=35.65 mINP=9.91
+D+dba rstp/cutout_l50: R@1=32.95 mINP=8.19
+D+dba rstp/foliage_l10: R@1=36.15 mINP=8.74
+D+dba rstp/foliage_l20: R@1=33.55 mINP=7.15
+D+dba rstp/foliage_l30: R@1=29.05 mINP=5.82
+D+dba rstp/foliage_l40: R@1=25.90 mINP=4.75
+D+dba rstp/foliage_l50: R@1=25.45 mINP=3.28
+D+dba rstp/torso_l10: R@1=46.95 mINP=20.22
+D+dba rstp/torso_l20: R@1=44.90 mINP=18.57
+D+dba rstp/torso_l30: R@1=42.05 mINP=16.95
+D+dba rstp/torso_l40: R@1=38.20 mINP=14.64
+D+dba rstp/torso_l50: R@1=35.10 mINP=10.58
+[log] saved: /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/183049_run_v2_remedy_D_dba.log
+[log] logs/2026-12-28/183906_run_v2_remedy_D_dba.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.remedies --remedy dba --params '{"k": 5, "alpha": 3.0}' --model D --root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2 --benchmarks nomad
+D+dba nomad/nomad_vis010_040: R@1=25.00 mINP=4.21
+D+dba nomad/nomad_vis050_060: R@1=42.00 mINP=7.93
+[metrics] 1/100 query/queries have no gallery match and were excluded
+D+dba nomad/nomad_vis070_080: R@1=54.55 mINP=14.80
+[metrics] 4/100 query/queries have no gallery match and were excluded
+D+dba nomad/nomad_vis090_100: R@1=48.96 mINP=21.11
+[log] saved: /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/183906_run_v2_remedy_D_dba.log
+[log] logs/2026-12-28/183906_run_v2_remedy_D_aqe.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.remedies --remedy aqe --params '{"k": 5, "alpha": 3.0, "weight": 1.0}' --model D --root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2 --benchmarks cuhk icfg rstp
+D+aqe cuhk/oof_ogor_l00_one_per_id: R@1=63.74 mINP=42.50
+D+aqe icfg/clean: R@1=38.66 mINP=3.75
+D+aqe icfg/cutout_l10: R@1=36.31 mINP=2.52
+D+aqe icfg/cutout_l20: R@1=33.81 mINP=1.71
+D+aqe icfg/cutout_l30: R@1=30.84 mINP=1.04
+D+aqe icfg/cutout_l40: R@1=28.07 mINP=0.69
+D+aqe icfg/cutout_l50: R@1=25.88 mINP=0.49
+D+aqe icfg/foliage_l10: R@1=27.41 mINP=0.67
+D+aqe icfg/foliage_l20: R@1=24.76 mINP=0.51
+D+aqe icfg/foliage_l30: R@1=22.24 mINP=0.37
+D+aqe icfg/foliage_l40: R@1=20.56 mINP=0.30
+D+aqe icfg/foliage_l50: R@1=19.44 mINP=0.27
+D+aqe icfg/torso_l10: R@1=36.75 mINP=3.08
+D+aqe icfg/torso_l20: R@1=35.11 mINP=2.61
+D+aqe icfg/torso_l30: R@1=32.53 mINP=2.00
+D+aqe icfg/torso_l40: R@1=29.37 mINP=1.39
+D+aqe icfg/torso_l50: R@1=24.98 mINP=0.86
+D+aqe rstp/clean: R@1=49.40 mINP=19.75
+D+aqe rstp/cutout_l10: R@1=46.65 mINP=17.35
+D+aqe rstp/cutout_l20: R@1=42.85 mINP=14.43
+D+aqe rstp/cutout_l30: R@1=39.90 mINP=11.62
+D+aqe rstp/cutout_l40: R@1=35.05 mINP=9.22
+D+aqe rstp/cutout_l50: R@1=33.10 mINP=7.77
+D+aqe rstp/foliage_l10: R@1=35.25 mINP=8.15
+D+aqe rstp/foliage_l20: R@1=33.50 mINP=6.61
+D+aqe rstp/foliage_l30: R@1=28.05 mINP=5.98
+D+aqe rstp/foliage_l40: R@1=27.30 mINP=4.51
+D+aqe rstp/foliage_l50: R@1=26.80 mINP=3.62
+D+aqe rstp/torso_l10: R@1=47.00 mINP=18.02
+D+aqe rstp/torso_l20: R@1=44.70 mINP=16.53
+D+aqe rstp/torso_l30: R@1=42.65 mINP=14.85
+D+aqe rstp/torso_l40: R@1=37.95 mINP=12.68
+D+aqe rstp/torso_l50: R@1=34.10 mINP=9.53
+[log] saved: /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/183906_run_v2_remedy_D_aqe.log
+[log] logs/2026-12-28/184733_run_v2_remedy_D_aqe.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.remedies --remedy aqe --params '{"k": 5, "alpha": 3.0, "weight": 1.0}' --model D --root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2 --benchmarks nomad
+D+aqe nomad/nomad_vis010_040: R@1=23.00 mINP=4.00
+D+aqe nomad/nomad_vis050_060: R@1=42.00 mINP=8.62
+[metrics] 1/100 query/queries have no gallery match and were excluded
+D+aqe nomad/nomad_vis070_080: R@1=50.51 mINP=17.54
+[metrics] 4/100 query/queries have no gallery match and were excluded
+D+aqe nomad/nomad_vis090_100: R@1=50.00 mINP=23.78
+[log] saved: /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/184733_run_v2_remedy_D_aqe.log
+[log] logs/2026-12-28/184734_run_v2_remedy_D_kre.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.remedies --remedy kre --params '{"k1": 20, "lam": 0.3, "tau": 0.05}' --model D --root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2 --benchmarks cuhk icfg rstp
+D+kre cuhk/oof_ogor_l00_one_per_id: R@1=64.64 mINP=35.08
+D+kre icfg/clean: R@1=38.33 mINP=2.76
+D+kre icfg/cutout_l10: R@1=36.10 mINP=1.74
+D+kre icfg/cutout_l20: R@1=33.56 mINP=1.18
+D+kre icfg/cutout_l30: R@1=30.45 mINP=0.78
+D+kre icfg/cutout_l40: R@1=27.79 mINP=0.56
+D+kre icfg/cutout_l50: R@1=25.76 mINP=0.41
+D+kre icfg/foliage_l10: R@1=27.45 mINP=0.51
+D+kre icfg/foliage_l20: R@1=24.98 mINP=0.40
+D+kre icfg/foliage_l30: R@1=22.32 mINP=0.33
+D+kre icfg/foliage_l40: R@1=20.85 mINP=0.26
+D+kre icfg/foliage_l50: R@1=19.65 mINP=0.24
+D+kre icfg/torso_l10: R@1=36.43 mINP=2.23
+D+kre icfg/torso_l20: R@1=34.84 mINP=1.87
+D+kre icfg/torso_l30: R@1=32.40 mINP=1.41
+D+kre icfg/torso_l40: R@1=28.97 mINP=1.00
+D+kre icfg/torso_l50: R@1=25.04 mINP=0.61
+D+kre rstp/clean: R@1=50.05 mINP=16.44
+D+kre rstp/cutout_l10: R@1=47.20 mINP=13.94
+D+kre rstp/cutout_l20: R@1=43.15 mINP=11.85
+D+kre rstp/cutout_l30: R@1=38.95 mINP=9.92
+D+kre rstp/cutout_l40: R@1=35.50 mINP=7.94
+D+kre rstp/cutout_l50: R@1=32.45 mINP=6.71
+D+kre rstp/foliage_l10: R@1=35.60 mINP=6.75
+D+kre rstp/foliage_l20: R@1=34.05 mINP=6.16
+D+kre rstp/foliage_l30: R@1=30.40 mINP=5.45
+D+kre rstp/foliage_l40: R@1=28.50 mINP=4.23
+D+kre rstp/foliage_l50: R@1=27.70 mINP=3.55
+D+kre rstp/torso_l10: R@1=46.10 mINP=15.02
+D+kre rstp/torso_l20: R@1=44.85 mINP=13.82
+D+kre rstp/torso_l30: R@1=42.45 mINP=12.19
+D+kre rstp/torso_l40: R@1=38.00 mINP=10.56
+D+kre rstp/torso_l50: R@1=33.95 mINP=7.97
+[log] saved: /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/184734_run_v2_remedy_D_kre.log
+[log] logs/2026-12-28/185752_run_v2_remedy_D_kre.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.remedies --remedy kre --params '{"k1": 20, "lam": 0.3, "tau": 0.05}' --model D --root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2 --benchmarks nomad
+D+kre nomad/nomad_vis010_040: R@1=22.00 mINP=3.43
+D+kre nomad/nomad_vis050_060: R@1=39.00 mINP=5.60
+[metrics] 1/100 query/queries have no gallery match and were excluded
+D+kre nomad/nomad_vis070_080: R@1=55.56 mINP=9.55
+[metrics] 4/100 query/queries have no gallery match and were excluded
+D+kre nomad/nomad_vis090_100: R@1=50.00 mINP=15.55
+[log] saved: /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/185752_run_v2_remedy_D_kre.log
+[log] logs/2026-12-28/185752_run_v2_remedy_irra_published_dba.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.remedies --remedy dba --params '{"k": 5, "alpha": 3.0}' --model irra_published --root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2 --benchmarks cuhk icfg rstp
+irra_published+dba cuhk/oof_ogor_l00_one_per_id: R@1=68.62 mINP=51.10
+irra_published+dba icfg/oof_ogor_l00_one_per_id: R@1=62.68 mINP=13.09
+irra_published+dba rstp/oof_ogor_l00_one_per_id: R@1=56.15 mINP=30.83
+irra_published+dba rstp/oof_ogor_l25: R@1=51.00 mINP=23.84
+irra_published+dba rstp/oof_ogor_l50: R@1=44.60 mINP=13.85
+irra_published+dba rstp/oof_ogor_l70: R@1=40.90 mINP=7.90
+[log] saved: /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/185752_run_v2_remedy_irra_published_dba.log
+[log] logs/2026-12-28/185825_run_v2_remedy_irra_published_dba.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.remedies --remedy dba --params '{"k": 5, "alpha": 3.0}' --model irra_published --root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2 --benchmarks nomad
+irra_published+dba nomad/nomad_vis010_040: R@1=27.00 mINP=4.51
+irra_published+dba nomad/nomad_vis050_060: R@1=40.00 mINP=8.24
+[metrics] 1/100 query/queries have no gallery match and were excluded
+irra_published+dba nomad/nomad_vis070_080: R@1=57.58 mINP=15.79
+[metrics] 4/100 query/queries have no gallery match and were excluded
+irra_published+dba nomad/nomad_vis090_100: R@1=56.25 mINP=20.64
+[log] saved: /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/185825_run_v2_remedy_irra_published_dba.log
+[log] logs/2026-12-28/185826_run_v2_remedy_irra_published_aqe.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.remedies --remedy aqe --params '{"k": 5, "alpha": 3.0, "weight": 1.0}' --model irra_published --root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2 --benchmarks cuhk icfg rstp
+irra_published+aqe cuhk/oof_ogor_l00_one_per_id: R@1=70.14 mINP=48.70
+irra_published+aqe icfg/oof_ogor_l00_one_per_id: R@1=64.74 mINP=11.19
+irra_published+aqe rstp/oof_ogor_l00_one_per_id: R@1=58.25 mINP=30.17
+irra_published+aqe rstp/oof_ogor_l25: R@1=50.20 mINP=24.55
+irra_published+aqe rstp/oof_ogor_l50: R@1=44.55 mINP=15.32
+irra_published+aqe rstp/oof_ogor_l70: R@1=40.85 mINP=10.11
+[log] saved: /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/185826_run_v2_remedy_irra_published_aqe.log
+[log] logs/2026-12-28/185900_run_v2_remedy_irra_published_aqe.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.remedies --remedy aqe --params '{"k": 5, "alpha": 3.0, "weight": 1.0}' --model irra_published --root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2 --benchmarks nomad
+irra_published+aqe nomad/nomad_vis010_040: R@1=26.00 mINP=4.93
+irra_published+aqe nomad/nomad_vis050_060: R@1=44.00 mINP=8.18
+[metrics] 1/100 query/queries have no gallery match and were excluded
+irra_published+aqe nomad/nomad_vis070_080: R@1=52.53 mINP=17.63
+[metrics] 4/100 query/queries have no gallery match and were excluded
+irra_published+aqe nomad/nomad_vis090_100: R@1=52.08 mINP=20.44
+[log] saved: /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/185900_run_v2_remedy_irra_published_aqe.log
+[log] logs/2026-12-28/185900_run_v2_remedy_irra_published_kre.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.remedies --remedy kre --params '{"k1": 20, "lam": 0.3, "tau": 0.05}' --model irra_published --root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2 --benchmarks cuhk icfg rstp
+irra_published+kre cuhk/oof_ogor_l00_one_per_id: R@1=70.03 mINP=41.37
+irra_published+kre icfg/oof_ogor_l00_one_per_id: R@1=64.55 mINP=9.23
+irra_published+kre rstp/oof_ogor_l00_one_per_id: R@1=56.75 mINP=23.38
+irra_published+kre rstp/oof_ogor_l25: R@1=49.40 mINP=18.34
+irra_published+kre rstp/oof_ogor_l50: R@1=43.60 mINP=11.98
+irra_published+kre rstp/oof_ogor_l70: R@1=40.90 mINP=7.93
+[log] saved: /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/185900_run_v2_remedy_irra_published_kre.log
+[log] logs/2026-12-28/185942_run_v2_remedy_irra_published_kre.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.remedies --remedy kre --params '{"k1": 20, "lam": 0.3, "tau": 0.05}' --model irra_published --root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2 --benchmarks nomad
+irra_published+kre nomad/nomad_vis010_040: R@1=29.00 mINP=3.64
+irra_published+kre nomad/nomad_vis050_060: R@1=39.00 mINP=6.26
+[metrics] 1/100 query/queries have no gallery match and were excluded
+irra_published+kre nomad/nomad_vis070_080: R@1=57.58 mINP=10.27
+[metrics] 4/100 query/queries have no gallery match and were excluded
+irra_published+kre nomad/nomad_vis090_100: R@1=51.04 mINP=14.90
+[log] saved: /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/185942_run_v2_remedy_irra_published_kre.log
+[log] logs/2026-12-28/185943_run_v2_remedy_rde_dba.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.remedies --remedy dba --params '{"k": 5, "alpha": 3.0}' --model rde --root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2 --benchmarks cuhk icfg rstp
+rde+dba cuhk/oof_ogor_l00_one_per_id: R@1=72.58 mINP=52.58
+rde+dba icfg/oof_ogor_l00_one_per_id: R@1=66.42 mINP=12.56
+rde+dba rstp/oof_ogor_l00_one_per_id: R@1=63.25 mINP=33.42
+rde+dba rstp/oof_ogor_l25: R@1=59.10 mINP=26.03
+rde+dba rstp/oof_ogor_l50: R@1=51.50 mINP=16.43
+rde+dba rstp/oof_ogor_l70: R@1=49.70 mINP=10.95
+[log] saved: /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/185943_run_v2_remedy_rde_dba.log
+[log] logs/2026-12-28/190019_run_v2_remedy_rde_dba.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.remedies --remedy dba --params '{"k": 5, "alpha": 3.0}' --model rde --root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2 --benchmarks nomad
+rde+dba nomad/nomad_vis010_040: R@1=29.00 mINP=3.27
+rde+dba nomad/nomad_vis050_060: R@1=45.00 mINP=6.39
+[metrics] 1/100 query/queries have no gallery match and were excluded
+rde+dba nomad/nomad_vis070_080: R@1=57.58 mINP=15.47
+[metrics] 4/100 query/queries have no gallery match and were excluded
+rde+dba nomad/nomad_vis090_100: R@1=57.29 mINP=23.17
+[log] saved: /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/190019_run_v2_remedy_rde_dba.log
+[log] logs/2026-12-28/190020_run_v2_remedy_rde_aqe.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.remedies --remedy aqe --params '{"k": 5, "alpha": 3.0, "weight": 1.0}' --model rde --root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2 --benchmarks cuhk icfg rstp
+rde+aqe cuhk/oof_ogor_l00_one_per_id: R@1=71.98 mINP=50.73
+rde+aqe icfg/oof_ogor_l00_one_per_id: R@1=68.03 mINP=11.59
+rde+aqe rstp/oof_ogor_l00_one_per_id: R@1=62.35 mINP=33.43
+rde+aqe rstp/oof_ogor_l25: R@1=58.90 mINP=27.91
+rde+aqe rstp/oof_ogor_l50: R@1=51.90 mINP=18.08
+rde+aqe rstp/oof_ogor_l70: R@1=49.90 mINP=12.51
+[log] saved: /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/190020_run_v2_remedy_rde_aqe.log
+[log] logs/2026-12-28/190057_run_v2_remedy_rde_aqe.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.remedies --remedy aqe --params '{"k": 5, "alpha": 3.0, "weight": 1.0}' --model rde --root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2 --benchmarks nomad
+rde+aqe nomad/nomad_vis010_040: R@1=28.00 mINP=3.90
+rde+aqe nomad/nomad_vis050_060: R@1=48.00 mINP=7.51
+[metrics] 1/100 query/queries have no gallery match and were excluded
+rde+aqe nomad/nomad_vis070_080: R@1=60.61 mINP=17.94
+[metrics] 4/100 query/queries have no gallery match and were excluded
+rde+aqe nomad/nomad_vis090_100: R@1=55.21 mINP=24.22
+[log] saved: /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/190057_run_v2_remedy_rde_aqe.log
+[log] logs/2026-12-28/190058_run_v2_remedy_rde_kre.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.remedies --remedy kre --params '{"k1": 20, "lam": 0.3, "tau": 0.05}' --model rde --root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2 --benchmarks cuhk icfg rstp
+rde+kre cuhk/oof_ogor_l00_one_per_id: R@1=72.79 mINP=42.62
+rde+kre icfg/oof_ogor_l00_one_per_id: R@1=67.60 mINP=7.97
+rde+kre rstp/oof_ogor_l00_one_per_id: R@1=62.20 mINP=26.06
+rde+kre rstp/oof_ogor_l25: R@1=58.80 mINP=20.80
+rde+kre rstp/oof_ogor_l50: R@1=50.90 mINP=13.85
+rde+kre rstp/oof_ogor_l70: R@1=50.65 mINP=9.89
+[log] saved: /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/190058_run_v2_remedy_rde_kre.log
+[log] logs/2026-12-28/190144_run_v2_remedy_rde_kre.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.remedies --remedy kre --params '{"k1": 20, "lam": 0.3, "tau": 0.05}' --model rde --root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2 --benchmarks nomad
+rde+kre nomad/nomad_vis010_040: R@1=31.00 mINP=3.09
+rde+kre nomad/nomad_vis050_060: R@1=46.00 mINP=5.32
+[metrics] 1/100 query/queries have no gallery match and were excluded
+rde+kre nomad/nomad_vis070_080: R@1=59.60 mINP=9.60
+[metrics] 4/100 query/queries have no gallery match and were excluded
+rde+kre nomad/nomad_vis090_100: R@1=55.21 mINP=17.86
+[log] saved: /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/190144_run_v2_remedy_rde_kre.log
+[log] logs/2026-12-28/190145_run_v2_remedy_tbps_clip_dba.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.remedies --remedy dba --params '{"k": 5, "alpha": 3.0}' --model tbps_clip --root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2 --benchmarks cuhk icfg rstp
+tbps_clip+dba cuhk/oof_ogor_l00_one_per_id: R@1=63.45 mINP=47.22
+tbps_clip+dba icfg/oof_ogor_l00_one_per_id: R@1=63.60 mINP=14.09
+tbps_clip+dba rstp/oof_ogor_l00_one_per_id: R@1=56.20 mINP=31.41
+tbps_clip+dba rstp/oof_ogor_l25: R@1=48.65 mINP=22.74
+tbps_clip+dba rstp/oof_ogor_l50: R@1=41.40 mINP=10.73
+tbps_clip+dba rstp/oof_ogor_l70: R@1=37.10 mINP=6.84
+[log] saved: /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/190145_run_v2_remedy_tbps_clip_dba.log
+[log] logs/2026-12-28/190218_run_v2_remedy_tbps_clip_dba.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.remedies --remedy dba --params '{"k": 5, "alpha": 3.0}' --model tbps_clip --root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2 --benchmarks nomad
+tbps_clip+dba nomad/nomad_vis010_040: R@1=23.00 mINP=4.64
+tbps_clip+dba nomad/nomad_vis050_060: R@1=38.00 mINP=4.75
+[metrics] 1/100 query/queries have no gallery match and were excluded
+tbps_clip+dba nomad/nomad_vis070_080: R@1=43.43 mINP=5.16
+[metrics] 4/100 query/queries have no gallery match and were excluded
+tbps_clip+dba nomad/nomad_vis090_100: R@1=45.83 mINP=14.87
+[log] saved: /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/190218_run_v2_remedy_tbps_clip_dba.log
+[log] logs/2026-12-28/190218_run_v2_remedy_tbps_clip_aqe.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.remedies --remedy aqe --params '{"k": 5, "alpha": 3.0, "weight": 1.0}' --model tbps_clip --root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2 --benchmarks cuhk icfg rstp
+tbps_clip+aqe cuhk/oof_ogor_l00_one_per_id: R@1=68.42 mINP=46.48
+tbps_clip+aqe icfg/oof_ogor_l00_one_per_id: R@1=65.22 mINP=10.79
+tbps_clip+aqe rstp/oof_ogor_l00_one_per_id: R@1=58.05 mINP=30.53
+tbps_clip+aqe rstp/oof_ogor_l25: R@1=52.75 mINP=24.52
+tbps_clip+aqe rstp/oof_ogor_l50: R@1=46.80 mINP=13.44
+tbps_clip+aqe rstp/oof_ogor_l70: R@1=41.90 mINP=8.22
+[log] saved: /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/190218_run_v2_remedy_tbps_clip_aqe.log
+[log] logs/2026-12-28/190252_run_v2_remedy_tbps_clip_aqe.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.remedies --remedy aqe --params '{"k": 5, "alpha": 3.0, "weight": 1.0}' --model tbps_clip --root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2 --benchmarks nomad
+tbps_clip+aqe nomad/nomad_vis010_040: R@1=24.00 mINP=4.98
+tbps_clip+aqe nomad/nomad_vis050_060: R@1=33.00 mINP=4.24
+[metrics] 1/100 query/queries have no gallery match and were excluded
+tbps_clip+aqe nomad/nomad_vis070_080: R@1=53.54 mINP=5.35
+[metrics] 4/100 query/queries have no gallery match and were excluded
+tbps_clip+aqe nomad/nomad_vis090_100: R@1=42.71 mINP=11.48
+[log] saved: /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/190252_run_v2_remedy_tbps_clip_aqe.log
+[log] logs/2026-12-28/190253_run_v2_remedy_tbps_clip_kre.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.remedies --remedy kre --params '{"k1": 20, "lam": 0.3, "tau": 0.05}' --model tbps_clip --root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2 --benchmarks cuhk icfg rstp
+tbps_clip+kre cuhk/oof_ogor_l00_one_per_id: R@1=56.19 mINP=38.75
+tbps_clip+kre icfg/oof_ogor_l00_one_per_id: R@1=62.02 mINP=13.34
+tbps_clip+kre rstp/oof_ogor_l00_one_per_id: R@1=47.40 mINP=29.03
+tbps_clip+kre rstp/oof_ogor_l25: R@1=43.00 mINP=23.49
+tbps_clip+kre rstp/oof_ogor_l50: R@1=35.40 mINP=11.83
+tbps_clip+kre rstp/oof_ogor_l70: R@1=31.30 mINP=7.44
+[log] saved: /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/190253_run_v2_remedy_tbps_clip_kre.log
+[log] logs/2026-12-28/190335_run_v2_remedy_tbps_clip_kre.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.remedies --remedy kre --params '{"k1": 20, "lam": 0.3, "tau": 0.05}' --model tbps_clip --root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2 --benchmarks nomad
+tbps_clip+kre nomad/nomad_vis010_040: R@1=15.00 mINP=4.10
+tbps_clip+kre nomad/nomad_vis050_060: R@1=29.00 mINP=4.54
+[metrics] 1/100 query/queries have no gallery match and were excluded
+tbps_clip+kre nomad/nomad_vis070_080: R@1=45.45 mINP=4.39
+[metrics] 4/100 query/queries have no gallery match and were excluded
+tbps_clip+kre nomad/nomad_vis090_100: R@1=42.71 mINP=12.09
+[log] saved: /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/190335_run_v2_remedy_tbps_clip_kre.log
+[log] logs/2026-12-28/190336_run_v2_remedy_tbps_clip_simplified_dba.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.remedies --remedy dba --params '{"k": 5, "alpha": 3.0}' --model tbps_clip_simplified --root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2 --benchmarks cuhk icfg rstp
+tbps_clip_simplified+dba cuhk/oof_ogor_l00_one_per_id: R@1=62.46 mINP=46.90
+tbps_clip_simplified+dba icfg/oof_ogor_l00_one_per_id: R@1=63.86 mINP=13.95
+tbps_clip_simplified+dba rstp/oof_ogor_l00_one_per_id: R@1=57.70 mINP=32.19
+tbps_clip_simplified+dba rstp/oof_ogor_l25: R@1=50.25 mINP=23.25
+tbps_clip_simplified+dba rstp/oof_ogor_l50: R@1=41.75 mINP=10.57
+tbps_clip_simplified+dba rstp/oof_ogor_l70: R@1=36.90 mINP=5.67
+[log] saved: /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/190336_run_v2_remedy_tbps_clip_simplified_dba.log
+[log] logs/2026-12-28/190409_run_v2_remedy_tbps_clip_simplified_dba.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.remedies --remedy dba --params '{"k": 5, "alpha": 3.0}' --model tbps_clip_simplified --root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2 --benchmarks nomad
+tbps_clip_simplified+dba nomad/nomad_vis010_040: R@1=22.00 mINP=3.21
+tbps_clip_simplified+dba nomad/nomad_vis050_060: R@1=32.00 mINP=8.15
+[metrics] 1/100 query/queries have no gallery match and were excluded
+tbps_clip_simplified+dba nomad/nomad_vis070_080: R@1=47.47 mINP=19.45
+[metrics] 4/100 query/queries have no gallery match and were excluded
+tbps_clip_simplified+dba nomad/nomad_vis090_100: R@1=46.88 mINP=25.02
+[log] saved: /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/190409_run_v2_remedy_tbps_clip_simplified_dba.log
+[log] logs/2026-12-28/190409_run_v2_remedy_tbps_clip_simplified_aqe.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.remedies --remedy aqe --params '{"k": 5, "alpha": 3.0, "weight": 1.0}' --model tbps_clip_simplified --root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2 --benchmarks cuhk icfg rstp
+tbps_clip_simplified+aqe cuhk/oof_ogor_l00_one_per_id: R@1=67.88 mINP=45.82
+tbps_clip_simplified+aqe icfg/oof_ogor_l00_one_per_id: R@1=65.09 mINP=12.52
+tbps_clip_simplified+aqe rstp/oof_ogor_l00_one_per_id: R@1=57.70 mINP=30.89
+tbps_clip_simplified+aqe rstp/oof_ogor_l25: R@1=52.05 mINP=23.64
+tbps_clip_simplified+aqe rstp/oof_ogor_l50: R@1=45.30 mINP=13.66
+tbps_clip_simplified+aqe rstp/oof_ogor_l70: R@1=41.00 mINP=8.49
+[log] saved: /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/190409_run_v2_remedy_tbps_clip_simplified_aqe.log
+[log] logs/2026-12-28/190444_run_v2_remedy_tbps_clip_simplified_aqe.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.remedies --remedy aqe --params '{"k": 5, "alpha": 3.0, "weight": 1.0}' --model tbps_clip_simplified --root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2 --benchmarks nomad
+tbps_clip_simplified+aqe nomad/nomad_vis010_040: R@1=22.00 mINP=3.88
+tbps_clip_simplified+aqe nomad/nomad_vis050_060: R@1=35.00 mINP=8.41
+[metrics] 1/100 query/queries have no gallery match and were excluded
+tbps_clip_simplified+aqe nomad/nomad_vis070_080: R@1=48.48 mINP=17.36
+[metrics] 4/100 query/queries have no gallery match and were excluded
+tbps_clip_simplified+aqe nomad/nomad_vis090_100: R@1=43.75 mINP=26.33
+[log] saved: /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/190444_run_v2_remedy_tbps_clip_simplified_aqe.log
+[log] logs/2026-12-28/190444_run_v2_remedy_tbps_clip_simplified_kre.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.remedies --remedy kre --params '{"k1": 20, "lam": 0.3, "tau": 0.05}' --model tbps_clip_simplified --root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2 --benchmarks cuhk icfg rstp
+tbps_clip_simplified+kre cuhk/oof_ogor_l00_one_per_id: R@1=55.31 mINP=38.00
+tbps_clip_simplified+kre icfg/oof_ogor_l00_one_per_id: R@1=62.35 mINP=15.19
+tbps_clip_simplified+kre rstp/oof_ogor_l00_one_per_id: R@1=49.05 mINP=29.09
+tbps_clip_simplified+kre rstp/oof_ogor_l25: R@1=41.80 mINP=22.90
+tbps_clip_simplified+kre rstp/oof_ogor_l50: R@1=33.25 mINP=12.11
+tbps_clip_simplified+kre rstp/oof_ogor_l70: R@1=27.95 mINP=6.56
+[log] saved: /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/190444_run_v2_remedy_tbps_clip_simplified_kre.log
+[log] logs/2026-12-28/190526_run_v2_remedy_tbps_clip_simplified_kre.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.remedies --remedy kre --params '{"k1": 20, "lam": 0.3, "tau": 0.05}' --model tbps_clip_simplified --root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2 --benchmarks nomad
+tbps_clip_simplified+kre nomad/nomad_vis010_040: R@1=18.00 mINP=2.77
+tbps_clip_simplified+kre nomad/nomad_vis050_060: R@1=30.00 mINP=8.24
+[metrics] 1/100 query/queries have no gallery match and were excluded
+tbps_clip_simplified+kre nomad/nomad_vis070_080: R@1=42.42 mINP=20.61
+[metrics] 4/100 query/queries have no gallery match and were excluded
+tbps_clip_simplified+kre nomad/nomad_vis090_100: R@1=40.62 mINP=25.95
+[log] saved: /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/190526_run_v2_remedy_tbps_clip_simplified_kre.log

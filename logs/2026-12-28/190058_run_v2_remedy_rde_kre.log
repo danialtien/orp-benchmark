@@ -1,0 +1,19 @@
+# command : python tools/run_v2.py remedy --model rde --remedy kre
+# cwd     : /home/tiendoit/Project/PersonIdentity/orp-benchmark
+# start   : 2026-12-28 19:00:58 +0900
+# host    : etriml-X299-WU8 | Linux-5.15.0-139-generic-x86_64-with-glibc2.31 | python 3.11.14 (/home/tiendoit/miniconda3/envs/kkk/bin/python)
+# git     : planb@9f9f155c69
+# CUDA_VISIBLE_DEVICES = 1
+# log     : /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/190058_run_v2_remedy_rde_kre.log
+------------------------------------------------------------------------------
+[log] logs/2026-12-28/190058_run_v2_remedy_rde_kre.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.remedies --remedy kre --params '{"k1": 20, "lam": 0.3, "tau": 0.05}' --model rde --root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2 --benchmarks cuhk icfg rstp
+rde+kre cuhk/oof_ogor_l00_one_per_id: R@1=72.79 mINP=42.62
+rde+kre icfg/oof_ogor_l00_one_per_id: R@1=67.60 mINP=7.97
+rde+kre rstp/oof_ogor_l00_one_per_id: R@1=62.20 mINP=26.06
+rde+kre rstp/oof_ogor_l25: R@1=58.80 mINP=20.80
+rde+kre rstp/oof_ogor_l50: R@1=50.90 mINP=13.85
+rde+kre rstp/oof_ogor_l70: R@1=50.65 mINP=9.89
+------------------------------------------------------------------------------
+# end     : 2026-12-28 19:01:44 +0900  (0h00m45s)
+# status  : ok (exit 0)

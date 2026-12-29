@@ -1,0 +1,19 @@
+# command : python tools/run_v2.py remedy --model rde --remedy dba --benchmarks nomad
+# cwd     : /home/tiendoit/Project/PersonIdentity/orp-benchmark
+# start   : 2026-12-28 19:00:19 +0900
+# host    : etriml-X299-WU8 | Linux-5.15.0-139-generic-x86_64-with-glibc2.31 | python 3.11.14 (/home/tiendoit/miniconda3/envs/kkk/bin/python)
+# git     : planb@9f9f155c69
+# CUDA_VISIBLE_DEVICES = 1
+# log     : /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/190019_run_v2_remedy_rde_dba.log
+------------------------------------------------------------------------------
+[log] logs/2026-12-28/190019_run_v2_remedy_rde_dba.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.remedies --remedy dba --params '{"k": 5, "alpha": 3.0}' --model rde --root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2 --benchmarks nomad
+rde+dba nomad/nomad_vis010_040: R@1=29.00 mINP=3.27
+rde+dba nomad/nomad_vis050_060: R@1=45.00 mINP=6.39
+[metrics] 1/100 query/queries have no gallery match and were excluded
+rde+dba nomad/nomad_vis070_080: R@1=57.58 mINP=15.47
+[metrics] 4/100 query/queries have no gallery match and were excluded
+rde+dba nomad/nomad_vis090_100: R@1=57.29 mINP=23.17
+------------------------------------------------------------------------------
+# end     : 2026-12-28 19:00:20 +0900  (0h00m00s)
+# status  : ok (exit 0)

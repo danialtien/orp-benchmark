@@ -1,0 +1,19 @@
+# command : python tools/run_v2.py remedy --model tbps_clip_simplified --remedy aqe --benchmarks nomad
+# cwd     : /home/tiendoit/Project/PersonIdentity/orp-benchmark
+# start   : 2026-12-28 19:04:44 +0900
+# host    : etriml-X299-WU8 | Linux-5.15.0-139-generic-x86_64-with-glibc2.31 | python 3.11.14 (/home/tiendoit/miniconda3/envs/kkk/bin/python)
+# git     : planb@9f9f155c69
+# CUDA_VISIBLE_DEVICES = 1
+# log     : /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/190444_run_v2_remedy_tbps_clip_simplified_aqe.log
+------------------------------------------------------------------------------
+[log] logs/2026-12-28/190444_run_v2_remedy_tbps_clip_simplified_aqe.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.remedies --remedy aqe --params '{"k": 5, "alpha": 3.0, "weight": 1.0}' --model tbps_clip_simplified --root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2 --benchmarks nomad
+tbps_clip_simplified+aqe nomad/nomad_vis010_040: R@1=22.00 mINP=3.88
+tbps_clip_simplified+aqe nomad/nomad_vis050_060: R@1=35.00 mINP=8.41
+[metrics] 1/100 query/queries have no gallery match and were excluded
+tbps_clip_simplified+aqe nomad/nomad_vis070_080: R@1=48.48 mINP=17.36
+[metrics] 4/100 query/queries have no gallery match and were excluded
+tbps_clip_simplified+aqe nomad/nomad_vis090_100: R@1=43.75 mINP=26.33
+------------------------------------------------------------------------------
+# end     : 2026-12-28 19:04:44 +0900  (0h00m00s)
+# status  : ok (exit 0)

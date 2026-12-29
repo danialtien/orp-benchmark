@@ -1,0 +1,46 @@
+# command : python tools/run_v2.py nomad --model rde --gpu 0 --tta flip
+# cwd     : /home/tiendoit/Project/PersonIdentity/orp-benchmark
+# start   : 2026-12-28 18:04:59 +0900
+# host    : etriml-X299-WU8 | Linux-5.15.0-139-generic-x86_64-with-glibc2.31 | python 3.11.14 (/home/tiendoit/miniconda3/envs/kkk/bin/python)
+# git     : planb@9f9f155c69
+# CUDA_VISIBLE_DEVICES = 1
+# log     : /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/180459_run_v2_nomad_rde.log
+------------------------------------------------------------------------------
+[log] logs/2026-12-28/180459_run_v2_nomad_rde.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis010_040.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/nomad/nomad_vis010_040 --tta flip --force --gpu 0
+18:05:01 [irra] configs.yaml missing from 20240316_232359_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+18:05:02 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+18:05:03 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+18:05:13 [encode] gallery (1029, 1536), queries (100, 1536) in 8.1s
+nomad_vis010_040 [rde+flip] R@1=30.00 mAP=14.91 mINP=3.24 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/nomad/nomad_vis010_040/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis050_060.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/nomad/nomad_vis050_060 --tta flip --force --gpu 0
+18:05:16 [irra] configs.yaml missing from 20240316_232359_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+18:05:17 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+18:05:18 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+18:05:28 [encode] gallery (1029, 1536), queries (100, 1536) in 8.5s
+nomad_vis050_060 [rde+flip] R@1=45.00 mAP=24.41 mINP=5.07 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/nomad/nomad_vis050_060/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis070_080.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/nomad/nomad_vis070_080 --tta flip --force --gpu 0
+18:05:32 [irra] configs.yaml missing from 20240316_232359_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+18:05:32 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+18:05:34 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+18:05:44 [encode] gallery (1029, 1536), queries (100, 1536) in 8.7s
+18:05:44 [metrics] 1/100 query/queries have no gallery match and were excluded
+nomad_vis070_080 [rde+flip] R@1=58.59 mAP=36.61 mINP=8.96 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/nomad/nomad_vis070_080/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model rde --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis090_100.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/nomad/nomad_vis090_100 --tta flip --force --gpu 0
+18:05:47 [irra] configs.yaml missing from 20240316_232359_RDE_TAL+sr0.3_tau0.015_margin0.1_n0.0; using IRRA defaults for: embed_dim
+18:05:48 [irra] checkpoint has no classifier.weight; assuming num_classes=11003
+Training Model with ['TAL', 'sr0.3_tau0.015_margin0.1_n0.0'] tasks
+18:05:49 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+18:06:00 [encode] gallery (1029, 1536), queries (100, 1536) in 8.9s
+18:06:00 [metrics] 4/100 query/queries have no gallery match and were excluded
+nomad_vis090_100 [rde+flip] R@1=56.25 mAP=41.68 mINP=17.45 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/rde+flip/nomad/nomad_vis090_100/metrics.json
+------------------------------------------------------------------------------
+# end     : 2026-12-28 18:06:01 +0900  (0h01m02s)
+# status  : ok (exit 0)

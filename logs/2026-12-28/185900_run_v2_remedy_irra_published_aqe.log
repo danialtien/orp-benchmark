@@ -1,0 +1,19 @@
+# command : python tools/run_v2.py remedy --model irra_published --remedy aqe --benchmarks nomad
+# cwd     : /home/tiendoit/Project/PersonIdentity/orp-benchmark
+# start   : 2026-12-28 18:59:00 +0900
+# host    : etriml-X299-WU8 | Linux-5.15.0-139-generic-x86_64-with-glibc2.31 | python 3.11.14 (/home/tiendoit/miniconda3/envs/kkk/bin/python)
+# git     : planb@9f9f155c69
+# CUDA_VISIBLE_DEVICES = 1
+# log     : /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/185900_run_v2_remedy_irra_published_aqe.log
+------------------------------------------------------------------------------
+[log] logs/2026-12-28/185900_run_v2_remedy_irra_published_aqe.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.remedies --remedy aqe --params '{"k": 5, "alpha": 3.0, "weight": 1.0}' --model irra_published --root /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2 --benchmarks nomad
+irra_published+aqe nomad/nomad_vis010_040: R@1=26.00 mINP=4.93
+irra_published+aqe nomad/nomad_vis050_060: R@1=44.00 mINP=8.18
+[metrics] 1/100 query/queries have no gallery match and were excluded
+irra_published+aqe nomad/nomad_vis070_080: R@1=52.53 mINP=17.63
+[metrics] 4/100 query/queries have no gallery match and were excluded
+irra_published+aqe nomad/nomad_vis090_100: R@1=52.08 mINP=20.44
+------------------------------------------------------------------------------
+# end     : 2026-12-28 18:59:00 +0900  (0h00m00s)
+# status  : ok (exit 0)

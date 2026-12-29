@@ -1,0 +1,46 @@
+# command : python tools/run_v2.py nomad --model irra_published --gpu 0 --tta flip
+# cwd     : /home/tiendoit/Project/PersonIdentity/orp-benchmark
+# start   : 2026-12-28 17:58:33 +0900
+# host    : etriml-X299-WU8 | Linux-5.15.0-139-generic-x86_64-with-glibc2.31 | python 3.11.14 (/home/tiendoit/miniconda3/envs/kkk/bin/python)
+# git     : planb@9f9f155c69
+# CUDA_VISIBLE_DEVICES = 1
+# log     : /home/tiendoit/Project/PersonIdentity/orp-benchmark/logs/2026-12-28/175833_run_v2_nomad_irra_published.log
+------------------------------------------------------------------------------
+[log] logs/2026-12-28/175833_run_v2_nomad_irra_published.log
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model irra_published --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis010_040.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published+flip/nomad/nomad_vis010_040 --tta flip --force --gpu 0
+17:58:35 [irra] configs.yaml missing from CUHK_PEDES; using IRRA defaults for: embed_dim
+Training Model with ['sdm', 'id', 'mlm'] tasks
+17:58:37 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+17:58:39 [irra] best.pth | img_size=(384, 128) stride=16 num_classes=11003 | cuda
+17:58:45 [encode] gallery (1029, 512), queries (100, 512) in 5.5s
+nomad_vis010_040 [irra_published+flip] R@1=30.00 mAP=14.80 mINP=3.41 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published+flip/nomad/nomad_vis010_040/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model irra_published --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis050_060.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published+flip/nomad/nomad_vis050_060 --tta flip --force --gpu 0
+17:58:48 [irra] configs.yaml missing from CUHK_PEDES; using IRRA defaults for: embed_dim
+Training Model with ['sdm', 'id', 'mlm'] tasks
+17:58:50 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+17:58:52 [irra] best.pth | img_size=(384, 128) stride=16 num_classes=11003 | cuda
+17:58:58 [encode] gallery (1029, 512), queries (100, 512) in 5.9s
+nomad_vis050_060 [irra_published+flip] R@1=40.00 mAP=22.65 mINP=5.59 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published+flip/nomad/nomad_vis050_060/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model irra_published --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis070_080.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published+flip/nomad/nomad_vis070_080 --tta flip --force --gpu 0
+17:59:01 [irra] configs.yaml missing from CUHK_PEDES; using IRRA defaults for: embed_dim
+Training Model with ['sdm', 'id', 'mlm'] tasks
+17:59:03 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+17:59:05 [irra] best.pth | img_size=(384, 128) stride=16 num_classes=11003 | cuda
+17:59:11 [encode] gallery (1029, 512), queries (100, 512) in 6.1s
+17:59:11 [metrics] 1/100 query/queries have no gallery match and were excluded
+nomad_vis070_080 [irra_published+flip] R@1=56.57 mAP=36.74 mINP=9.87 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published+flip/nomad/nomad_vis070_080/metrics.json
+$ /home/tiendoit/miniconda3/envs/kkk/bin/python -m orp2.cli.score --model irra_published --manifest /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs/nomad_matched/manifests/nomad_vis090_100.json --data-root /home/tiendoit/Project/PersonIdentity/Dataset --out /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published+flip/nomad/nomad_vis090_100 --tta flip --force --gpu 0
+17:59:15 [irra] configs.yaml missing from CUHK_PEDES; using IRRA defaults for: embed_dim
+Training Model with ['sdm', 'id', 'mlm'] tasks
+17:59:17 Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+Resized position embedding from size:torch.Size([1, 197, 768]) to size: torch.Size([1, 193, 768]) with height:24 width: 8
+17:59:19 [irra] best.pth | img_size=(384, 128) stride=16 num_classes=11003 | cuda
+17:59:25 [encode] gallery (1029, 512), queries (100, 512) in 6.4s
+17:59:25 [metrics] 4/100 query/queries have no gallery match and were excluded
+nomad_vis090_100 [irra_published+flip] R@1=51.04 mAP=40.63 mINP=14.34 -> /home/tiendoit/Project/PersonIdentity/orp-benchmark/runs_v2/irra_published+flip/nomad/nomad_vis090_100/metrics.json
+------------------------------------------------------------------------------
+# end     : 2026-12-28 17:59:26 +0900  (0h00m53s)
+# status  : ok (exit 0)
